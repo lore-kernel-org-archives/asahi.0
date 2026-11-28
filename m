@@ -1,68 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795893562;
-	b=2r6RJalLii9GekOj+Of9FSf9/NJ1tPNqKOYCjqGYRzFATXXiuYehgnIm2eODD19cOw7K
-	 K2Prp2PpJhNx6hIwWFlplHJdg1Y47mLZgzoDt1KgOoScXjXeAwj8ngcXcmxxZrakQ1zyH
-	 Oq2ODQpuDI6l92lOQyjIVdVJzioXRiHgp3aKeE72NCVTpu5UOher7qWWYvCw/6I3OcjFI
-	 /0wDrpAnRGdUpyW3d+5fcMh1LMpIPa1dfH5M+2WG946P01+uOfAvVVrq0gtpzoVnuElOc
-	 VPTZg2n6Jm9U1dSl2rtm82NPvdxGkK6gT4h6AYvENRSm3MW7rDHA0AUI6d7jvzBOv6w==
+	t=1795899540;
+	b=0mzMiMkMR1hki5qoM962qkUmfRHsu2sdE4p7AFdMPRrtSfUPRchbfVhetZHIzP8yeNJT
+	 P785Ds8hqUNOkTctTP6gdWP17ZhhoDxTAuEomWE9gUI6PhCd6p+AvzHUaRCYWSsspIQks
+	 XKyomz3zYm8tqVvxuuVHsdUTZItOP+k2Cs5fPfWEGrSiR+UZaBgH6u29S+5NKREviak2L
+	 xo0Praa8RS3uOlp4EB4V/Lq3DBdZs2h/ovGC/K4kye5MScyHLTLnMhJMdFVG0UL/Ip5Kw
+	 ZmssvkRpkM/xm17PfPw9Npl5bfBt8LE2tK3/n7pEzl2dqaykxOw5WSN90wScYDpqbAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795893562;
-	h=DMARC-Filter:From:X-Lima-ML-UUID:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PIzyMX6aMrQdx67DAHkxTf1fE4iVqkfCvEeCSF97RmM=;
-	b=Qw+1a5BLZeX0Hj8kR3EOzmP76HguHUsU2cokzswTzLo3voyhNXAC6+YXejNUnSNpK4gf
-	 aHsQCSPVxrDLdrKQei8j59sVWhB6U6jNTsrurFU9Ua+HgHQ/zyRDZxntwBbl3S4KheyGx
-	 I3CKQXiB6r+040lEBMHDbxhBXxnQ2xEnI5k+Pk+1D5uBDQluDE4CzWf2tVVrcVmLHL5QC
-	 jYL6lslEC84LN/sqmbiy4luNFq2uavOK56Lj+BIFPjVOOzFAdjF8zbXe/TeMTpDicq16f
-	 xBZh9zWKwFvE1W1f2pmScMkf4ulTDpN4HQG6ckQJVXidNTc8KrtQVNjqnhS2SdsOVPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795899540;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:User-Agent:
+	 References:In-Reply-To:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=;
+	b=VIS5FBezRPt+rVauWaR5ZXt0HXc6wMXYM5SH6GY6tHLgYJfBNVUQziq3G8rGgfQenKgt
+	 KPR2i5t4IPXeGQ8PiMeoxoVKgqgiiPXYlUxnIMgPn7WhMuDnB4N87uFIFo2xyjoX/EJj8
+	 v7atKNlYv+7HSy1BiEecXee3zWTBSAsYXbHP9P750Q6XlPlQUG8KjWG2b7S2HvydizEe5
+	 gizXSxF8h895R0e+iHFYdVewXGJcLM8gUVxWX6HQEfPpD8wL7G7mfz0QSGUuWvPbA0MDJ
+	 O2QHGBCX4TytHPvrHKWikxbFuxqwdSzq0NwX3YiEbiAb6yWgkSy/hnPkoDIcvpORP5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=deq.rocks;
-	spf=none smtp.mailfrom=deq.rocks;
-	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=U0TbTFK6;
-	arc=none smtp.remote-ip=91.216.248.207
-Received: from mx5.mail-out.lima-city.de (mx5.mail-out.lima-city.de [91.216.248.207])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=postmarketos.org;
+	spf=pass smtp.mailfrom=postmarketos.org;
+	dkim=pass header.d=postmarketos.org header.i=@postmarketos.org header.a=rsa-sha256 header.s=key1 header.b=P3Ao12PQ;
+	arc=none smtp.remote-ip=95.215.58.128
+Received: from mta1.migadu.com (out-128.mta1.migadu.com [95.215.58.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E33606A31C;
-	Sat, 28 Nov 2026 19:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E33606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0517C606A323
+	for <asahi@lists.linux.dev>; Sat, 28 Nov 2026 20:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0517C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=postmarketos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=postmarketos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=U0TbTFK6
-From: Andre Eikmeyer <dev@deq.rocks>
-X-Lima-ML-UUID: 04d41477-864c-4c31-b276-cb910cd9c497
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
-	s=securedbylima-20251205; t=1795893552;
-	bh=PIzyMX6aMrQdx67DAHkxTf1fE4iVqkfCvEeCSF97RmM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=U0TbTFK6Bfd2HkDJ5AJ0t15GDfe5IaTL0gpw8I3nLDNWkAb9LCT8KCte43eDz1WB1
-	 PrPUW7RgoMV++NzMaK4uV+faEgmCbKZ6cjodnxE5SUYMSfXu9Lnl/gU4qmPYmb+itS
-	 8vXDyHqN9SwxV5wsGaNEnj11Esrj/33exjvIWeU5PLL0somklmdBYQ222mGAKmV1WS
-	 kbVoQa4Qze0rjfDLsoZPvIfsgL5N3ssLvR/OniOZu9NywO8nhvNjaSqPPAyJR5TtbV
-	 0TXEF4yonU3mq7ztEZLtFiqIW9FGA1iPeTIwckBzW6TFwcqTMOpauxpHA199ruRHlh
-	 UbRjokK2qNyeA==
-To: arend.vanspriel@broadcom.com
-Cc: linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org,
-	michael.reeves077@gmail.com,
-	marcan@marcan.st,
-	j@jannau.net,
-	asahi@lists.linux.dev,
-	sebastian.reichel@collabora.com,
-	Soeren Coremans <sorencoremans@gmail.com>,
-	Yossef Osman <Yossef.Osman@proton.me>
-Subject: Re: [PATCH wireless-next v3 2/5] wifi: brcmfmac: pcie: skip the host ready doorbell at init on the BCM4364
-Date: Sat, 28 Nov 2026 20:19:06 +0100
-Message-ID: <20261128191906.37151-1-dev@deq.rocks>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127173549.29335-3-dev@deq.rocks>
-References: <20261127173549.29335-1-dev@deq.rocks> <20261127173549.29335-3-dev@deq.rocks>
+	dkim=pass (2048-bit key, unprotected) header.d=postmarketos.org header.i=@postmarketos.org header.a=rsa-sha256 header.s=key1 header.b=P3Ao12PQ
+X-Envelope-To: asahi@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=;
+ c=simple/simple; d=postmarketos.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795899537; v=1; x=1796504337;
+ b=P3Ao12PQz57RYVd1/cr5bgQSVKj7tTu2Kjzkykfx61x1gauWe49FBUhsslQj9ObjEgVyoqAR
+ /YyscpaG1du4GqYnXQ4A3mLH4vXf4GEYzrIaBMZwPo6FtgfdtGkNUhqF/AXW/S7di0lQsjx8a7l
+ nzLtNOeJmA7FrInkqQqURIDfBOSEE5wV4f4ykw3/YlsMchux1NTcuJmlE0UYu9REBEmSEtTekMg
+ cE/QT/eX9lWtKAY6YKD4yeH9WlvEAlXjo1pQfGLeKGb5IzxPsT1S2impQulNqUnOiDo9VrxjjC4
+ PUMad6IouHaYTqvMDa0fVgEwTdsbYK6sOs0u9JpbzoB5Q==
+X-Envelope-To: asahi@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id db0d9ad53f6f7032;
+	Sat, 28 Nov 2026 20:58:56 +0000
+X-Mizu-Trace-ID: db0d9ad53f6f7032
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 28 Nov 2026 20:58:09 +0000
+From: Ferass El Hafidi <funderscore@postmarketos.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Hans de Goede <hansg@kernel.org>, David Heidelberg <david@ixit.cz>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Val Packett <val@packett.cool>, Hendrik Noack <hendrik-noack@gmx.de>, Ferass El Hafidi <funderscore@postmarketos.org>, Sasha Finkelstein <fnkl.kernel@gmail.com>, Jeff LaBundy <jeff@labundy.com>, linux-input@vger.kernel.org, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] Input: wacom_w9000 - rely on touchscreen_parse_properties() for resolution
+User-Agent: meli/0.8.13
+References: <20261103044708.2461481-1-dmitry.torokhov@gmail.com> <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
+In-Reply-To: <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
+Message-ID: <tp8cy3.3dx4chclbanza@postmarketos.org>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -73,11 +68,25 @@ List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8; format=flowed
 
-Hi Arend,
+On Tue, 03 Nov 2026 04:47, Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
+>The input core's touchscreen_parse_properties() helper now parses the
+>touchscreen-x-mm and touchscreen-y-mm properties and calculates axis
+>resolution in units per millimeter automatically, including handling
+>axis swapping.
+>
+>Rely on touchscreen_parse_properties() to configure axis resolutions and
+>remove the manual property parsing and resolution assignment block in
+>wacom_w9000_probe(), along with the now-unused local variable.
+>
+>Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+>---
+> drivers/input/touchscreen/wacom_w9000.c | 10 ----------
+> 1 file changed, 10 deletions(-)
+>
 
-Turns out I made a mistake here and the BCM4355 backfired at me with a
-halted firmware. Let's invert the logic and only ring the doorbell at
-init on the BCM4377. Will send it with v4 after review of v3.
+Acked-by: Ferass El Hafidi <funderscore@postmarketos.org>
 
-Andre
+Best regards,
+Ferass
