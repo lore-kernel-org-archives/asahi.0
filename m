@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035951;
-	b=cnLubURSa5VPTWVaNG5DscnHGSFLDy6Tixh/FAIuG0LJwcugqGvpWnYCMA7A4vDoME80
-	 eJ6204EhnZpljyHRFUUQbDLNsh89UbLsC2LJmgvDdU61Fu/NN6WDwrd9jcEH8paYVO91g
-	 8R/VvEJDLxUed8HeoalMuvpYPQYmj2XdhP3esj7QCnsF8+Qc2E9owf24TSP09MA4l/QsH
-	 erhsiswf9TaV/4c2zr5qLMM6QIcPwOn/6nCI0f0qbz3oqnensSTYK+R1PK4t0ZTmZVNsj
-	 ukQiymvb/njRWhtZkn8C+ireAm/qZkY7kmSOJRLd5ypO+I7ozce3tTi8iVvZGNfThxQ==
+	t=1796044908;
+	b=scpiIRQ0OiwsXhL7gO5zGnMKb3U97f0gQw0+0fkCc1n8kZLDMqjkFURBBoHMIqYoIkIE
+	 qTOhf6NbNqTpxdDg3q6ONpKXEUXHi4JgL4D4k/oFijmfLP/LIKv+e8fA6YUyp/fBOo22+
+	 Jk1yC0h9Y3UF/OwOtJINxtkZ4P08OflrosJDARXv7rfwV8ufTyO05e0kMEKnJXhJUA8ap
+	 HDlJW1+kqYYvIFxDG2mM7UMoCJDih/50ibYwXRMeZqStBnoXouAxK1/F0cjt6r3v9AvzO
+	 xSVKQyfGtexVla1f+VJp+UpJZOKPezHJHex5eDgrVu9iXqfBZ3Xm1XuFKWCv7snuQ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035951;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
-	b=H9FlbvezWVvQV6aRRJCuzZ1m8DQRUjmCDxot0Sf2bPXvEecgyvvFIFKNPkc9mmKWpeuu
-	 Wpxicn7bvAK3VFox+1RgxOUVQFLTL/Llo9jzLtKO+E4H9W7L3pVK6/s2EMnPVlPli0wJ1
-	 xmml1jiNba9SxxJnoxiHdzDUf/jt9vcwCgikft041N8SlHoKkipv1SPGiIH+gnOyMxxjC
-	 YO31kKXbfeTKb8bOfxR8IHaoZRCiFmcTJOuCQoRQmC8ALZ9ezafGMnjLSXUwjTz4Auwkn
-	 4+gJbCu8qrIwZ3ciDJyYP18XJdKZdnFdyIT/DW5YKBzWYAUzTd/2ZkMdOD1mYe4B+XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044908;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5YQc2anIRgkFYe4PfmHIoUrfJ595OfxozHFJjoF9RyY=;
+	b=t2tW5JEOHDctFarAmPgBL21/UE9j4keX1pm5qT2OHCZ7UXYOitaTB93KOwn1pccYKVVk
+	 aIW345QediD2U8z324XchGo7NMpbEYP0CtiOyQORCFVZYjWQZf9tG2RrGMSpR0n/xv0uQ
+	 3ZGww6/PFSHmORxAqbtu4jG/EdITaUAxh2NHmFKwpubIZVub2MPysVngEaeLGPueX8pqq
+	 S6I9klSnTOxWc6m5KtptixgEXF0J84tzKWew2PnPT9SIc+FuNL6mH1N4ToiNR619+ss8E
+	 tIhSdT5z6ljfmgXzaHYyfbpZVpHmMmlp/XqUhPDdjrY0nokfdz1E4euIVnAIIkmiV0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZCvSfF0;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VaJt6OXC;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD93606A320
-	for <asahi@lists.linux.dev>; Mon, 30 Nov 2026 10:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD93606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3635606A325
+	for <asahi@lists.linux.dev>; Mon, 30 Nov 2026 13:21:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3635606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZCvSfF0
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so71030935e9.0
-        for <asahi@lists.linux.dev>; Mon, 30 Nov 2026 02:52:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VaJt6OXC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796035949; x=1796640749; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
-        b=LZCvSfF00J88kdCAz8JDHZmJ2iSpAo72Ev1jvdGi8cPlwiPI07Nh7kuuwzt5TDe3d6
-         cqEDi5zD2qUqqSUWR98dVmkp1Ia2ak+GclMFC024KxvuTbllThV+a5VLyygVFNs2ZFKf
-         FvSyLAN+DRjL/y1VYrIvn/WV6fnJ/Wu6DCD7GiQj1MB+6R63mmpOi5qw7ti1aNxNsHzZ
-         6c94V6nweUDnGYmRD5vVfZavsHv55TUt0exKhynBFsd7/38MKxt5uaQftDdyKN2UlDFg
-         CaB9hzwXfCkNtDZvJuB9maWFd6XGAFwQ87jZxIWkFeoU0ApSJDRhlJAlQNltopjr70kj
-         PoxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035949; x=1796640749;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
-        b=i8bEvKH/HSDpAKjH+58yVrpKz4r2K306R0F+P/gSo63a0CwfdjAfZ7ucYbh+UK+K6b
-         gpzr9Wp5Gljw4A5EV66603ozqzttDAhsH1x2CjGdDt+EjTX6muBJ8WeeovNG5jkjn+Vp
-         RgRxV9seeT3iyIWRd/bf3EhxAf2jhiBcL1FNLAvK5p8vB5sPaiboKB6nasX8vVZurRwl
-         CFpIvrVMcJeMsmuRA+oFxsILKjU0i3QuXVpj0zE4y67Wge+bFjUMjm+LPoChi8I3+1Hp
-         vSRRF/H9L89GZRLg/SE3lX1Xk18wYdzmAgdsq/u5LySz5GO0fmJMjS5mvN976elcizqO
-         hxCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgoj7ttqmxnw7gzGml/Dt4otz0ZnQHVAvMs0s7hCftl2A4v0Y41E74/ho7HSrdYlJAjqaEeg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9H3bS+jo9Fjj2NxV0MIc3Msq9HDw+Ye1fPTEpwAEWgtDdBWpwA
-	u2+Wlgq+5yaUslXXx+0U4HUCH2LHDnqLRLCdNT+GmA/dOpyscZF1WvIl
-X-Gm-Gg: AZFdTZddUJWZ4IGmcjGWlFsjPXrva9uftmg9fbWVOrLhP94u/LANoTO7GXddlAPy0Qv
-	gDPzIaCcOcZA45vatgITQOPLr8xFNB+STG06q3mQD+5+Z7zQiucWsVI5xkB0ZU21hJDHQIrSI3x
-	TVO4Ina7/9tmirN9roENs4kX9UzTUGG8VclOZmceywDDwAqQF00eG6768U/C8KO9srKU8NTatIg
-	Htfw1i2JkhRLngrtPIO3hMwRVcqKfdLhUW+aYKYrMij/Im16+vSm3eqMFS+iZlzVQbVsNyPiL7u
-	we+MLxztOOljP420X3I17aChO0pFHIvMTrLswukgNvwK9xfSTEN8yZwqx1LV1zATvc/ykGcy0ae
-	0j70LEYOunjt9EE2JQL69jMrVkPsmR+KkoOzS32SvtR35eZXgJHnvhsD3sA5dNB5Knf/ZyQSthD
-	jXle6/8X5cgB+UKE7CxF1NC2KezGXKCuAI0DDSA3ZXoqEhyLDwATIE/sGizKP3WfltcFRKsTdhx
-	1cE7L/q3sKwdJv/4P1nL3TagpmP4eQu0/fNDpo8wEtVdGGfJzNNAxjvfjj4HdPzQqHU+fDbO19e
-	ezfnT6zyE1KYaa1YZhduj4BaESLC5n9aH2ZyEt4rT5Ql4y0=
-X-Received: by 2002:a05:600c:8b2b:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbc0b76e34mr100822885e9.2.1796035949395;
-        Mon, 30 Nov 2026 02:52:29 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1270000735e9.13.2026.11.30.02.52.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:52:28 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: Sven Peter <sven@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Robin Murphy <robin.murphy@arm.com>,
-	iommu@lists.linux.dev,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v2] iommu/apple-dart: Properly check the error
-Date: Mon, 30 Nov 2026 11:04:16 +0000
-Message-ID: <20261130110418.3531-1-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796044908; x=1827580908;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5YQc2anIRgkFYe4PfmHIoUrfJ595OfxozHFJjoF9RyY=;
+  b=VaJt6OXCVCpzSLsGkoj5T2T7TFnCJvlVXxzoHRAZQ0rB9AN/MeryrVbU
+   lMUIbz79M/jSw7OuX7aqJoVHncq6tvdlTHmujr0AVlwkltMWDXBum7UDE
+   x0uazCP52OQryQQZl5b2k2hK/3R2MWXQNa5n7GniRGohJsciE7YoU/VtS
+   BkIF+nPArlCAwRQkNTvzdeN6NZetcBXNcyBYco0HAtfzBANpj5gCKNJps
+   ZY4vzYOoZu/0bA3ZDTrSf4rbMw0btiN81lsjwXXM6L7gXxr1490QYttLS
+   4fRpw2RMo/+z5Xq3VZfswAjoGYOi1WMiBfmWESzWyILgF+b0OqU95ySYW
+   Q==;
+X-CSE-ConnectionGUID: Lu9rKd8cSSSx8wVJzpEH6w==
+X-CSE-MsgGUID: biO18qtbR7CdRP+kySwqHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4837655"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4837655"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:21:46 -0800
+X-CSE-ConnectionGUID: HxsFF6aCSPi2rHv1acOpug==
+X-CSE-MsgGUID: j89Kp59/SvqtrOO27xFF3A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13343862"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa009.fm.intel.com with ESMTP; 30 Nov 2026 05:21:43 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 3445498; Mon, 30 Nov 2026 14:21:43 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:21:43 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: iasnezhkov@gmail.com
+Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
+	j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] usb: roles: serialize registered checks and
+ unregister under sw->lock
+Message-ID: <aw14Z87zEOcIUwOT@black.igk.intel.com>
+References: <20261126005318.71705-1-iasnezhkov@gmail.com>
+ <20261126005318.71705-3-iasnezhkov@gmail.com>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -101,52 +83,117 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126005318.71705-3-iasnezhkov@gmail.com>
 
-The apple_dart_device_group() function expects pci_device_group()
-(or generic_device_group() for a non-PCI device) to return NULL on
-failure. However, both of them return an error pointer instead of
-NULL. The error pointer then is immediately dereferenced by the
-iommu_group_get_iommudata() function.
+On Thu, Nov 26, 2026 at 12:53:20AM +0000, Ilia Snezhkov via B4 Relay wrote:
+> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+> 
+> usb_role_switch_set_role() and usb_role_switch_get_role() check
+> sw->registered outside sw->lock, while usb_role_switch_unregister()
+> clears sw->registered without acquiring sw->lock.
+> 
+> A consumer can observe sw->registered == true, be preempted before
+> acquiring sw->lock, and still invoke sw->set() or sw->get() after
+> usb_role_switch_unregister() has returned and the provider driver has
+> torn down its state. Likewise, an in-flight callback already holding
+> sw->lock is not drained before usb_role_switch_unregister() returns.
+> 
+> Move the sw->registered check inside sw->lock in both
+> usb_role_switch_set_role() and usb_role_switch_get_role(), clear
+> sw->registered under sw->lock in usb_role_switch_unregister() so new
+> callbacks are rejected and in-flight callbacks finish before teardown
+> proceeds, and document the lock-ordering contract on
+> usb_role_switch_unregister().
+> 
+> Found and drafted with an AI coding assistant.
+> 
+> Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
+> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Check for an error pointer instead of NULL and return the error.
-Small related change: the kmemdup() error path relied on res
-holding ERR_PTR(-ENOMEM), so set it there explicitly, as the
-function does in other places.
+Please CC stable:
+https://docs.kernel.org/process/5.Posting.html#sending-the-patch
 
-Fixes: f0b636804c7c ("iommu/dart: Clear sid2group entry when a group is freed")
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
----
+Thanks,
 
-v1 -> v2:
-- Return -ENOMEM again when kmemdup() fails; v1 returned the group
-  after dropping its reference.
+> ---
+>  drivers/usb/roles/class.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+> index edec139..ce23e95 100644
+> --- a/drivers/usb/roles/class.c
+> +++ b/drivers/usb/roles/class.c
+> @@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+>  	if (IS_ERR_OR_NULL(sw))
+>  		return 0;
+>  
+> -	if (!sw->registered)
+> -		return -EOPNOTSUPP;
+> -
+>  	mutex_lock(&sw->lock);
+> +	if (!sw->registered) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
+>  
+>  	ret = sw->set(sw, role);
+>  	if (!ret) {
+> @@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+>  		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
+>  	}
+>  
+> +out:
+>  	mutex_unlock(&sw->lock);
+>  
+>  	return ret;
+> @@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
+>   */
+>  enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
+>  {
+> -	enum usb_role role;
+> +	enum usb_role role = USB_ROLE_NONE;
+>  
+> -	if (IS_ERR_OR_NULL(sw) || !sw->registered)
+> +	if (IS_ERR_OR_NULL(sw))
+>  		return USB_ROLE_NONE;
+>  
+>  	mutex_lock(&sw->lock);
+> +	if (!sw->registered)
+> +		goto out;
+>  
+>  	if (sw->get)
+>  		role = sw->get(sw);
+>  	else
+>  		role = sw->role;
+>  
+> +out:
+>  	mutex_unlock(&sw->lock);
+>  
+>  	return role;
+> @@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
+>   * @sw: USB Role Switch
+>   *
+>   * Unregister switch that was registered with usb_role_switch_register().
+> + * Callers must not hold locks acquired by the switch's ->set() or ->get()
+> + * callbacks.
+>   */
+>  void usb_role_switch_unregister(struct usb_role_switch *sw)
+>  {
+>  	if (IS_ERR_OR_NULL(sw))
+>  		return;
+> +	mutex_lock(&sw->lock);
+>  	sw->registered = false;
+> +	mutex_unlock(&sw->lock);
+>  	if (dev_fwnode(&sw->dev))
+>  		component_del(&sw->dev, &connector_ops);
+>  	device_unregister(&sw->dev);
+> -- 
+> 2.54.0 (Apple Git-157)
+> 
+> 
+> 
 
- drivers/iommu/apple-dart.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
-index d8302128b465..779be265acbe 100644
---- a/drivers/iommu/apple-dart.c
-+++ b/drivers/iommu/apple-dart.c
-@@ -981,9 +981,10 @@ static struct iommu_group *apple_dart_device_group(struct device *dev)
- #endif
- 		group = generic_device_group(dev);
- 
--	res = ERR_PTR(-ENOMEM);
--	if (!group)
-+	if (IS_ERR(group)) {
-+		res = group;
- 		goto out;
-+	}
- 
- 	group_master_cfg = iommu_group_get_iommudata(group);
- 	if (group_master_cfg) {
-@@ -1001,6 +1002,7 @@ static struct iommu_group *apple_dart_device_group(struct device *dev)
- 					   GFP_KERNEL);
- 		if (!group_master_cfg) {
- 			iommu_group_put(group);
-+			res = ERR_PTR(-ENOMEM);
- 			goto out;
- 		}
- 
+-- 
+heikki
