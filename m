@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008708;
-	b=KocqvY0wiTKehreZ237dDFpZ3qYD+gpnkjrU6c3tTnrBWEhrz+pvmXSj87lq1A5mc4TA
-	 VznrOMTocM3DcyqJv+APq6W5B9Oer823/+wYuxk2jn5bt61ri6u9PoUcy4/hJpC2MIcZV
-	 dZ+I5Ya8QeLHIaGqhyuqoYIE1m7WvhAkxR93QsCkwE9dyN6RK0nwa8DmjObym0befbxhG
-	 Oydtgs6E+gXD03PZeZYzBkovZVnLDUj+UpyFTb4CVfI0ATdh/r0cIEOfVHM24SJ1dqjZY
-	 nyPaiP0qGjWsl/ri0lmwUvzcIX2jW538Mv/8wlZPI7GyJlH+u7N8O1w/nebSfwWOfiw==
+	t=1796008879;
+	b=Yvza4C6KuR+Nw4SgIR9fOI7NjbVOQypBOvflkTTVFSOTH1GEzU+mJePh2qkJ799lqiML
+	 Y2KEExOD/lhhWUQEgPErIgoKHVK3enFLgTCsFneWNon/CXJWn1LQ9LI0iwxXPUAxD3WnC
+	 dR4iYg3oiAdd1B9Dspzjv9tozoG3aKfFOp1AzoYcOp3EF5SwpbzGMi2BH1M34i0q6Vyno
+	 W75R1qsNrBP3kuoePB+kpFyePu6GqVoEUx6iBEcsOCmEuHklHGJ+dJ2xpWUewO1YmiOhD
+	 LTOfbBmWhUFgLOSd41HbjBl6LaZ5QSM4rGKph8LQzVtO3jex8+Xi+KAKAKv+XEx8g9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
-	b=TATMRzMhh/0c7bxv1MSH5I6yh5Pf4yLaQ7u+hd0277+gB0E9sbJ77Pd+Vpxdp5StvcFf
-	 SvdUxUQG9FyIsmy42IDI0sofuLWD0m2IHZ7feP19e9jYokJVlPlcNszB9qLKnFwbfk/hT
-	 jm9fG+op4HQ+jRhimy8M+1TitD3V8mIqqEuKUIUhxTgmwqwWZIZwVW8diMdOZ0IeVcyiV
-	 5qflCbAuJ4+R4IpLYEs5f+TjczPUdR/TJDc3HFFzxEof3YSUBmKtftfYfyMCNtisK33gC
-	 I3TE5u/DIQq9dOchBIuv2hVWFXk0uJ8/83Wn2Ig28P6pKu4+VR3nLmCODuAGdmg2oXg==
+	bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
+	b=FxhuDL/CUBgzdLf/dRXCCyZNa+eTclWc2K76UARlI+4Nfco83yhOkG3ryactU3usfb1u
+	 lySRhd1kVDt0xsdZ18zJfi6OJ19bG3YLof+DNDZ5F9Jq8HfKlfKupLJqGBFOgq0lJvkiJ
+	 O7bZF2tRr5JnQEo/QQ47fSmevQ4RpDzdaxMf5/bfc243e5QmCqzzJfF4xtUkW8Mh71nOq
+	 iScp+R87XWQM00L2W7dahM5NC6bOurAPEo8YzgU675gzW4AeI2Zq/giOTbid76UULGAB6
+	 EzaIjKgfWeoLx8ISlLSM08r3DVeYVZq7HJXUQewtq8bvSBRbtOtm45QUab22/23+rwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=archive.org;
 	spf=pass smtp.mailfrom=archive.org;
-	dkim=pass header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=JRN25vLF;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=dlEgvzqt;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB5A606A334
-	for <asahi@lists.linux.dev>; Mon, 30 Nov 2026 03:18:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB5A606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA61606A329
+	for <asahi@lists.linux.dev>; Mon, 30 Nov 2026 03:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA61606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=archive.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=archive.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=JRN25vLF
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1046283c88.0
-        for <asahi@lists.linux.dev>; Sun, 29 Nov 2026 19:18:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=dlEgvzqt
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2569940eec.0
+        for <asahi@lists.linux.dev>; Sun, 29 Nov 2026 19:21:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=archive.org; s=google; t=1796008707; x=1796613507; darn=lists.linux.dev;
+        d=archive.org; s=google; t=1796008878; x=1796613678; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
-        b=JRN25vLFeEKZJm+568IwAOAOLNeOsOe9pA0E25ziSEwXoajpdzkxaBkJeiW+iLM46h
-         +oZr5wz890Ob9GQoWzAxQpyB3q/zDnw9FpfyCI3J1Q+iODbZ0coZ4G+1i5PAfuXO2JUQ
-         t/DpmAIAZIsTzKg7njDRAVZltsQvmkyv01oIIyHu/TezHFIY0C08GthWcQAonrU6L7Kl
-         7JrVzZGpOfSk3gmVQYrI7b+J8QJpoIdq3C3T1tiMMWjwm+OuBUSxxscAM/375kLYXfQE
-         1wrKJgV1Ky+o0wK4uRTdYKwEGjg4Jp/p6AjbmBDd3vQNdyC5jnlY8GcxzK7gPH3CA2xY
-         B91Q==
+        bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
+        b=dlEgvzqtS3DZ4CH1URm8dpICvZQhZetrqPFUh5w2H6a1Pr01gXzdI88t8azjhGxJSv
+         UBoZ3H8zgJp00PxLNz+2MXlG5wH4AdRjc0sP29oa5LkBYeXsHIkPezWg4cIEoZBlG1VV
+         lK1Hp+Wy7OXa7xIrMXmbPhecxyqxo0vkq1Qlw4pz2ATAa3zfdC3ihIEOXmlLjUDBw8ZL
+         Zqyti3XuB/4+VwdenO1Cuo4f0b9aud3uQIBwMSEhytErF2bnk/qPxHQ6IcewbuF/cbXX
+         7aYN9MCORvbIXU4lQf4JpPDM1S7pANEAxAQXiQO54JCbU33mMK4VZQyD1Y2DXDjguidf
+         scvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008707; x=1796613507;
+        d=1e100.net; s=20260707; t=1796008878; x=1796613678;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
-        b=U0+bSveXbRAL3nOhSD9i3/1bQlt0ou87l57RPH8pdxT/Knw2JBsLfaP5GzYijIof4v
-         hTa1+Co9bACzUzjKWvePp5YzuEaDjivc0YO6immmKYoeRVYBbhFWMS6/tfVddhi9VRi5
-         SzRCMon8PGijMRxCP1uc0gwF3d7i4Qhl0KokPJtVgxJawhpKAgZW3l0OjUXDZEmsbbjx
-         m89DQ6tww4a0LUOUYl9ZGN687ZCGFv6Bt6NvS1KxAW9Es5/96dWcm4Ojrlojgr3EqMOx
-         KTmHiAAw98UsgMo7L0WomGu38GXNFxcKiG6FiKNp4jrs/qpeFaLzHHV4PMVrM0PPeABY
-         xYnQ==
-X-Forwarded-Encrypted: i=1; AL+hErHU/3oxJx95bcGaqvV7/LlXbfR/Q4De+M5TgiFPyWRdUKCFSJiWU07pdZfC1h/wYloMPh/nMQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+MY+9kGdzEKrUF8oUY+386x1iC1qkuqUXqWsZ2mgeg9BfK9Cov
-	ywdjsYmJvbk+Q0+TWp8ApEORleyWFyaD37h2EgMjAh7OQfWHOIL9Nd2dOb60kOtqS4I=
-X-Gm-Gg: AZFdTZcKjpSbTcHcjWQHCS+fSCfMiQmPIrzYcnmO2+0unsEsHfU8ckZu55DrS/9qYra
-	N7EDVIxJ86uUxXFjAuA90KDlsOegqPQ6P/nkV8qI7Sj8J8bf/3rcyfIJ/hhXLbib4EdD14PKoVd
-	S4kT59qp4opPEYEYZmw0kRzpQQ1KLeFf43oV4UYzrC0KCFge2qxd/zhrMyiNIJaxNzuyf7OYO7d
-	0klaRfUiWEjY3jn/BhcOprPRzhNF2hXNREgrin7Fl110C206PmnmVP/IQozm1snzB+138Px2wOS
-	AsFOhU/AcvP2uCo7mo2Cef0OKCLJ/eWCS988zFSN6OoDpzQzG6dbp+mv4tazSG3jVfpKydvv+V+
-	moqEfljwWEA/BypXpoLg+Q5ewtRjzZ9pW905auA9oqfGOCuDNapVnF/zlApUlI81oLkAqOOjf9w
-	tjmhZQ2rJ5846bzw3zGnLnl2qvBOHwDkMSVXzcWIKQI8dUbqkk5KfP+P1C4O3AqtE5EzwIjcPLa
-	TzWHEeraEH1Czc49EOILfxFTIOsTXAKu2QyPztnTqcFVU9FvjrntBY1DCAgR2UhvfYL2T2EgUPK
-	b4/vCdvOV5fIG9A+QPt9e6oQ
-X-Received: by 2002:a05:701b:4555:20b0:190:8f72:445e with SMTP id a92af1059eb24-1b556877915mr35091178c88.11.1796008707137;
-        Sun, 29 Nov 2026 19:18:27 -0800 (PST)
+        bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
+        b=Jc0bBKmJP5erTZcj7XgdfW5J+h44irctw4q7510LXFR1Wq1/s83SEmQrSPebYJhjji
+         8kMBobtWXIdFAJsyfptgcIbBdOjOWC28T+8xsg5sTFPlykGTHlOyQ/8pxiuqxr+Wuchf
+         jlyykrUUglsbHbF/cfUijnZmNF9yqnNMx5F9N5DS7BGRgl6C2NV7d5q2gfX38ICFdNzf
+         l/YKvPNPCyct6ZBCHOJY+T8F/qcSl2fusOOZeakFjLXKe5BbzdFqfcLe9NXoPOa3Wpl3
+         vyNPapcvo4IropFnhmJOBhfuQFrqpzv/kjCBsRLdWM4RAutSE5XdJakA4RlA2nvMSh+A
+         VZpg==
+X-Forwarded-Encrypted: i=1; AL+hErHQqrqx4V8GfZUSRaRPhmRwarkacRIAmM8W+Pntv/6i+6SBU/YzD7K7mWAUZKu6ISi+P5ZKWg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9dssB1x6v8tlEpimyc29OV6Y5ReW+S5qGfal1Pb9wKw7RjD2gM
+	yuPeUkRsnehBaHBWhG20ciI2gmN60fXiuFH71Lec+6Rp4W0nMJphuP/PKHOaiJI88w4=
+X-Gm-Gg: AZFdTZekbZQ+N3Q0IgrrOgiVfky72+12W9NXT4U38AIat+eGq/ZM0keI8Z+wHaRQnF9
+	310XYcUqK/t72zP/1aj3Xgao3va4FvL0sypmzir7sG+ajPEXqGVaAr5jgOm6sSRok89TqHXeR1I
+	3hleDsBu1JcVoomFUx3KQ9fmi6UBEbkyfn3rMTtRMlXw5TU56i+YgkCMTkNrteS9TrkOfY8fv/1
+	JMPmCZ/9yMVlg1Wgxgd2ZhaGOnq6J+KfdJelJuKi8a43sflC1hMWUNiIAXOe05hGcbryVx57LTQ
+	b2h2kzJ3gyNmVwzJoHQpNj4/59Rw7R6/OsRXQ8ikVGHPKKqEnn4K+RQ3Zb3JPKJ+zeWFEXdZIRr
+	zzZDOovCiy1Pmdp3fP7xLNuFOQLeWFxEqQf/5UrO1oKhBAE05aPvzQR0hmjRvVQYMnw4itFnOkl
+	nBuXBIRJUYXoWkvmgngPHEKMV86UWVWJS8QplOKlwMp3XU3Rx4igkgvcJstss0FFMcqPcpTo/7U
+	huUGDWw0bkMTokGI3cv3Q5stomIoKoVp88QlygSnsx9oTFVrWTNElwv2nbdzt/StzDmYX8eUmZg
+	bacNep+m/BXTvNOSAF97NctFqg==
+X-Received: by 2002:a05:693c:8604:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-386b3e6e883mr19027260eec.26.1796008878101;
+        Sun, 29 Nov 2026 19:21:18 -0800 (PST)
 Received: from omarchy ([98.47.114.6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm86058760c88.6.2026.11.29.19.18.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm79385114eec.1.2026.11.29.19.21.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:18:26 -0800 (PST)
+        Sun, 29 Nov 2026 19:21:17 -0800 (PST)
 From: Raymond Berger <ray.berger@archive.org>
 To: dev@deq.rocks
 Cc: Sven Peter <sven@kernel.org>,
@@ -89,12 +89,12 @@ Cc: Sven Peter <sven@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] Bluetooth: hci_bcm4377: check hci_register_dev() for a negative return
-Date: Sun, 29 Nov 2026 19:17:50 -0800
-Message-ID: <20261130031750.26239-1-ray.berger@archive.org>
+Subject: Re: [PATCH v3 2/3] Bluetooth: hci_bcm4377: probe again after a resume through firmware
+Date: Sun, 29 Nov 2026 19:20:58 -0800
+Message-ID: <20261130032058.26628-1-ray.berger@archive.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127132501.262651-2-dev@deq.rocks>
-References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-2-dev@deq.rocks>
+In-Reply-To: <20261127132501.262651-3-dev@deq.rocks>
+References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-3-dev@deq.rocks>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -106,22 +106,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is my first time replying on the kernel lists, so please do tell
-me if I'm doing anything wrong.
+Tested on a MacBookAir9,1 on 7.2.15, with your "wifi: brcmfmac: reload
+the firmware after a missing D3 ACK" (as carried in linux-t2-patches
+PR 80 [1]) for Wi-Fi, not your brcmfmac S3 series. Bluetooth came back
+after S3: 4 of 4 resumes on AC, 8 of 8 on battery (45 s to 15 min) and
+3 of 3 with audio streaming, plus the 8 short ones in my 3/3 reply.
+Most of these runs had 3/3 applied too; 3 of the battery resumes had
+only 1/3 and 2/3. One other resume failed, but not because of this
+patch; see below.
 
-Tested on a MacBookAir9,1 (BCM4377) with an out-of-tree re-probe on
-resume (linux-t2-patches PR 87 [1]). Without this patch, both resumes
-I tried with A2DP audio streaming at suspend hit this bug: the
-re-probe registered the controller as hci1, the PCI core logged
-"Driver probe function unexpectedly returned 1", and BR/EDR stayed
-dead (page timeouts) until reboot. Reloading the driver then oopsed in
-bcm4377_enqueue() from hci1's hci_cmd_work, which looks like the stale
-registration your commit message describes.
+One observation: the re-probe's function reset lands at nearly the
+same moment as brcmfmac's firmware reload on the Wi-Fi function. In 59
+of 65 logged resumes the two were within 50 ms (mostly with PR 87's
+re-probe; with this patch, 8 of 8 at 13-27 ms). Once, with PR 87, the
+Wi-Fi firmware crashed 2 s after the overlapping reset ("Firmware has
+halted or crashed") and Wi-Fi stayed down until reboot. I now unbind
+Bluetooth before suspend and bind it again once Wi-Fi is back, from
+userspace, so the re-probe path isn't used; that has given 0 failures
+in over 140 resumes. I can't prove the overlap caused the firmware
+crash, but it may matter for the brcmfmac series too.
 
-With this patch on top of PR 87, 11 of 11 such resumes worked, with
-two different speakers; with the whole v3 series, 3 of 3 did.
+The failed resume, with all three of your patches, was the only one I
+started with a bare "rtcwake -m mem" instead of systemctl suspend.
+While suspending, before entering S3, the root port logged a DPC
+containment event (status 0x1f01) and both functions "AER: can't
+recover". On resume brcmfmac's reload read 0xffffffff and failed
+(-19), then the re-probe failed reading the OTP (-2). The machine hung
+on the next suspend. I've seen the same DPC/AER pair once before
+(August, 7.1.8, in-tree drivers), so I don't think the re-probe caused
+it.
 
-[1] https://github.com/t2linux/linux-t2-patches/pull/87
+[1] https://github.com/t2linux/linux-t2-patches/pull/80
 
 Tested-by: Raymond Berger <ray.berger@archive.org>
 
