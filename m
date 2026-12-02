@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223288;
-	b=Ne36iWGsdMFv81x0TPVxqtLX0c1WEQFM0CrMg6ORYX/49x482qweNMVcq8RD7WaUwNMk
-	 6qgK6zmRyBVxmNtacE3YIlmo3dT2FOaSNNMUhTTY6wszCzc/wBwg4PIEmdsY1vppGwFPl
-	 Ir0MTxX9VUcn3A9PYCvYDwm0vD0kA6G0egoUXfvPrrveLusTRSOe6xDKPWob/MCqSpFg/
-	 zxM4c0gHkAN8ZtzYdPyG+KNxJ5C5MQSVORZlP+3qju+JIkVrFKEsheaeCAEABmLFjlCDI
-	 gxCrtR2/4luUae5YOUlTmB/MRjmJ/LuEpp5vPWovg46AeHtJtzpcldcSjyVbEGgDjEw==
+	t=1796231578;
+	b=iFyyJLIOpJlP3hfnhpzBB3nH7+2XCl9Xd77sD9qadhiOYfvNUvCJTTdDUUtT2TfEATDa
+	 qyxccjeTDdug9JmOlHm0TIEBa7oj4046KPw9HJg1MbqDthA2e2FaZnqP24RymdzPXiPMV
+	 5jooUYQhBnxYrYsWTvYbN0SUbnweh6CxlHdXHWVKTmst7D2JpLvEwyQU7x8VJ5HR5Sk4h
+	 2ayuBfV4oV2a/uAd0K/idw1syVLtSyKSNAmFjYy5j6xMQxYRvF6/H4RVWfYH1CZLyYIr+
+	 oryrheBiJpQ8Jolsc7Js9pdATzNJr40nAXWvoFUFifLG9YcPmS7Q0vel/js0yuS7GFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223288;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cuWeO856cOBB1DWrzQIcjeQljTLFtFfu390av7BbEmE=;
-	b=dMEDHbZ8csuUQ85o5rElmHpncp8Y3EUWM+QXNnRPkcnKyEBsq15XzqBoFMIkCeevIx4Z
-	 FoRE04YCQ71ob0K5AK1FO5/lPHm3kA2eFR70IB3pV55FjpbKdouHB5u6wrZ4/N3EhbWNJ
-	 JXmv4LslhNC4436L+cIQxe1yZdpqmgH+3k1/auYvNKui+hpm2BiIpJppGprNgg7HPWrxY
-	 k349Ug0yTeL3v/SoC1OXbRHR1fX4diKVViFLDwe39M6GrSs65HPsca8Pfa/W9HQf0hdMj
-	 ccgDFx44qeEcr/YnyOp2nOcRa1GhTez9pvFOZyvwGMOvCHpvdXrnqWzoLBIwFjlAumQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231578;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=b4NJZaJ917QdS4djUw5QLHfI48NYbk/O3eL333oyKyQ=;
+	b=4hdntkttgDgE01OFiuZXqGSQbiTfHWnipNaGiX61q2TDMBFGWsxdzeUDuTqk9+AdO8e0
+	 T9omQ2yzbiN4Q6RX+B+fXBe/N9K+anFwiLSulELR9g7UbO31Nj9G6EcONd8TTcluwOGK5
+	 iDjy9Bq2+KdTJM+fgZm7XeuReqCtntGUhj8jm4TRjACX581JR+p3LpZeTw5LmHcEaZncG
+	 UsM9nkmWA+0hIU6ePbemoDY+PoDbOv53XzMojZVBi6c1ye1uktDa4g5vMaAQdkZyKpJ+P
+	 GHkxdPejEXhgpF9fjw4sKxHb+qEkiAS3vbxvEyMr+Gqf2fN5rIzvi/tIJg7Cz//XWKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwsAg3Uq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8ZR9oeQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB274606A322;
-	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543E0606A31A;
+	Wed,  2 Dec 2026 17:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwsAg3Uq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2C51F0093B;
-	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8ZR9oeQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 320171F00893;
+	Wed,  2 Dec 2026 17:12:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223288;
-	bh=cuWeO856cOBB1DWrzQIcjeQljTLFtFfu390av7BbEmE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VwsAg3UqZ6QdLE5z1T1PfAhq/8Zwq3yNJvrpREjFUzMUWuev4CvUixBrSsZ5eIUuQ
-	 KuPbC+NmfKcTuIc9twaTkUWg1knxhXcDmTl9TY0vqsomCkKHkChdDMPrkROejawxgu
-	 rV2wb0D8XQg8WZeE3L9sbeGQghy9Lt2DUJGHr/DdOQ59lkwS072TFQDnHpqpK5ziCr
-	 u5Vqad9pUsEFuIoSJuIQxcY455U3/khi7LhDGhIfNhf2IUiKX8yV1BpeZDMvzjXKxO
-	 olEs7o2l8GbOcQi/J8+vwT5R8gC8+KddopdSN6OhDUa73WcqUKIIaOafQQYxPo/Cwd
-	 l9g/AX9UJ66QQ==
-Date: Wed, 2 Dec 2026 08:54:46 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Michael Reeves <michael.reeves077@gmail.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Hector Martin <marcan@marcan.st>, Neal Gompa <neal@gompa.dev>,
-	linux-pm@vger.kernel.org, Janne Grunau <j@jannau.net>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Peter <sven@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] dt-bindings: cpufreq: apple,cluster-cpufreq: Add
- M3 family compatibles
-Message-ID: <179622328574.2469678.11948916806063137497.robh@kernel.org>
-References: <20261122-m3-cpufreq-opp-v2-0-3c19963f55ee@gmail.com>
- <20261122-m3-cpufreq-opp-v2-1-3c19963f55ee@gmail.com>
+	s=k20260515; t=1796231578;
+	bh=b4NJZaJ917QdS4djUw5QLHfI48NYbk/O3eL333oyKyQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=O8ZR9oeQ5EGDvoXoQ9RuCpOnN5EEAfqbqbQD1fB6GbtqJSYpncuKaTrYaVMypo1OZ
+	 wvcjp5TuLHm4x3apwZexHJ2L4whZiaGEw40+UymgfFwL9kHyCj1lDpQ2HbKiW7szUZ
+	 eYhYWNJd/DSYx5vaQqLXt+3DTd+YCys9FfNeDAuKhxJ2l46wFe6It1PIPFrW2GHMDZ
+	 EKDZlKGR5NP30Za+TV3lQpGyh+mYvUDoGVZ1HzKZHhCuN9KH6IytVi+X+YnES9X+h4
+	 PdpW2GLsMrAc6sIxFKeif0hQHVQPmmaRUvFENs79PQqy7jP+lqsJwLHJ4HMD65Q3GP
+	 wdPCJwE3E7zTQ==
+From: Lee Jones <lee@kernel.org>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Stephen Boyd <sboyd@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>, 
+ Lee Jones <lee@kernel.org>, Michael Reeves <michael.reeves077@gmail.com>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ mfd@lists.linux.dev
+In-Reply-To: <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
+References: <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
+Subject: Re: (subset) [PATCH 2/4] dt-bindings: mfd: apple,smc: Add
+ t8122-smc compatible
+Message-Id: <179623157351.167.8704134528197013035.b4-ty@b4>
+Date: Wed, 02 Dec 2026 17:12:53 +0000
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -64,27 +65,19 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-m3-cpufreq-opp-v2-1-3c19963f55ee@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
+On Sat, 21 Nov 2026 08:34:16 +0000, Michael Reeves wrote:
+> Add the apple,t8122-smc compatible for the System Management Controller
+> on the Apple M3 (T8122) SoC, which is compatible with apple,t8103-smc.
 
-On Sun, 22 Nov 2026 00:18:22 +0000, Michael Reeves wrote:
-> Add compatible strings for the Apple M3 family cluster cpufreq
-> controllers:
-> 
-> - apple,t8122-cluster-cpufreq (M3)
-> - apple,t6030-cluster-cpufreq (M3 Pro)
-> - apple,t6031-cluster-cpufreq (M3 Max / M3 Ultra)
-> 
-> All three are compatible with the M2 (T8112) cluster cpufreq controller
-> and fall back to "apple,t8112-cluster-cpufreq".
-> 
-> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
-> ---
->  .../devicetree/bindings/cpufreq/apple,cluster-cpufreq.yaml          | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
+Applied, thanks!
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+[2/4] dt-bindings: mfd: apple,smc: Add t8122-smc compatible
+      https://git.kernel.org/lee/mfd/c/305ccd9d991c
+
+--
+Lee Jones [李琼斯]
 
