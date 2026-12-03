@@ -1,125 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295277;
-	b=qQFprYaVBGzKAVE0HXB195B3/RPHY9joTGggQc+C+WI9raetDDmoh8uyh2YUsdhbLXu/
-	 Ue9BtawAjzKsOWlqNCtXBVczBX+1CXEf43qfJs8Mn9XpXFx9GsAcvCVZA/Q7mYDJSJOD6
-	 LxhaXpi9G9S7Rbmr28ySZY9F/oyHyCNnTXBcAeRX7Q1k0rODJ7Am/q9UkZfCFbhtRUgSh
-	 hdA8wQ81b9HJn0KsS8tMKMYU4yLrecB3ep9dQd9fs1DYwDjAXHRa+jwiD7yoRuSxaqi7W
-	 gUqSu7nulZIuTJvHtNhNI7GzsK8P11GMY5cAcGHUriA7XRNaX3U05vv7hGCokw/GFgw==
+	t=1796302057;
+	b=ZXiEv+AbVW94sS26NVGPTvu5RJMiGSW+nM/rYmFo7HuIBNJp198PG60qkOXWD3AIsiSN
+	 SJ788uosp+4gkHQEl4Hq6vTRCsxfzH1AdfvL/b8p12sM24EIrqkSiqtNbSw3pbmUH6M+e
+	 O55O+FwpTJ1OsbWz67KMPG4fqvIxHSWvVnfdZ4a2wM6+G1ZCZBdFhpSZv0UfGrZwPQhfJ
+	 G/9ldJQJ4rYmFtCF6Bjia3ple4sGe6BBumZCnobub/TGUjnK+xV48Pb44g9hCzWMDx6Sb
+	 czdv2SVoEDgFPhCXOFLa4bQvC8ODYC5RdQmBkDo5Qtqu3fyaKQ01xBxemU0fU1FEVUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295277;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=5ycgFY1oSBQ4YSDS2wiAEES37p01/RgkcDVX3UeEcGI=;
-	b=Wv7iGwv+Uhc4bD7fdUNCfkblXk1JmFIKQ59VYscaeeQ+Bu8YmATWIKgWTJ3m3dgGtX1s
-	 TQGmbtQ8jxT886GUNnjTRGhoO6bFBgwqokROIg0zOqKd/EGmdiJzztmD/Dl5Wb4Sm9WVd
-	 eZUd8WSxAOwMc9uv+by1OfVtPgbBIExv+qlIEp3bn/qJcogrbxJ7UeGbbNyCSkxvvKqf2
-	 HLsLrpBnbtPIPwRmB3VXVCR+mEzSQfoqkerkjB6+2lFX2cEtjl6Jwlk0gJTTU4CVqygD5
-	 jl58ofAo+qGX4JRj0G6Y++UaQzrhGBB60pJByePuj0sjMPigN02LY0eqsPK5GNk7YEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302057;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yfsirtqDTEcbptkfdZsJgJD6NOsWRAJkVacJQOQBKSY=;
+	b=zj/CtXj9crqXEG8iBVwD8NKGuEkOu2eSPSGHuYLV/TzgSvbOCi5gbOxA4k62L77MOSGu
+	 Wi1zE/B7z4e1czSNU+FX+4J49V2Y4FeOvEGsJC2LRL0OC3rcwwkQuMPqniRrugOyAJt2t
+	 XkvHXysvDRyQwKuvAev1/FIPV6+OohUGdsx6vMO20T55+sG+inaBSNFvcolzikVLsHwg1
+	 nkpDuGntbWxhg7jIG47/pjV1rJ7fI4UkbBR1ySc7deRAKlF/M1XqXLzwbhXjw6+6u4UZf
+	 W6kFSE1+NVKUf+6tDaRbBolGW77Lw6DHue41NcwNe8xgtUvQ3iD1z5X6JaAaoDKqH8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rn4N7rIU;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iy0yv76M;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6tt6mZb;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA026606A322
-	for <asahi@lists.linux.dev>; Thu,  3 Dec 2026 10:54:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA026606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626C1606A330
+	for <asahi@lists.linux.dev>; Thu,  3 Dec 2026 12:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626C1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rn4N7rIU;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iy0yv76M
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 068F71400198
-	for <asahi@lists.linux.dev>; Thu,  3 Dec 2026 05:54:36 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 05:54:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796295275; x=1796381675; bh=5ycgFY1oSB
-	Q4YSDS2wiAEES37p01/RgkcDVX3UeEcGI=; b=rn4N7rIUkJi7crtvzehVNP4+cf
-	bDCx/L+weX7PrbT3IhBAgZX+uE+X6PR5sYUPUZJbgVHoie37EGvNCU1xot3TdgDd
-	6cjSnI53Gskgc3vo5aBOq57TeGoMJYQYTbfGoOM7AM094cSTIvVO9tNkYKqKn4ZV
-	mJiSxxWIEYP+gK39MQeUym6jdfNuiRMnl/iVJXilkfXl5i7UG2eYKkAn55OxNxiy
-	opd0ua4XzLdk9YBi5vkS39d6V8JtUazi/Ey0s9F8i+d4uRg+3TlFSAzaOMJmWvtZ
-	ZiwRUT+oD/ihfL8WZfjEDTLXKbp1CRH1s+omuytd+yBJdkYmfHhL+fH03iUw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796295275; x=1796381675; bh=5ycgFY1oSBQ4YSDS2wiAEES37p01/RgkcDV
-	X3UeEcGI=; b=iy0yv76MRCmBfHtSHDeRszMzd7gzeSjkQmJX4n2eAC+Z2yPfEzB
-	YFHT4+ahmvweXX9XDpf4PKJUyisVO665Epsua9dWBD/Caj165+kMvNip1e8iEjba
-	i6SUwypSue94df/K0jLeTVJZzz6C5XkQoHvQK7yKU7ypc4cuhqI/DKXwC7ttrvnL
-	TVmN6uGBvJuaKcNVKmSUZ6AgPHLQ/a8IMgqFvohosOO7B1IjeTLV1L6FMnoijqod
-	rlZHoPwWfaENDZcHIpRSYA/jEH4QtJw0Doriy2iqciNZFUmuOZ/VcmZhBslmlc9h
-	KQcIOZF0tJLJXbK4r67wefGpTgcHMNkbbFg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796295275; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PGFzYWhpQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm2:rsa-sha256:0ixp+H+S28SABun0fTRggFmHKyrZxXb4HQ+9j3cNW4nFwFd
-	7oaptaYqmHKodh7sLd2SY5I/CZQUqNZrXX0wI+iEeYCOfoEyJvXJA/nP7KXt1kJE
-	mI8IaAp38DYvLlTT3TADKu/VQDRmwbFVU3IOxawufbwmnJ/IhLtdUlFF5L35+9e+
-	fVaBOYXTQJgN7HQGzHhFkIAuzwruWDO6lfVce01bbSf4UEAivnGocx7TIqKYKkeQ
-	WoyUV4J4UQitC6vIWBlmSe0Lofj2kZuD7rO5FlGQnmtyMUre+BKgqoiwhlbPzoUC
-	Wwl2mHbFGk0PaiVPBqWJRmnU+Fnys9GN6LuTj7A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:adiyk8icgfxATqqSePMmw8uuMVKOPisE3myNkboLgLo=:fh9/sESMI3snlbEEgMAY0GDFgSAUzO5EZRX1EulaxXI=;
-X-ME-Sender: <xms:a0oRa2ZJCAG-OzqCEEhL0i8PeLZe29Z10-yJ81ly38SkMtmVFTaN1w>
-    <xme:a0oRa48jn55lYnPhD6GbWwbCRJslhxuvryn1RwnW1OZbV3l4tSG3NxmxkHV8oJbAV
-    9wuC3gNrPl3xR3VK0HwXsNOkZS2zC7fO_h6Cs9xjWLCP2xNzX0eHdy1>
-X-ME-Received: <xmr:a0oRa1QxBDC_BFXSxFVgKLC2puLVa4eAyFaXKvxx-2Zuw8lN6c7E8XyT7nyp-B3P-nf_dDdL7ri-R-DH_32L03mT46BeU7N55bo>
-X-ME-Proxy-Cause: dmFkZTFdz/CRq9vEV1LZN8niZdthrK6zBTUd7iQzZLJXjHycERV9wqH8Cnul3Jai+n73Tb
-    gtb6Mj459Fl7IX4Qsz+jVbWIWnD2XkgzRj+XzPGyiKJEGUC7IGmBEsw/KI0vepgRmTn5Q/
-    s2BB9PNUhUwqLM5pmmmQDG+32UOXhi6Zz1KWvyznnKBv9+cU8N9xS3ZsRFg+h2ant470ce
-    LTpdjm6PHVxoZjgu2MLTHGY+UeA/ssqFVyfa4SaduO4Ot8WzVEA/5Yf5f5gQb617bYAlBj
-    G4NiIW6iqapF+ct40iT3UqAh+R8PnNazx85E1mFxwbEDRLbkqai41SMm/Z33Hx5jYTUHMX
-    PLJve1S5wK4CtetSXvP5UlSfRVJhP8ySWW7vPdX1XEA1NWQ1b5SIDhR1McFrSQj1bgGZ/E
-    ol22M37AAEGt5ClDINwRsdU/q7AXZqXidYnbOPYaRoxcNYkJ5++q/0DMZ8/0HpNYcxsYz2
-    vXXR9z6C+l5Z7eewJwPnta9qH0hgU4jeyc8uEOgooaT22jwnqFKGSB3yVzbEG2r4m67Hme
-    0sTwOWc5041MzTBOE3934IDk5JMnCcHZdlz02SD+NFjodcajBqDSUGQ9bJs7k4d7ZPB8ki
-    BHXfWm2NPzoqtSfMehELio1mqT2AaAVmfxd2rcFcxrkPFScQ2AfixKBD0WQg
-X-ME-Proxy: <xmx:a0oRa7L4ashsPi-JvFkD3GejGToIPo4WMbV5bYrrRpkGE0vmsCAz2Q>
-    <xmx:a0oRa_Rgz1PrXu89l4aQoaWBHVGMPonDpLXwtD-WfQv9zNZnwpTHYg>
-    <xmx:a0oRa7KUjICszxAzrQAv1Hbjl_kpEmjMEZaWu9e8dCVe1ENzm-h2mg>
-    <xmx:a0oRa6_bUSYaGwMqDhvaIIaN9tNAGwhnXSa9HJMf-OxHDtPjg5riAQ>
-    <xmx:a0oRa2XPJoz01M-9_SF6erIkgLu5l_gdu7vA06C4d7vwgvuErQ_jPtEi>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 05:54:34 -0500 (EST)
-Date: Thu, 3 Dec 2026 11:54:33 +0100
-From: Janne Grunau <j@jannau.net>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Thorsten Blum <blum@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Dmitry Baryshkov <lumag@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Nick Chan <towinchenmi@gmail.com>, dri-devel@lists.freedesktop.org,
-	asahi@lists.linux.dev
-Subject: Re: [PATCH] drm/panel: summit: Reject out-of-range max brightness
- values
-Message-ID: <20261203105433.GA6047@robin.jannau.net>
-References: <20261127131258.682952-2-blum@kernel.org>
- <7fb2fe74-bcc7-45f6-9457-bf440b91ad19@linaro.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6tt6mZb
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so85041015e9.1
+        for <asahi@lists.linux.dev>; Thu, 03 Dec 2026 04:47:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796302056; x=1796906856; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yfsirtqDTEcbptkfdZsJgJD6NOsWRAJkVacJQOQBKSY=;
+        b=R6tt6mZbtiDcO7pw3GaINLkYm4zMCyRS8lIEFyyF+LqWUPq6mq2d6Tkz6oZ3hsQTCM
+         diF3tBUARmsKtLcDUniRIbR7FVc6W1g8DUfGqk603hiJY0V9r2aYcAZo3dJN/DITFN7f
+         tUWPC78szZwQ3f6hBD/FnUlV4IelDqCK55BKa5D7sdp6Yphzp7r9UPNiFxtO5EzxtW5v
+         DYfAkgLlcNe/yJy51QIp0wupXtLl6KT2xbbGvQixfBYhqK+5wpHcNjoGJT+Iw/KSbniB
+         eN3wZY4rY0SmDQRlwtw7Ta6pU4zGaMm7Y4g3O4eoAEBg7w+Lbq/cjLmJAC80hKpHzxAX
+         IPCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796302056; x=1796906856;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yfsirtqDTEcbptkfdZsJgJD6NOsWRAJkVacJQOQBKSY=;
+        b=0hYspd4CNiKuFlmAUZ0MCnbNnDin3836WJjS8t6SBqNRhS9VoZtvycTAbaDwehDvnj
+         aQ7EG+rPYXuqGX/h+6QR415sRGIvEgVBbuj/iz5ZBafgYjKEF6TAtSkuTIM5fPhVYS7j
+         3QDMUH0TubxCqEAy7s7sbK591V9SN314P0wFHa69KfQaG670u5TD+iJ9g0ruduKe7ssC
+         Ac025nCaavOEPVwNJo1U5rJJES9jETufw+ZCa2hAfQOOQ3Fka+Lxw+iozGieQwfTcY8d
+         1aGGWfP2slHWFQb5vpOAvSUPF64cW6hMGeq7oD2hTpgMk64Y/Zeg1ZzWKYmFf2L55VCb
+         yJGw==
+X-Forwarded-Encrypted: i=1; AL+hErF0/jEcxMphXEPqtm6925FTP5geQa6V0iY58Na/AfI2aXaI0QIwbuVfpTypqFXBn19AYmA55w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/HetWupXAtYvP0Id+x3UPNvbZSWxC9hRg0q/Okw5EkNk7OxJyo
+	BFvmLMeSSE69WiKIBBeRWouPus7xaKnmSuXSlHKQaZr3vTDOpX3wX8st
+X-Gm-Gg: AZFdTZfNOcwMs3C/oEol7whe6zrGDJO6oqmUsJzI5lvJtD136lHm8dYmM027WzLvbre
+	1WDKPq4BDIU+Gay8dUP3rs6DlpkAofDBBHzmUskaz3mmIc09cGlO8aIq8eEnYpOViG5xrnVZ7JA
+	tML4xpvtf8w4X3zVbIt45wwFEQA/pm9oxAH7cOyCe6MfuUp4nhEc+QE1HdQRWTrR6JvRW2cusLQ
+	UXl0ATy2gegBq9wkF7AQyds1wsBEOhOossO9aC76QhVDEW7vnf4b8yciHgaII74DUicTwOBPlDW
+	aNSIG5yWA090pKaXt26oZ+YuKKuyvG7ppF7rBVxPedsarbcm8e2R5Bp6HVLSqt7OMJSW+eOwnG4
+	VfuHZcKIPgToY4SS3QTnFr1AHYKH/CO95W6ztBSWwi5OS8CWUkvzvRD0vewwDvcCFYK5FJNav3v
+	dJr298PVooeXlBFZMJIQxfxOdF6v+ZBZkSn8rhmFIHV4i9TF655CJPsQovBxzRO5/gnIHotW26m
+	xCjAZwPq3JXrLPdt0veWyarnsF2cwG9qL0qMHsjsRRzU0S3uw4MDzGN5HqNXTIbGOhL7VFUsHjv
+	mpykIIO0ugdxwhAH0JwNMd8xOa/U0SLHijs=
+X-Received: by 2002:a05:600c:a08b:b0:4bb:6651:9eda with SMTP id 5b1f17b1804b1-4bb88922ca4mr798907885e9.14.1796302055607;
+        Thu, 03 Dec 2026 04:47:35 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm85126256f8f.2.2026.12.03.04.47.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 04:47:34 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	David Lin <CTLIN0@nuvoton.com>,
+	Lars-Peter Clausen <lars@metafoo.de>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Peter Rosin <peda@lysator.liu.se>,
+	=?UTF-8?q?Martin=20Povi=C5=A1er?= <povik+lin@cutebit.org>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	patches@opensource.cirrus.com,
+	asahi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH 0/7] ASoC: nau8810: add MCLK support
+Date: Thu,  3 Dec 2026 13:47:26 +0100
+Message-ID: <20261203124733.2101884-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -129,73 +109,46 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <7fb2fe74-bcc7-45f6-9457-bf440b91ad19@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 11:31:54AM +0100, Neil Armstrong wrote:
-> On 11/27/26 14:12, Thorsten Blum wrote:
-> > device_property_read_u32() reads the "max-brightness" property directly
-> > into the signed int max_brightness field. Therefore, values above
-> > INT_MAX are interpreted as negative.
-> > 
-> > Read the property into a temporary u32 and validate it before assigning
-> > it to the signed max_brightness field.
-> > 
-> > Values above INT_MAX now cause probe to fail with -EINVAL instead of
-> > registering a backlight with a negative maximum brightness.
-> > 
-> > Fixes: 40115947b59f ("drm: panel: Add a panel driver for the Summit display")
-> > Signed-off-by: Thorsten Blum <blum@kernel.org>
-> > ---
-> > Found by code inspection and compile-tested only.
-> > 
-> >   drivers/gpu/drm/panel/panel-summit.c | 9 ++++++++-
-> >   1 file changed, 8 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/gpu/drm/panel/panel-summit.c b/drivers/gpu/drm/panel/panel-summit.c
-> > index 84435be52424..2d6fb9e08ddb 100644
-> > --- a/drivers/gpu/drm/panel/panel-summit.c
-> > +++ b/drivers/gpu/drm/panel/panel-summit.c
-> > @@ -1,6 +1,7 @@
-> >   // SPDX-License-Identifier: GPL-2.0-only
-> >   
-> >   #include <linux/backlight.h>
-> > +#include <linux/limits.h>
-> >   #include <linux/property.h>
-> >   #include <drm/drm_device.h>
-> >   #include <drm/drm_mipi_dsi.h>
-> > @@ -67,6 +68,7 @@ static int summit_probe(struct mipi_dsi_device *dsi)
-> >   	struct backlight_properties props = { 0 };
-> >   	struct device *dev = &dsi->dev;
-> >   	struct summit_data *s_data;
-> > +	u32 max_brightness;
-> >   	int ret;
-> >   
-> >   	s_data = devm_drm_panel_alloc(dev, struct summit_data, panel,
-> > @@ -78,9 +80,14 @@ static int summit_probe(struct mipi_dsi_device *dsi)
-> >   	mipi_dsi_set_drvdata(dsi, s_data);
-> >   	s_data->dsi = dsi;
-> >   
-> > -	ret = device_property_read_u32(dev, "max-brightness", &props.max_brightness);
-> > +	ret = device_property_read_u32(dev, "max-brightness", &max_brightness);
-> >   	if (ret)
-> >   		return ret;
-> > +
-> > +	if (max_brightness > INT_MAX)
-> > +		return dev_err_probe(dev, -EINVAL, "Invalid maximum brightness: %u\n",
-> > +				     max_brightness);
-> > +	props.max_brightness = max_brightness;
-> 
-> >   	props.type = BACKLIGHT_RAW;
-> >   
-> >   	s_data->bl = devm_backlight_device_register(dev, dev_name(dev),
-> 
-> It's pity the property bindings doesn't provide a maximum value...
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-The only two users have a "max-brightness" of 255. It's extremely
-unlikely that there will be additional devices with this panel.
-So we could add this to the dt-bindings an use the much narrower bound
-in the driver.
+The NAU8810 needs an internal master clock of 256 * fs, which the driver
+can only divide from MCLK. With 25 MHz from the AM62 AUDIO_EXT_REFCLK1,
+48 kHz and 44.1 kHz both play at 48.8 kHz.
 
-Janne
+This series lets the driver take MCLK and make the system clock with
+its PLL, along the lines of the nau8822 changes, with two differences.
+PLL_EN stays with the PLL supply widget, so the problem fixed for
+nau8822 by commit 390cdd61a947 ("ASoC: nau8822: reprogram PLL after it
+has been disabled") cannot occur. And the PLL is not switched off while
+it is programmed, as in commit aeca8a329502 ("ASoC: nau8822: Add
+operation for internal PLL off and on"): the NAU8810 datasheet does not
+ask for it.
+
+Tested on a Verdin AM62 with simple-audio-card and mclk-fs = <256>, on
+6.12.120 with the series backported, also with lockdep: playback from
+8 to 48 kHz and capture at 8, 44.1 and 48 kHz run within 0.2 % of the
+rate, and a board without mclk-fs keeps the old behaviour.
+
+Mehmet Fide (7):
+  ASoC: dt-bindings: nau8810: Add MCLK clock
+  ASoC: nau8810: move nau8810_set_sysclk()
+  ASoC: nau8810: set NAU8810_REFIMP_80K only once
+  ASoC: nau8810: Lower debug print priority
+  ASoC: nau8810: Do not configure the PLL if freq_out is zero
+  ASoC: nau8810: Don't reconfigure PLL to the same values
+  ASoC: nau8810: add MCLK support
+
+ .../bindings/sound/nuvoton,nau8810.yaml       | 51 +++++++++++
+ .../bindings/sound/trivial-codec.yaml         |  3 -
+ sound/soc/codecs/nau8810.c                    | 87 +++++++++++++++----
+ sound/soc/codecs/nau8810.h                    |  3 +
+ 4 files changed, 126 insertions(+), 18 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
+
+
+base-commit: b5b604242c1cc418d202d29d73fe8ec2db833a03
+-- 
+2.56.0
+
