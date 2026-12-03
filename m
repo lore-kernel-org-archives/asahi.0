@@ -1,84 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287918;
-	b=X7BsX+1CbhbjvL5Hi6LlwE6nV9i2Uq9EuLwmBdQGBWk0l3dSjumJwoFdcINK/+/W6jiG
-	 Uerbco1e91BOemm/rHzNkDToBlpcrJPV9YiyXIS4r1KERki1U3+NZ06OzLL8+d9jwK5s0
-	 ehQVSYgHGUGbWF397CTMA8MOoCgCJFLYAbD2FwrXtJYRxJdL4B3xVeuOSHdIQVR23cCWj
-	 b1KpvVf4JCtMa78IkAbzV12Od8IpiXvcwvHTWSR0wqtN+cEbsGJouZGQg46nJ1nOm+3sw
-	 b/FwnprAqAlXwQ4Ah0kMjLWamBejPbWzVIKASICfbF3LAIkKIEn2HtidManbjkdpmZQ==
+	t=1796293919;
+	b=4HhCW1puLLJDIywVTOBmi4gFYWZv3n9M2wI2ZqV9klBxs8qcr3JF3GWbAcr1q0/2bJOB
+	 WZoka6OkP92aB7VQY2DoVFl2toGy54EAl7wx7aOEfF9dYGwrOFe+bsEb0UmT/K0qBr4fQ
+	 6ZFqbWoMutx5cIcM3FxGQdAP6/hDebWownS9Y6650QMtFQ/klP9/4tY8+aZaIo1IyBxNj
+	 N0MC6/TCgN+dLeem0RIahDL68/s1NVGQKAXLufg1rABLrZXj41IvE1BW1uHgZO19at0RS
+	 LbokQBOruu3Irveos9FO9aLbMCfvi2q42VhpoKVtiwKcugRU4/0wwEFn/HUR9zti02w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293919;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-	b=w3PELTNPiPkthUC2y6hQ49FHt+3o/OEvykI+8IGnjauJ1cY7carr7jkPVJvUVTHGwx/U
-	 Z8HWB/NlvtR6IWyJUSYS0AqnKjwFFswhb2EUaK5z+cMHvPIIoXTcWFmP7gQfhkjRWA8Xk
-	 GjjC/83PtnrHbh/v5/8qyWQO8Ik2y7/AuJVEdfxgti17wrR/hCBdkl08GMpfqdzrulrrF
-	 FOOH9OvQZpnRx1IUYGALW4DsjBiB3yHkMGWGjf+vKlZztMpAqepeFOzRTlhB8kOgAx3Bq
-	 Js2NBRt1SL+84/ibGTSbXy9hXLYThVLqJBx4IBWeDYuCSDd7Pg23culd69WqoFX3Jag==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9v1XkTIuFp2TJkCN2Rf+OrJ+dVtihIjclU/atyEsvRU=;
+	b=CCeUJbnKrukcxAU/qAgm0udsHqkwYmRhF2RXWRONSJnQxu7iBQKjsPIwYDNnYZbMDcnk
+	 vjJ6odO03ObLuAObNSQVIAMOzcWFWnT/B4gpuu/eTt2mKnD00X+PALXIjKbTIuA8uSRJq
+	 83ILM0HSUSAFokHNvlNJF2L1imagOWx1ziG9r/2TWS00iGhvoNNacv7MKQtbPOi3YJue+
+	 hP5e83JllM2SCqhutsobH7kiCrILtPIXR6UydyZUm8IqA1GqWLUzOuZ0TQmA8lXgcQ9KD
+	 gHVrTmc3Z7HrsAiMDjdR7XBPVW0JJT/o2OOe/ZJ3o/7yISlYitOXNt4PmUv+jiQ8jpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=CRrcy22v;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZAjoxStM;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE69606A698
-	for <asahi@lists.linux.dev>; Thu,  3 Dec 2026 08:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE69606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71F2606A322
+	for <asahi@lists.linux.dev>; Thu,  3 Dec 2026 10:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71F2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=CRrcy22v
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso3318740f8f.3
-        for <asahi@lists.linux.dev>; Thu, 03 Dec 2026 00:51:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZAjoxStM
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so126258705e9.2
+        for <asahi@lists.linux.dev>; Thu, 03 Dec 2026 02:31:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796287917; x=1796892717; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796293917; x=1796898717; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-        b=CRrcy22v/C5RzVeYQ/Cl0Ax0pu2B7zNsKUeVjj2vu4Hx2b4Q1EMrQfXJoy0XgpD1rb
-         4LLHdGkco0vUzIm9BlwO6UuK1LMOgmj5njvvu/CY0IUboyls9/IOZAlxfCKUtU0T+Mll
-         gJBSCJXPbsQ3MBvlyVGM6cudTHTgCGkoivvXA=
+        bh=9v1XkTIuFp2TJkCN2Rf+OrJ+dVtihIjclU/atyEsvRU=;
+        b=ZAjoxStMf4vwMpl84qQZR1QbZ4uuNtaqEJBlwN3llWYaFyqVFc9H8TsLXO+oQNN4uq
+         mFh/SFom7NdHcua1QCkbSgjXSTKQkVCGHaBIyeTfGGkB0pc2+/S2KP2HOT0CHOzLRM8L
+         LRMhf/a+zgGSHNBf1+XkZo12nT1TJBlkbrkuF4yvazH5nyqGLlA0idUVNO4+eWMDcmiS
+         LjhjxYxy6OAto6tpPrEejVHApupxMAdEFaR1XCk4Slf8eQrp/B5EWYcZJy+St0jTwD/j
+         GauW7+nKghMsM+rhGgc8gsnrh42S4xVFgp4wgTyJNJg0fAqKHSPQEz7qEWo2bcI8XztS
+         ++1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287917; x=1796892717;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-        b=sbUpMx1As2yVhVXaLDXOetyUG//TlR3se3cEHnjdslLjHd/ki/hRecFu9JIVCFw9xf
-         7O1zW69ufM5IPZ0EVgq+7Ki4Be6a6aTDyg/9tc5zHRu8Ob4laNEV21cMuF8S8w3ePHr0
-         WNCcDTtqZXJNkyT13E/38zatu6GdgA50sOAkEivqOC8jNQ/SgKZ5KR975lRC+u8M8Cd5
-         vk75C4CVRQuJPNvlZFgASIVu9galis0/aJrzAwOgByVZsL8vM8Qp4xBhLoTrjiBGME9v
-         HhOClw3GErdvUTxy9wkHYjNAOJIHdi5h7ao79X3/GReHUsBzEWG28AwUpTeNeHy5aeBO
-         xV0w==
-X-Gm-Message-State: APuU4Z/u9HNhkNHzaJDm3lQZqsHpzQa2C4UrenrgnHVqgpeVVG8vKch7
-	gLP7M+nBaUnPiWyVMwvDNVIVPXairl+8BW3guOQUikmZAhzi/COLAbPtV6dBcd9aNEI=
-X-Gm-Gg: AZFdTZfYTQmgSFC/W7/ENOA2LuJyRg0DqNQdQ5zYg+hUpd/AEUPYStGw+SJ0cr5u9M9
-	fM7K9jZHiL7FOz3VF+PwvFHYi8sIl/F/vQxFyxrwLj9NBzoYktwH6xUa5riTNB7NSdzZYgaxmeM
-	SLvIm6ISR6rrbeuZZ99oD5Y4N2Ao/YsTAM1VHTFhruzyavNafkzsDgojvYWz1UokEJ/8fUlcMqd
-	sBWArvUZTxqUHornKxizhyosAKTxSZ0gLZNyIie7rme52gDD5w9j5lPsEsmH9jKrKg5mpuwU+Ye
-	6FX1cGy/owCY5xL/HmAGWMM1uj6JxsbYZTrKFn8aY0Ip3w0ceqUgc/VeRG7WyuBXj+Q1/BHC9DK
-	qR7ze8PyWJE3w9HY4Pl9wHPmr6Y+KfXFsD3ECcWc4LbcEBkr1MhjZ64myLLJjCOqb+lEcBc0iqU
-	Z3Bnq/cqgHZgREKnqfyCKoxJWoj2+N+kATy629JdJfIen5Cvr9hh+gC2APi5FylAL4+eREioUSs
-	xueNQT62c+LFV7+B752mhpTkQhgqRNsXiKN+toGZN8ypBnpqnsBRheTgVAE25IiKkSepwcXGTnl
-	ugpA7XJVF7ax2VklSAOuBPK/cQ1CoPijkcqyU7IhI94GspiuTXYC/vQO+rezH6Gh/gFXQvZXYMk
-	BDGDh6vGGvw==
-X-Received: by 2002:a05:6000:2c0e:b0:48c:58d5:30fb with SMTP id ffacd0b85a97d-4abad5ac62emr86099438f8f.5.1796287916779;
-        Thu, 03 Dec 2026 00:51:56 -0800 (PST)
-Received: from localhost (dynamic-2a00-1028-8382-0206-0000-0000-0000-0a68.ipv6.o2.cz. [2a00:1028:8382:206::a68])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ceabeb4c7esm4614661f8f.18.2026.12.03.00.51.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:51:56 -0800 (PST)
-From: =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-Date: Thu, 03 Dec 2026 09:51:32 +0100
-Subject: [PATCH v3 5/5] ASoC: pcm179x: Add support for pcm1975
+        d=1e100.net; s=20260707; t=1796293917; x=1796898717;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9v1XkTIuFp2TJkCN2Rf+OrJ+dVtihIjclU/atyEsvRU=;
+        b=SXSJYg0oVtuphkpwBD/psWfTgbalkkR4BEjO6xzocC9v89cq1A83av4Hgi0UPvoMLn
+         BHozJbhkjBkBhn6q7/UmgVOhv1MJcc9jx5gQMFzG7ER5NbmtKl5WWX2tYiWD/27OoUig
+         q5sFMHseSVv/9iZUOc1qMz4e+rjrdpu7QGBjAvvKbGgZ4q4Y5VpqEtfZMHkio99TLXXt
+         rF8x8hm2OPJtH5RBpb4FRaX9iq5wkCDTTvZj5BH07Xzu81VXrrseTuJ7rtfooOs3seRR
+         3dQPfjY0imb6wlh22hm+jFS2SVMlT7y12A5+HpsSTbisRYjIMgEgkDhOyxtQXVlu8G13
+         Ddiw==
+X-Forwarded-Encrypted: i=1; AL+hErF5jypRv+n6UkJifV/r8C2qYOWDtuPosxg582vUxkiTyzXaExI1+GTL2rdy7HQU3f2MvzKF2g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8WZc49g7zkNlsDe0QF8mWZo+/6A5/RcM7/64nqQoa1dWiEEUWu
+	A8fwOSPns13mVbH5ugW+QgA4fzkBLxYPziV7Suw1uhAcqbnofrEHeyZTuHcoC6B/94Y=
+X-Gm-Gg: AZFdTZdwu5fdcPUft7mXvdPWBro5aCpVqNYeyexD0hmWmNaaFFKQAs0rj4Kx0iaDpcZ
+	ggFN7b1BvNKl+wwXGzP8ftuB103QEr7XYT0m1jFNGM7tXJoq5O6gahNcdjn/+GvY4dMvDihE6EF
+	LjoQsCMdRIpENXIdZtGCEZLOvfw6pyOio2Z2PebqJLiWmIppYipWOf0NtYW6awsv2khKxu/ka6Z
+	tPnILspmvnsM7NUhSZmq8pEF1covcyzl9PQlv7t5HkHPqLr6qjl+rLefMGIHStsJ2Fm/u+Ep/UU
+	dBfiCOYolQtsu9w7Zm6Tdmn+NvOFU2gKXgaAG9zh2m35+NJZH+LL+/MtmPoUhxYYpjTS7kGsBwR
+	m2AMactpxWghFpnUZgpMqynOwOGT6EQnKsZUH/91vXSonV976wb6pa9RD3AyOGGMh1K5N/meQ2c
+	XOi3+muRe4NVs6ZbCe/XfMnccbbfCobr2z5iYbTZKZJMEIR8GNLmQ59mgYwCkA25O3ibmsgD1EY
+	QWgc506R+62wCcoeOzkM6yVyyppLieMnLCOCACRRzE/Med3Ty+5bwL89eN/8GsiCpqJPP1CtNU4
+	/iw7kIzWOnuJMvJ9OBzXa6D2N7z8oNJRONiMV6Sj5zYFdgggmGH7tEb1sAJJOYyKMNkw9aOGcEM
+	AFCV0TGir
+X-Received: by 2002:a05:600c:8719:b0:4bb:e402:33ae with SMTP id 5b1f17b1804b1-4bbe40234eamr21305095e9.16.1796293917323;
+        Thu, 03 Dec 2026 02:31:57 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba3d3679bsm308225225e9.2.2026.12.03.02.31.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 02:31:56 -0800 (PST)
+Message-ID: <7fb2fe74-bcc7-45f6-9457-bf440b91ad19@linaro.org>
+Date: Thu, 3 Dec 2026 11:31:54 +0100
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -88,202 +93,111 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-work-v3-5-e8a96f1c44e8@amarulasolutions.com>
-References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-To: Peter Rosin <peda@lysator.liu.se>, 
- =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
- Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Shenghao Ding <shenghao-ding@ti.com>, 
- Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
- Sen Wang <sen@ti.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>
-Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org, 
- patches@opensource.cirrus.com, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amarula@amarulasolutions.com, 
- =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-X-Mailer: b4 0.16.0
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH] drm/panel: summit: Reject out-of-range max brightness
+ values
+To: Thorsten Blum <blum@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>,
+ Janne Grunau <j@jannau.net>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <lumag@kernel.org>, Neal Gompa <neal@gompa.dev>,
+ Nick Chan <towinchenmi@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, asahi@lists.linux.dev
+References: <20261127131258.682952-2-blum@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261127131258.682952-2-blum@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The PCM1795 is register compatible with the PCM1792A, but it encodes two
-of the register 18 FMT[2:0] values differently: code 001 selects 32-bit
-standard data instead of 20-bit, and code 100 selects 32-bit I2S instead
-of 16-bit I2S. It has no 20-bit format at all. The PCM1796 shares the
-PCM1792A encoding.
+On 11/27/26 14:12, Thorsten Blum wrote:
+> device_property_read_u32() reads the "max-brightness" property directly
+> into the signed int max_brightness field. Therefore, values above
+> INT_MAX are interpreted as negative.
+> 
+> Read the property into a temporary u32 and validate it before assigning
+> it to the signed max_brightness field.
+> 
+> Values above INT_MAX now cause probe to fail with -EINVAL instead of
+> registering a backlight with a negative maximum brightness.
+> 
+> Fixes: 40115947b59f ("drm: panel: Add a panel driver for the Summit display")
+> Signed-off-by: Thorsten Blum <blum@kernel.org>
+> ---
+> Found by code inspection and compile-tested only.
+> 
+>   drivers/gpu/drm/panel/panel-summit.c | 9 ++++++++-
+>   1 file changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/panel/panel-summit.c b/drivers/gpu/drm/panel/panel-summit.c
+> index 84435be52424..2d6fb9e08ddb 100644
+> --- a/drivers/gpu/drm/panel/panel-summit.c
+> +++ b/drivers/gpu/drm/panel/panel-summit.c
+> @@ -1,6 +1,7 @@
+>   // SPDX-License-Identifier: GPL-2.0-only
+>   
+>   #include <linux/backlight.h>
+> +#include <linux/limits.h>
+>   #include <linux/property.h>
+>   #include <drm/drm_device.h>
+>   #include <drm/drm_mipi_dsi.h>
+> @@ -67,6 +68,7 @@ static int summit_probe(struct mipi_dsi_device *dsi)
+>   	struct backlight_properties props = { 0 };
+>   	struct device *dev = &dsi->dev;
+>   	struct summit_data *s_data;
+> +	u32 max_brightness;
+>   	int ret;
+>   
+>   	s_data = devm_drm_panel_alloc(dev, struct summit_data, panel,
+> @@ -78,9 +80,14 @@ static int summit_probe(struct mipi_dsi_device *dsi)
+>   	mipi_dsi_set_drvdata(dsi, s_data);
+>   	s_data->dsi = dsi;
+>   
+> -	ret = device_property_read_u32(dev, "max-brightness", &props.max_brightness);
+> +	ret = device_property_read_u32(dev, "max-brightness", &max_brightness);
+>   	if (ret)
+>   		return ret;
+> +
+> +	if (max_brightness > INT_MAX)
+> +		return dev_err_probe(dev, -EINVAL, "Invalid maximum brightness: %u\n",
+> +				     max_brightness);
+> +	props.max_brightness = max_brightness;
 
-The model is read with device_get_match_data(), so each bus driver
-carries the model in its own of_device_id table. The tables cannot be
-moved to the common file: MODULE_DEVICE_TABLE() aliases a table that has
-to be defined in the same translation unit.
+>   	props.type = BACKLIGHT_RAW;
+>   
+>   	s_data->bl = devm_backlight_device_register(dev, dev_name(dev),
 
-Signed-off-by: Roman Smrž <roman@amarulasolutions.com>
----
- sound/soc/codecs/pcm179x-i2c.c |  3 ++-
- sound/soc/codecs/pcm179x-spi.c |  6 ++++--
- sound/soc/codecs/pcm179x.c     | 48 +++++++++++++++++++++++++++++++++++++-----
- sound/soc/codecs/pcm179x.h     | 10 +++++++--
- 4 files changed, 57 insertions(+), 10 deletions(-)
+It's pity the property bindings doesn't provide a maximum value...
 
-diff --git a/sound/soc/codecs/pcm179x-i2c.c b/sound/soc/codecs/pcm179x-i2c.c
-index e81e20fadadf..751f4b74647a 100644
---- a/sound/soc/codecs/pcm179x-i2c.c
-+++ b/sound/soc/codecs/pcm179x-i2c.c
-@@ -32,7 +32,8 @@ static int pcm179x_i2c_probe(struct i2c_client *client)
- #ifdef CONFIG_OF
- static const struct of_device_id pcm179x_of_match[] = {
- 	{ .compatible = "ti,pcm1792a", },
--	{ .compatible = "ti,pcm1796", },
-+	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
-+	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, pcm179x_of_match);
-diff --git a/sound/soc/codecs/pcm179x-spi.c b/sound/soc/codecs/pcm179x-spi.c
-index 4b873f2986c7..c1b8a995f2ab 100644
---- a/sound/soc/codecs/pcm179x-spi.c
-+++ b/sound/soc/codecs/pcm179x-spi.c
-@@ -31,14 +31,16 @@ static int pcm179x_spi_probe(struct spi_device *spi)
- 
- static const struct of_device_id pcm179x_of_match[] __maybe_unused = {
- 	{ .compatible = "ti,pcm1792a", },
--	{ .compatible = "ti,pcm1796" },
-+	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
-+	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, pcm179x_of_match);
- 
- static const struct spi_device_id pcm179x_spi_ids[] = {
- 	{ "pcm1792a", 0 },
--	{ "pcm1796", 0 },
-+	{ "pcm1795", PCM1795 },
-+	{ "pcm1796", PCM1796 },
- 	{ "pcm179x", 0 },
- 	{ },
- };
-diff --git a/sound/soc/codecs/pcm179x.c b/sound/soc/codecs/pcm179x.c
-index 559ecaa32f59..8b21a141f665 100644
---- a/sound/soc/codecs/pcm179x.c
-+++ b/sound/soc/codecs/pcm179x.c
-@@ -19,6 +19,7 @@
- #include <sound/soc.h>
- #include <sound/tlv.h>
- #include <linux/of.h>
-+#include <linux/property.h>
- 
- #include "pcm179x.h"
- 
-@@ -63,6 +64,7 @@ struct pcm179x_private {
- 	struct regmap *regmap;
- 	unsigned int format;
- 	unsigned int rate;
-+	enum pcm179x_type codec_model;
- };
- 
- struct pcm179x_fmt_table {
-@@ -71,7 +73,17 @@ struct pcm179x_fmt_table {
- 	unsigned int value;	/* FMT[2:0] */
- };
- 
--static const struct pcm179x_fmt_table pcm1792a_fmt[] = {
-+/*
-+ * Register 18 FMT[2:0] is not encoded the same way by every model: value 001
-+ * and value 100 are 20-bit and 16-bit I2S on the PCM1792A/PCM1796 but 32-bit
-+ * and 32-bit I2S on the PCM1795, and neither model has a 32-bit
-+ * left-justified mode.
-+ *
-+ * The PCM1792A/PCM1796 have no 32-bit format at all, so a 32-bit container
-+ * keeps the 24-bit value and is clocked out as 24-bit data, as this driver has
-+ * always done. Only the PCM1795 has real 32-bit formats.
-+ */
-+static const struct pcm179x_fmt_table pcm179x_fmt[] = {
- 	{ SND_SOC_DAIFMT_RIGHT_J, 16, 0 },
- 	{ SND_SOC_DAIFMT_RIGHT_J, 24, 2 },
- 	{ SND_SOC_DAIFMT_RIGHT_J, 32, 2 },
-@@ -82,12 +94,36 @@ static const struct pcm179x_fmt_table pcm1792a_fmt[] = {
- 	{ SND_SOC_DAIFMT_I2S,     32, 5 },
- };
- 
-+static const struct pcm179x_fmt_table pcm1795_fmt[] = {
-+	{ SND_SOC_DAIFMT_RIGHT_J, 16, 0 },
-+	{ SND_SOC_DAIFMT_RIGHT_J, 24, 2 },
-+	{ SND_SOC_DAIFMT_RIGHT_J, 32, 1 },
-+	{ SND_SOC_DAIFMT_LEFT_J,  24, 3 },
-+	{ SND_SOC_DAIFMT_LEFT_J,  32, 3 },
-+	{ SND_SOC_DAIFMT_I2S,     24, 5 },
-+	{ SND_SOC_DAIFMT_I2S,     32, 4 },
-+};
-+
-+struct pcm179x_model {
-+	const struct pcm179x_fmt_table *fmt;
-+	unsigned int num_fmt;
-+};
-+
-+static const struct pcm179x_model pcm179x_models[] = {
-+	[PCM1792A] = { pcm179x_fmt, ARRAY_SIZE(pcm179x_fmt) },
-+	[PCM1795] = { pcm1795_fmt, ARRAY_SIZE(pcm1795_fmt) },
-+	[PCM1796] = { pcm179x_fmt, ARRAY_SIZE(pcm179x_fmt) },
-+};
-+
- static int pcm179x_fmt_value(struct pcm179x_private *priv, unsigned int fmt,
- 			     unsigned int width)
- {
--	for (unsigned int i = 0; i < ARRAY_SIZE(pcm1792a_fmt); i++)
--		if (pcm1792a_fmt[i].fmt == fmt && pcm1792a_fmt[i].width == width)
--			return pcm1792a_fmt[i].value;
-+	const struct pcm179x_model *model = &pcm179x_models[priv->codec_model];
-+	const struct pcm179x_fmt_table *fmt_tbl = model->fmt;
-+
-+	for (unsigned int i = 0; i < model->num_fmt; i++)
-+		if (fmt_tbl[i].fmt == fmt && fmt_tbl[i].width == width)
-+			return fmt_tbl[i].value;
- 
- 	return -EINVAL;
- }
-@@ -191,7 +227,7 @@ static struct snd_soc_dai_driver pcm179x_dai = {
- 		.rates = SNDRV_PCM_RATE_CONTINUOUS,
- 		.rate_min = 10000,
- 		.rate_max = 200000,
--		.formats = PCM1792A_FORMATS, },
-+		.formats = PCM179X_FORMATS, },
- 	.ops = &pcm179x_dai_ops,
- };
- 
-@@ -226,6 +262,8 @@ int pcm179x_common_init(struct device *dev, struct regmap *regmap)
- 	if (!pcm179x)
- 		return -ENOMEM;
- 
-+	pcm179x->codec_model =
-+		(enum pcm179x_type)(uintptr_t)device_get_match_data(dev);
- 	pcm179x->regmap = regmap;
- 	dev_set_drvdata(dev, pcm179x);
- 
-diff --git a/sound/soc/codecs/pcm179x.h b/sound/soc/codecs/pcm179x.h
-index 0039ca8ee742..a2188425d163 100644
---- a/sound/soc/codecs/pcm179x.h
-+++ b/sound/soc/codecs/pcm179x.h
-@@ -8,8 +8,14 @@
- #ifndef __PCM179X_H__
- #define __PCM179X_H__
- 
--#define PCM1792A_FORMATS (SNDRV_PCM_FMTBIT_S32_LE | SNDRV_PCM_FMTBIT_S24_LE | \
--			  SNDRV_PCM_FMTBIT_S16_LE)
-+enum pcm179x_type {
-+	PCM1792A,
-+	PCM1795,
-+	PCM1796,
-+};
-+
-+#define PCM179X_FORMATS (SNDRV_PCM_FMTBIT_S32_LE | SNDRV_PCM_FMTBIT_S24_LE | \
-+			 SNDRV_PCM_FMTBIT_S16_LE)
- 
- extern const struct regmap_config pcm179x_regmap_config;
- 
 
--- 
-2.56.1
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
+Thanks,
+Neil
