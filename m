@@ -1,108 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302064;
-	b=sgfCkilaFO5enFXQ1+5A9nTE9mYat7G2P14dvSEeR+3VI7mZQcpdkWppirbjGh4fRAex
-	 Ug/lxtS2Sl31WpT/EiHF5ZHUjKYZ4uaPUMvIeAXuQ7oQYxo/rxej3b5+V283cARqDAqOP
-	 Yb5iIka+fsFJh3rsUn8l5Ma+Y4IwlEprnBuU4v7FLVqAzKNfv+ompB6A8ZRFgJcY/7qAi
-	 Nr1chXIu1fYc7lVEIztrSPCUVCL7oP2s97sDWvCoNm8NQ+4fZaUt8jllVInqy/sQJ35FH
-	 6WO2PqKLrQFhdeGUqhhYZFFA4yhgL1SSTwIS9K2Hef5frMKi/0cJOTz4vL/ADeGIUnw==
+	t=1796313452;
+	b=FXQ1SHZOxKapJyXhpXmMlc0AzFsYdrsot9lpjhVUgoQCwvIs+xPPESDaDRxkJkPtnc2E
+	 sWsJ8huZDNqz0t7lD+HT6z7w5TgUEUJ4FvjzjSrYfX8JRfQASPOMy9J5/wInFjy0QORXl
+	 Ft/j6nbNE2ZeGfpTFmoOaY7dP/ElH2hQMeCFIA6SQcRJP4bdGev9f9Avf6gB2y5id5+vC
+	 Tr0NZn4o4ETwPxMZC1rZx5ckFGIfmBxIgce1htrvbqTgEzFlMfonf6lp6agvubM/HFE7v
+	 rpetzvw0jyOz8Mrb/jcjO/vlRMEMd42c2TISan0eC9WAwiq5VJF0nBxGUDOxDqMBiPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=js2z4ZYpODRpIRv3LwT6OYxBdphkEZMHOBzyyHho9G0=;
-	b=WmIgLBHcvXjwQx7nCDvbmdEJhKTPksAEuQlDvs0twQXp4ozAeDE8lyIVQuK9x6nSe5FW
-	 YOPFz4WzPpX99+y2GmisoYWZGI7o2klLYXnV3ZuhlnmS5j0ilvrcLpDnl2cSfdHq2Gi7U
-	 cZxqjlQkxkOImFfq845SOlAFP2pbqV6sBnfZTif64ehAy1RvPCiqzTYA9RXu7Ho3Q8QVG
-	 80Sq5fgP+pVgzXjAPqsyR13c9OIS4awBgC8E1c2bE3yCC5iqZk6+VgTp7yYeVnbnmapbi
-	 PDyUolBZghfjTNtybWQr/kKVG0Y5UcTL5aCrXRi+bfC/88m4d3ONua4An9nBHh+uqxw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
+	b=wGFPoP/y+7fSartIoaG3VApioMBzdKv81hLSd8UFU+lP/NCz8MWanuIwS8qlEtgWzVOv
+	 0uJaXfeka+Zml/tX6lfdXShCyvX/3h+qPLS+DvmXlQXsIRRc0hYQzfhsXxTwEcMeK1GMb
+	 7Ab3vjZXhsDeI/19IZRscZPN/zPILW/D2dHEz8Lov+PLK743sYshJ78yGJkuY2WQVo9TT
+	 /Mcyj1Htl5KmpcJY5RRMXCgtUsux36/C06FWYWI4ODiAzAN0r3j8zlQomIu7f6iPx/Hsg
+	 WZ8C51ZyEEVNeha5mEWHCFpype3sinKA060c/rdZw3rW8Qqp6pX9lt011Kp4fMf4fLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l04EaY6y;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnd0UyCD;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BF1606A6BC
-	for <asahi@lists.linux.dev>; Thu,  3 Dec 2026 12:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BF1606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F31606A322
+	for <asahi@lists.linux.dev>; Thu,  3 Dec 2026 15:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F31606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l04EaY6y
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a9be758734so9170872f8f.1
-        for <asahi@lists.linux.dev>; Thu, 03 Dec 2026 04:47:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnd0UyCD
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so16939236a12.1
+        for <asahi@lists.linux.dev>; Thu, 03 Dec 2026 07:57:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302063; x=1796906863; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=js2z4ZYpODRpIRv3LwT6OYxBdphkEZMHOBzyyHho9G0=;
-        b=l04EaY6yQDktcKkenNT9JwCz8PiKiTTeuYgU/w/P2jjEFCB96Gstne5blUS573sAxO
-         +itQSSzOc7hpASHXgH/eDt7dDlz+8PoDaU0NPlE3/JJ6wJATxF7ZmcuzDZVEkLfOBg3S
-         9hrndRU9Az0YL/Zk8Yr/MThC+Zh9RQ4Ze5zOy7tjcEyOVmjGTtu39medUqGnGd5u5yOH
-         epvPeCAMz7vSSz1eG6desQFTQrchWNw3syke2noys9mb+KhB0cnz5g62aIU+9k9IaSTg
-         /mPCFULmrGUtGIUH59q+IHav5z71IaNlAyuBXvyfRd4LREqpqcj2LvjuqDkt2+RzyIIV
-         KGTw==
+        d=gmail.com; s=20260707; t=1796313451; x=1796918251; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
+        b=hnd0UyCDBCTGvGxzp4rrU8i1BIjbZGEF/XS6rDJ1fOZ6rAtu0MIrxPyaaO40FCddAY
+         0LupalopWPKZrsrfJR1tEtDgBiB3icpiKk0IJfPfDwcwljBp/0rMkAVYu7DPcZbgS530
+         2YebHOJ/HvX6DBrp2nXvPevyPcazlIugtOs268D6XFmB0iFvrRFmETGdcHA6O+e61y/3
+         eh/1JIKWvCuEjsPdQ99iqa0b5E0OePrDdfK6q8VbYEXGg+d4lYCUebO+k1i9H90RFrSH
+         tiXCp8Ca8Z0cfsuIyF3YmJRa4bLWvkrkyFk15icXpAJuJsctqXiIpIHuw2zc2CqGL1BM
+         O9Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302063; x=1796906863;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=js2z4ZYpODRpIRv3LwT6OYxBdphkEZMHOBzyyHho9G0=;
-        b=Amc57T5E2eREBY9S3rxRmhYkdTHRN/T0/IgV8yyTWsKvW0W3pmNj4iRqKL0o8HbTjl
-         cqmYvgebkmhDpbXRm/R+1NJcz91LgxOKor8Ku9ssiE4fGUJ7La6S4lO5wMkqutsWzQjk
-         MLTlrwFCslBVqVtCaDriauvw7wV4MQOAzzS3yN1hmRLoHhBSOn/JjWZX4N1ZUIjno0Ij
-         aAyEt+7HYSJ4AT+iGUJdcxFTUtjVGHt5RcCO6jTlYzcJKlkoJu29U9XoxzJPRavAIu7U
-         OU1+PdCdSKkGcI47dXlBxjmCauYIuO4w76OCQAMHI8XBtQDsZ5/dWMrBOyeybxo74e5l
-         ePlA==
-X-Forwarded-Encrypted: i=1; AL+hErHiwmIkPiRBk4mXfTBkP/znC5IDJ0fS9IxIq/2Lr2R7cmWwOXxJh/d3LUKEFM7kfvweaq6ezw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9fXxoRRKBBjXolJ/1k04S03jXr9xDo3WDGYcqhRcvxLxGWksXz
-	Lwpg2WlUIlNmYW+0K6CSRtga84Z55lgAdvri/3v0QG552ohiTYy8Tp+q
-X-Gm-Gg: AZFdTZdqx00WOc0SCRsSgEYGHSkINAQwd9FftMRF0hgNUsaGhlt9VfrbIUXH+g911st
-	rjtbl9PaxEIJhfq/OZUQsqJNs9diuQLL7IFqbV9GA9g9hAlBSoDJ242PNWqEoO68Nmqt4r8sWMG
-	NY2pAxm6pNwkNYCDzU9VAuhl4uZE3XE5ZTkEILcb1+4xd75fBraYJuggvmAI9jmmRKH8BZYyJOi
-	21fwq/ByL2XQd3eJ+wXB8ZEZ3aPHAoAYHhtA2e39lAaHbGLuK93ZsM+DV8Ushpn+cqebcZG+mfZ
-	yXjlRIs2GDnM0CWUl+x/tfJY6dLbzwqPU7yvL27P6DGTUFijx8711bvuUElTKCGSdrSbw9oFlRF
-	EDUE3sN3OnPcL263RXVIMS/nFhqUkVRAZE7057L+ICKrUvtDBTjRwyotW5L7O9WWoS7EkgZrgTN
-	EeLF2wJQ6TFFksxAYo6sSrQWS42vzOqwYmFjf6RG0B2POjo90udW98ZQZPoBdIDB5O+kWOSMNkV
-	sIahywE3P9JULtzj67EJIRrtfTETgs4FZpqNUdDrCWjvdyrmdBw362FF7/yd3Q9rpHMkaSI9IQl
-	QNCzn8DgH0+dz9O/hOYowV8lBWJbEEYLEa4=
-X-Received: by 2002:a05:6000:2512:b0:4b7:75cf:37fc with SMTP id ffacd0b85a97d-4b775cf386amr57090774f8f.52.1796302062920;
-        Thu, 03 Dec 2026 04:47:42 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm85126256f8f.2.2026.12.03.04.47.41
+        d=1e100.net; s=20260707; t=1796313451; x=1796918251;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
+        b=b2rg43DGuFA7aYAZvF1jpM2LkgSxz3WEopMYZsfXRSO3DftS6dJjZeFklRsko2Kwmd
+         95wjGkZBs9bhwnaIQ2+0iKfMLQYoNV7Qr5oUOZZ7+FUwFc/PFaDw6luw1Nz2mG8pDIfm
+         ihtf+u6AqQw46KJUaU9fcQBDO9mfjb+LlhkQbYnYUiM8J9VJFyXsK4Z63Q/YwI0zBNKJ
+         VxLTm7/6ykeRMBDan86FpECNR8axxF55IsrYj8+LNomkqFLdOhU5bHJeU/hTLWdi4c0l
+         aIxSbSPZMXngfsL5a0Sc9e422AwSFZAx5Da3phc1etUyA+O/veCi0otnxn1HwrO3Jbpr
+         NKdA==
+X-Forwarded-Encrypted: i=1; AL+hErE7wvcOz/JkhFZJq+XkCUB6fF1WwIiz3yAwtA1XmKaP+WOsHJbTXg+3mgiV2xr2Qc1HF5TadQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+1B2MF6ssVnYVXLRgmPNW0PYqVSQPQ8NYzwk3PjVn9uDn1f7b0
+	vUchAMKlO+YeRGARZ6kyVmyFs4/LsFDYVR142W553ln9F1xCIzsBQnxv
+X-Gm-Gg: AZFdTZe/dzyKNQFO6ZGatw3jHtT+2BNvDJSxveJr2AHRnMzzX005yXEw/94xCkOFxEV
+	IfNQSoGo5YHdDMSQSvcIiB4nD/8i9DcAb9t/vw58K2qGYxQ/q9hi0relVoOkAPi/sg7QreQON5o
+	IS5GeeETPPanpywUKBTvCKOU/TmEwUCkKJwtq91vr0SRzeZk/lK7vZAVdyYDzc3+NnxI/vunI7p
+	OEaS38uz+o26FRFS96shv6WKRj7HatHqYRbfcFVcJ7d52CvKnrkInQJ2/TjzkPYFMmZpIzFNGi8
+	oetVhjvw+uJEN2/3j7m4PzF2bDc/0pyEyWvyB98nJjICJ4yTGD0cHt3e6gew7N2/z9KpvXo6kUQ
+	DiyzoRP1iyPriNf1xtpPz0lIXzk1jKwmJqNQzYDvVNBpylELiQY/XkNif1VYxrx8m1q+UQmXAol
+	GZw5J8Mv8smv/0X6JsynDhORWz1epKyZVBugeqZMGrlQPSxPRdXWDMPbCcSW2BE1kof7ThNR1D/
+	PflXj9Ofl/N9f59UDqMNXv/0QERSR3KQFlVFjc5xF3g9r37fKcq9oFaMxbyluaKyPAGO3+ZKajC
+	SZu0d98AxiGwMc2w112uSeVqLlFciGUYjfDZPSV2r8xzVUfmTtwBKohAIQNNJe3HvhO/6HIlk0Y
+	+gt4ExhNzE7Au7VNXI2ZNLrFgfJq436VLxMtBNxfRmPd8
+X-Received: by 2002:a05:6402:274d:b0:6ba:92c3:ff04 with SMTP id 4fb4d7f45d1cf-6ba92c40932mr26037226a12.26.1796313450601;
+        Thu, 03 Dec 2026 07:57:30 -0800 (PST)
+Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:47:42 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	David Lin <CTLIN0@nuvoton.com>,
-	Lars-Peter Clausen <lars@metafoo.de>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Peter Rosin <peda@lysator.liu.se>,
-	=?UTF-8?q?Martin=20Povi=C5=A1er?= <povik+lin@cutebit.org>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	patches@opensource.cirrus.com,
+        Thu, 03 Dec 2026 07:57:29 -0800 (PST)
+From: Jeroen Trappers <jeroen.trappers@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	sven@kernel.org,
+	j@jannau.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	neal@gompa.dev,
+	towinchenmi@gmail.com,
+	konradybcio@kernel.org,
 	asahi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH 7/7] ASoC: nau8810: add MCLK support
-Date: Thu,  3 Dec 2026 13:47:33 +0100
-Message-ID: <20261203124733.2101884-8-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203124733.2101884-1-mehmet.fide@gmail.com>
-References: <20261203124733.2101884-1-mehmet.fide@gmail.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] Apple T7000 (A8) die temperature sensors and thermal zones
+Date: Thu,  3 Dec 2026 16:55:57 +0100
+Message-ID: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -112,115 +110,70 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+The Apple A8 has had no thermal zones in Linux: unlike Apple Silicon
+Macs it has no SMC doing thermal management in firmware, and on iOS the
+kernel reads the die sensors itself. With nothing reading them, the
+only protection is the hardware failsafe (SoCHOT) at 120 C.
 
-The codec needs an internal clock of 256 * fs, which the prescalers can
-only divide from MCLK. From 25 MHz, 48 kHz and 44.1 kHz both play at
-48.8 kHz.
+This adds a binding and a driver for the A8's five die temperature
+sensors (two in the power manager, three in the CPU complex), and
+thermal zones in t7000.dtsi on three of them that throttle the CPUs
+from 70 C, with 90 C hot and 100 C critical.
 
-Handle MCLK in the driver as nau8822 does: when the system clock asked
-for with mclk-fs differs from MCLK, make it with the PLL. MCLK is
-enabled while the codec is out of standby.
+The register interface is the one iOS drives (AppleT700XTempSensor):
+only 32-bit accesses, a freeze / read / restart of each sensor's
+accumulator, no writes to calibration, alarm or SoCHOT registers, and
+the per-sensor offsets from the tempsensor0..4 nodes of the iPhone 6
+device tree. The driver is adapted from Berkay Kösebay's out-of-tree
+A9 (S8003) driver for the same block. The A8X (t7001) has the same
+block; a compatible for it can follow once it is tested there.
 
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
----
- sound/soc/codecs/nau8810.c | 38 +++++++++++++++++++++++++++++++++++++-
- sound/soc/codecs/nau8810.h |  1 +
- 2 files changed, 38 insertions(+), 1 deletion(-)
+Testing, on an iPhone 6 (N61), with this driver byte-identical on a
+7.3-rc1 based kernel (the iPhone 6 port this work comes from), whose
+t7000.dtsi has the same sensor node and whose n61 zones use the same
+sensors and trips (plus a GPU cooling map for a GPU driver that is not
+upstream); the v7.4-rc5 tree itself was not booted:
+ - the used sensors (IDs 0, 1, 4) accumulate about 400 samples a
+   second; the unused TCC0 / TCC1 are left untouched; unbinding the
+   driver stops the used ones again;
+ - 37 / 38 / 40 C (SOC0 / SOC1 / CPU complex) idle after boot;
+ - two busy cores take the CPU complex sensor past 70 C within 10 s;
+   the zone steps the CPUs to 1128 MHz and holds 67-74 C, while the
+   power manager sensors stay at 55-61 C.
+On v7.4-rc5: W=1 / W=12 builds (arm64, and x86_64 with COMPILE_TEST),
+checkpatch --strict, dt_binding_check and CHECK_DTBS for every t7000
+board are clean.
 
-diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
-index a27fa63a2887..311dfa8eea74 100644
---- a/sound/soc/codecs/nau8810.c
-+++ b/sound/soc/codecs/nau8810.c
-@@ -13,6 +13,7 @@
- #include <linux/moduleparam.h>
- #include <linux/kernel.h>
- #include <linux/init.h>
-+#include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/pm.h>
- #include <linux/i2c.h>
-@@ -608,11 +609,26 @@ static int nau8810_set_sysclk(struct snd_soc_dai *dai,
- {
- 	struct snd_soc_component *component = dai->component;
- 	struct nau8810 *nau8810 = snd_soc_component_get_drvdata(component);
-+	unsigned long mclk_freq;
- 
- 	nau8810->clk_id = clk_id;
- 	nau8810->sysclk = freq;
-+
-+	if (nau8810->mclk) {
-+		mclk_freq = clk_get_rate(nau8810->mclk);
-+		if (mclk_freq != freq) {
-+			int ret = nau8810_set_pll(dai, NAU8810_SCLK_MCLK,
-+				NAU8810_SCLK_MCLK, mclk_freq, freq);
-+			if (ret) {
-+				dev_err(component->dev, "Failed to set PLL\n");
-+				return ret;
-+			}
-+			nau8810->clk_id = NAU8810_SCLK_PLL;
-+		}
-+	}
-+
- 	dev_dbg(nau8810->dev, "master sysclk %dHz, source %s\n",
--		freq, clk_id == NAU8810_SCLK_PLL ? "PLL" : "MCLK");
-+		freq, nau8810->clk_id == NAU8810_SCLK_PLL ? "PLL" : "MCLK");
- 
- 	return 0;
- }
-@@ -803,11 +819,26 @@ static int nau8810_set_bias_level(struct snd_soc_component *component,
- 		break;
- 
- 	case SND_SOC_BIAS_PREPARE:
-+		if (nau8810->mclk &&
-+		    snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_ON) {
-+			int ret = clk_prepare_enable(nau8810->mclk);
-+
-+			if (ret) {
-+				dev_err(nau8810->dev,
-+					"Failed to enable MCLK: %d\n", ret);
-+				return ret;
-+			}
-+		}
-+
- 		regmap_update_bits(map, NAU8810_REG_POWER1,
- 			NAU8810_REFIMP_MASK, NAU8810_REFIMP_80K);
- 		break;
- 
- 	case SND_SOC_BIAS_STANDBY:
-+		if (nau8810->mclk &&
-+		    snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_OFF)
-+			clk_disable_unprepare(nau8810->mclk);
-+
- 		regmap_update_bits(map, NAU8810_REG_POWER1,
- 			NAU8810_IOBUF_EN | NAU8810_ABIAS_EN,
- 			NAU8810_IOBUF_EN | NAU8810_ABIAS_EN);
-@@ -922,6 +953,11 @@ static int nau8810_i2c_probe(struct i2c_client *i2c)
- 		return PTR_ERR(nau8810->regmap);
- 	nau8810->dev = dev;
- 
-+	nau8810->mclk = devm_clk_get_optional(dev, "mclk");
-+	if (IS_ERR(nau8810->mclk))
-+		return dev_err_probe(dev, PTR_ERR(nau8810->mclk),
-+				     "Error getting MCLK\n");
-+
- 	regmap_write(nau8810->regmap, NAU8810_REG_RESET, 0x00);
- 
- 	return devm_snd_soc_register_component(dev,
-diff --git a/sound/soc/codecs/nau8810.h b/sound/soc/codecs/nau8810.h
-index 33cf0d599c17..c0f81402f293 100644
---- a/sound/soc/codecs/nau8810.h
-+++ b/sound/soc/codecs/nau8810.h
-@@ -280,6 +280,7 @@ struct nau8810_pll {
- struct nau8810 {
- 	struct device *dev;
- 	struct regmap *regmap;
-+	struct clk *mclk;
- 	struct nau8810_pll pll;
- 	int sysclk;
- 	int clk_id;
+Tool use (Documentation/process/generated-content.rst): the series was
+written with an LLM coding assistant over a longer working session. It
+drafted the driver (adapting the A9 driver to the A8 offsets and the
+iOS register sequence), the binding, the device tree nodes and the
+changelogs, and ran the on-device register checks, thermal tests and
+build and schema checks under my direction; a separate LLM review pass
+found issues that were fixed before posting. I have reviewed the
+series and can answer for it.
+
+Jeroen Trappers (3):
+  dt-bindings: thermal: Add Apple T7000 die temperature sensors
+  thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
+  arm64: dts: apple: t7000: Add die temperature sensors and thermal
+    zones
+
+ .../bindings/thermal/apple,t7000-thermal.yaml |  65 +++++
+ MAINTAINERS                                   |   8 +
+ arch/arm64/boot/dts/apple/t7000.dtsi          | 119 +++++++++
+ drivers/thermal/Kconfig                       |  13 +
+ drivers/thermal/Makefile                      |   1 +
+ drivers/thermal/apple_t7000_thermal.c         | 239 ++++++++++++++++++
+ 6 files changed, 445 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+ create mode 100644 drivers/thermal/apple_t7000_thermal.c
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.0
+2.47.3
 
