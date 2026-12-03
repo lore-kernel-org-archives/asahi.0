@@ -1,72 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332712;
-	b=MZoVlqW0XUqxbnGp5l+YoFU00StMYEMlwh9gK/UvYnx6shwwIdu3NP6FplEWNUUy2u8b
-	 trrAvR8oH8v34zzYw2lmxOcvUG9QtwRPzH4ySTEx0xzW08aZhva2kZdvy7HyyceUyMnb9
-	 jEAlmV2S8r0oqw97pFfybHhHJnw2MFruJYJ90QQyZZ6y5Rf+6xxx3cBWdn+Tmkljrov5G
-	 rr4bC1TV71qYy0/UZu5L7ATtT5RNUvGypvPxeCY0s2qYddEICLgxddf3PQl3CTeyvUoZq
-	 1CNy5XrFFzN38enBTwYcetZjtnJTnfe+zwejLpVMXv2SyVv8ovSDgFjZqIjOXZmdihg==
+	t=1796355003;
+	b=j8F89xhJn+05wXwPtzM9rPGP60OE9/AX+n0XbGZkbMyXC6VCUizkCgb7muAiUmydg62T
+	 0TQunSK4C8tAVY8gZLZ4ZIzm7ORIxhHbR7B/30tUnMo23F9nl8p2OdDh+iOhez2rpdoKh
+	 qFmeqTyeHaJ9nnLCShujodzOM14aGia3z7+4ym2lhlNY2B4A3j8rpE2SyhKh25lkTBNmR
+	 P+0qbjA+xEjdj6mkQeyYQhlYQSy/ZgbfxXJKU9rH2MZX/ihVMCkrjqUL7WQvkZoffnwPg
+	 Jld/QmL6xzDhvug/fYlld/0tyP8dHyKoal/H+YBJgO5geKoqIUNYxTr7g/YHll9Bjvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332712;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
-	b=y6FsPxZFDjG0LSRdU5gIrIiNriBlbpy/31eBRB135Y47vigCmz12d1ilIfnG3bAqezdz
-	 Xt4AQKWj+rbPoRWkebamnvDwmoDI2OMr1cLuu1bTZ30FyO5+sFk4tfOWgvzIRxHPtxtjn
-	 WnhdWX1Ji8H0YY2DSastYMwumZifSkxvgeIjSR6hcDnJRO1xds0HdCXWLTg07Rg75IkID
-	 zUG136gXkg4tmu7Zw1RFT5rlaBUXEe0WfxhxUTBcOYFkW+hs7psPLqQiQgV43aKD7ARge
-	 ZLWuncT2mL2WLmLGH9uuuTWuuvZGBZio3/4pub3lfNfy97n9yueeCq9LIiFU5dmPoLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355003;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=re1+8k/w9c2T1TdWo40Ug0rwCa909iLW5ZWDCO/rEyw=;
+	b=THX+HD4S+nt4lwRE5xKMieZ1ia4D0F6HEhTBzQXGgAXL5LVpfMQ1VZQ/wmVT6+K1jxQ1
+	 Nw5YqJIwBgVz0Ft9vPIGtd8GwdotYL40C91sn4E5RP7kUbSNdY1YCe4RNCFWUyBfb2p0Y
+	 gMJyVsIvewrcZnkvgqX7ufirLUr119mWpsrq70NWL6Rdn5AJe1ek9lyAFU763vfon9jY+
+	 xP7tMoQpMWTorpRtHck68iGN3kZSmh9mSLHp+40RN+PKVQhwqaGxMT6w2xmE9HMWe2X8d
+	 7bBwyhiUtJ6wET0J99otiWz+TBcphHEPu1yHV+vUQWjT/edPQ8Ks/6caUzm2IOUqt3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtSoTMdv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B950B606A322;
-	Thu,  3 Dec 2026 21:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A09A606A32C;
+	Fri,  4 Dec 2026 03:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A8A1F000C2;
-	Thu,  3 Dec 2026 21:18:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796332712;
-	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n+qqpCYL/o5dRG3yc7/3rvKKEP26tD4Rgt6Pg7nuUGdyIh7ysXSSpKvvYS+Tt64p9
-	 xRC7tKYbf2/dC2avWkAImR258LK+FQQ6O7IMksNQEminlNFjLtgdh3gRsA+Mtbp3u7
-	 AZp5Wdy5Q3xjTd89zcy2o/1iM1TF59p2lG8XIU5FZZnJguoli9felyRrN5h83svAeX
-	 DXU5Kj4zt0PHyv8Kozwi+1SCc32Gq9ImSFAPDFwfRqVgv+GSnexxIWeAdhr7lGSDz9
-	 0Of0/xav/njntO0Vjoyf3Y5Wzx+F9YtN4NYUCmJ2REsRoSsj6ZavYyCPNwS+EXZcnR
-	 H3W80O0INQWQg==
-From: Sven Peter <sven@kernel.org>
-To: Neal Gompa <neal@gompa.dev>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mark Kettenis <kettenis@openbsd.org>,
-	Joshua Peisach <jpeisach@ubuntu.com>,
-	Michael Reeves <michael.reeves077@gmail.com>,
-	Janne Grunau <j@jannau.net>
-Cc: Sven Peter <sven@kernel.org>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yureka Lilian <yureka@cyberchaos.dev>,
-	Alyssa Milburn <amilburn@zall.org>
-Subject: Re: [PATCH v2 0/7] Apple M3, M3 Pro/Max/Ultra PCIe device trees
-Date: Thu,  3 Dec 2026 22:18:16 +0100
-Message-ID: <179633266302.37676.15809465977473533459.b4-ty@b4>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
-References: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtSoTMdv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02281F000CE;
+	Fri,  4 Dec 2026 03:30:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796355003;
+	bh=re1+8k/w9c2T1TdWo40Ug0rwCa909iLW5ZWDCO/rEyw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=rtSoTMdvqAhYk7ha1NCLLiG81CIOvA+WtdL5/T2E+u7mxmW/uI90SpIFYW5qbJR1v
+	 W27e8lquMce/ciepw3ApEcobxLwQQMlKZOC08RVNMsDg8Ox1sqIdDwF0SkZQ8op7Yh
+	 22rK9tulH5O1CBjaLy+2LdFppJUo5dsGuXgTGmgE=
+Date: Thu, 3 Dec 2026 22:12:00 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Neal Gompa <neal@gompa.dev>,
+	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	Fabio Estevam <festevam@gmail.com>
+Subject: Re: [PATCH 0/3] usb: dwc3: Let glue drivers override all dwc3
+ properties
+Message-ID: <2026120339-urology-thaw-c27f@gregkh>
+References: <cover.1795559405.git.Thinh.Nguyen@synopsys.com>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -76,42 +68,28 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1795559405.git.Thinh.Nguyen@synopsys.com>
 
-On Sun, 08 Nov 2026 15:22:34 +0100, Janne Grunau wrote:
-> Hej,
+On Tue, Nov 24, 2026 at 10:59:13PM +0000, Thinh Nguyen wrote:
+> struct dwc3_properties duplicates fields of struct dwc3, and glue
+> drivers can only set two of them. Define it from struct dwc3 with
+> struct_group_tagged() and replace the properties value in struct
+> dwc3_probe_data with a fixup_properties() hook. The hook runs after the
+> DT properties are read, so glue drivers can set properties that DT does
+> not provide, or override DT values.
 > 
-> this series contains the device tree changes for PCIe support on all
-> M3, M3 Pro, M3 Max and M3 Ultra devices.
-> The PCIe controller on these SoCs is compatible to the M2 Pro/Max one.
-> So add the new per SoC compatibles to the dt-bindings and add PCIe
-> device nodes for all M3, M3 Pro, M3 Max and M3 Ultra devices.
-> The series contains a fix for the M3 (t8122) power-state devices tree
-> nodes. A power-state required for the PCIe controller and the NVMe was
-> not correctly represented. MacOS keeps this power-state always on and so
-> does the device tree for M2 Pro/Max. Do the same on M3.
+> I used AI tools to help review the code and polish the commit messages.
 > 
-> [...]
+> 
+> Thinh Nguyen (3):
+>   usb: dwc3: Group glue-overridable properties in struct dwc3
+>   usb: dwc3: Move sysdev selection and clamp out of dwc3_get_properties()
+>   usb: dwc3: Allow glue drivers to override all dwc3_properties
 
-Applied to git@github.com:AsahiLinux/linux.git (apple-soc/dt-7.5), thanks!
+No longer applies to my usb-testing tree, can you rebase and resend?
 
-[1/7] arm64: dts: apple: t8122: Keep ps_apcie_phy_sw always-on
-      https://github.com/AsahiLinux/linux/commit/5cb176a19ebd
-[2/7] dt-bindings: PCI: apple,pcie: Add M3 generation compatibles
-      https://github.com/AsahiLinux/linux/commit/00fdfef7c08b
-[3/7] arm64: dts: apple: t6030: Add PCIe nodes
-      https://github.com/AsahiLinux/linux/commit/f21e184f6800
-[4/7] arm64: dts: apple: t6031: Add PCIe nodes
-      https://github.com/AsahiLinux/linux/commit/e7853274b254
-[5/7] arm64: dts: apple: t8122: Add PCIe device nodes
-      https://github.com/AsahiLinux/linux/commit/0d2fbb192c9c
-[6/7] arm64: dts: apple: t603x-j514-j516: Add PCIe device nodes
-      https://github.com/AsahiLinux/linux/commit/b6435b30e43a
-[7/7] arm64: dts: apple: t6032-j575d: Add PCIe device nodes
-      https://github.com/AsahiLinux/linux/commit/d86d0dd52a9d
+thanks,
 
-Best regards,
--- 
-Sven Peter <sven@kernel.org>
-
+greg k-h
