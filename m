@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390450;
-	b=Z8ZubVh89rJXPGGeCr/D8wcsaziF+MhmzJdCKJQrbhSvLW8u9O+F+1IOh1/wU1eofHxl
-	 z8CyWAYZyt6gGbU+kSo5GULEhijtCWEvWVjXTWy1Cs7ssOCIRnhC19JQhZHrQFDyraR/q
-	 Yfq1JPvjT07qquCtsqqCFBfVYxcNiub0KZamwEZPv+vf5+Ds3Q8mZbliaXLm6QoYoxq11
-	 FIzGOvsbsZ8SIJ6FHhKuPs7ef1cKnumIYBIxqfVKebSLDltI6Ybj123I1pPj1Qj3tO+2j
-	 a9ODi7J0IZkvURUp51hXuPetclhWy9KBw4OBPgocmUwjXkeQRdzlluRqiog+VwNt99g==
+	t=1796390478;
+	b=GLhSCWQBa2eTfTcqbBttuoJlFqyo6jARN21/mgydvgPje34O/6KEMXzYyrRC2DL+HjPj
+	 R9LTlCTUWqk+RSPsfeO6vWTQe4baOsn/SiBzNyFVUmv2XaxOuo87hlDsmm79wZAapNe1e
+	 R1rHbDzjRn6LMXJWZbf+Nu6U0tPKELtQ0Hl4fki5zZFLk4mF5UpK7dCQL62gmRzgDBl58
+	 AVbKmT45P1HZHzVRP7WwRmtB2pSImMnrfhHGsdAYzPNkhwGQ999z6M1f9/NStoeHiR5Ce
+	 uxDjPlK+FAuOCcq+wCDd4BBEjANW6nnQHlyNqpUjscKLm+pa8eX6b9oL2jX+IhoTeTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3sFiSIHNz57G7cKQvxTSOqgUdraqbQ0fkM4KU/u/DsM=;
-	b=xwbTDbhw5IopYYC9DQRRENiQU9sEbUX+DptyFVcF/uq0kKPYmuppZL8dv/jVIpml8Qqt
-	 AzVH2SRbL4Ncyunf2vW865ZLgeOqCNeUo+sLnlXf4GCpISs3J17Cv7E87FRrGJW71XQje
-	 uaMfOLgOnQgMuLFIhBXz5RJqcbrZoFA20lh1wOLlkvEpHlD4LEHuVVPeVFOmaXhD+KFgr
-	 TsUZ2O5mkKbfhBnKyspD7oHxND9SyuWwrjYus+H/cBkJEtFFyhT3grV2ugEPua351W9d0
-	 FoPz/Ee4hXry5aWKHlg1AgGOowS8WXTWVJO7f9UYw57gToHkLnfUx7Z8IH97E8UzctA==
+	bh=NxWvK4XoWbZWlXWs22CEO6Q1z+hsLh6EL9T8ozniqfE=;
+	b=CRbIVxkKGDpc9Y4PBOBSHTRsKAMckRqpeWlUgaKT2fuZwMB0FYH3OpZ24k1dCgjHQAXM
+	 bxKxo+MpTFG3iDllk1B9Yep1B8oK8IeBUIagAeOZsk5WJvA2HrDHT+9j1lkpRdo6Ur4AC
+	 jiyJVSWvgtwoEQ2C7hAItI4Vb8/Vk+pFS/YrLyolgrEB3u9GkxIVzdT4FgtWiR+Z8jtNo
+	 ieNFQOTr/VSitMUnkHLrk3nBR3kZDXljt8YjM7qnfyQeUl9Dj1kUKV17V8yVVYKGMNmya
+	 Tm1QJ4k8rF5LCqM60jeqBmirNODu0bzmCNu7UbbZGj8j/+x58QQw0BlszNu6O5RcEtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ub+f3fZt;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dghdCBqh;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0CB606A32F
-	for <asahi@lists.linux.dev>; Fri,  4 Dec 2026 13:20:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E0CB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478AD606A33B
+	for <asahi@lists.linux.dev>; Fri,  4 Dec 2026 13:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 478AD606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ub+f3fZt
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38747f42472so1498104eec.0
-        for <asahi@lists.linux.dev>; Fri, 04 Dec 2026 05:20:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dghdCBqh
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso1147164eec.1
+        for <asahi@lists.linux.dev>; Fri, 04 Dec 2026 05:21:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390449; x=1796995249; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796390477; x=1796995277; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3sFiSIHNz57G7cKQvxTSOqgUdraqbQ0fkM4KU/u/DsM=;
-        b=ub+f3fZtbs+VgnzNt6tknC0/43Dt6cC55iw6S3FswEjDQWihTILiBo7o0NgGZhXjpP
-         1iRyWikr9BkSSeUBdcBBjL0DaDiYhjT6Fp9CBfRlmdgUEgn4HDShdwZSfcq+s53s2uGU
-         RiEsRXMtBLN4p/hTV+0a3dSTbVBhVuiTyA0N2RpoIIHZQCV1ilwhw3QONj9EAVxW7Voz
-         WMPr18C22hzIFCEc1WKb5HXT3Zogq4WYT+grv3JlpF7cvzUNwghX+InAQXQME0b1NSxt
-         WrOM9F5BZdJHJr/rm9Dmv/5t4IMbKcRh/mHwkboQ+J4DiqQpP42urxMUYfkSoyLZ2Ots
-         UKUA==
+        bh=NxWvK4XoWbZWlXWs22CEO6Q1z+hsLh6EL9T8ozniqfE=;
+        b=dghdCBqhVVZ6jhQYPJXCLtM6HGcu2zDvbN2QFk8CFYMN4S3nn0etu0ciY3zcHcu6JY
+         IfVPHhuFbuBRTnu5jX5/h7reZJXaY75qdv40xB6jTajrOw6DQBsb4go08+E318TEJHdU
+         sCh1LiVpyNIHFQISsBy0soLrtcKlz04wAHzy27ZSInX40YoEfFRuSNppXySgui7+87ep
+         0LUdP0ZW4Nmkwt1IPzocGgDNhrqFLKtZX/Ng4yJR1qVkjqUe7DoKBOX2aBBG4fONWt+C
+         02U6GEo5uh5QYLWzY5gZHWEkya+3DX2L0lq8sA9UCpipDa48NWKIMdXOR3i6D95Djbr4
+         xeBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390449; x=1796995249;
+        d=1e100.net; s=20260707; t=1796390477; x=1796995277;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3sFiSIHNz57G7cKQvxTSOqgUdraqbQ0fkM4KU/u/DsM=;
-        b=0whG87cA1W4+S4xJaQ2R1GAnh5CNsOgNvI+us73N3cSCXBGAiSalMup8RhDtIl+0xv
-         px2KqUVx0sbRWwB3WrFKvP8QOLGV5aobejLDhmCIG6XcbTHNodJTcsjQfoHJphz/R98N
-         7Sm/GG5iLRrbOiVPZx7zeKeQAwjrieP8O4GrKekH3E1uLT2wqaEBPUb12OHfDto01FZ5
-         lLPvaLFJ9m7G7IslNRSdh2JF4/vGei10XBL9NkONn33Mc2R7XZhc6udh154zxe0nTF9Y
-         PD0swVgkrCWZ0jeoiZMCRU970nswfGD12ySRDrIsAYpmsuJUmub8Ehhtz5eh8VBG4ky8
-         3/PQ==
-X-Forwarded-Encrypted: i=1; AL+hErHfoUCBQGmMctIXLXUlNv26oMe9yv+/tQ7Jpm/NMOnudbCE8Cspii/IsuaQgPFf+W3OlSXb4Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGFZDaymeFHJtDaZyF/krMnjQ708OnDB2dNB7VdLOpaxHCXJtLE
-	qL0LA6yN+yR4NJUDo85jzCtE1QRMSuQ6IbgFxN5eEFNWnHGGdOKTGJE=
-X-Gm-Gg: AZFdTZflOT+KsnktZBynz6L+cPf3zTHQM7+jfXh4bV/YZv+qolO6BveolSJNRB2fuU/
-	zO7N6iMhPpnfpspVLnGThpDPnuoSlvwL/M/ueBfMOccITICEwtG9dMW56ImUyoeKbp1iDFlDaDy
-	m7N82uRtonfIV9r8pS3Jpff3uxXfSu6LopeQRCp1qDiTRTa+Yj7RVOXWbG/wO3JXnwysRwg1VdI
-	UrwWUwlt9zxg2VGNKKMtPSZv081aenuMlZusH5cBSdbzRkGg6AO6vPcPFFc7RbDTak7Jtw7mnlq
-	Ij8sILSlu3/Mk8chu0akXcWUQEBM/DDwmT7fDh2YF2T6RDamoHaiuKIJNMbBS1U2oha+aAgC7Zg
-	MuHYCgbi62pV1AXJ2+jOu08nvTnt5H5+8zvNuhYkhaA6gaRuJeEoA0jhCsWmF7Su23B7WLN1W26
-	qLC1V5l9q36P0Qdzw33eP3WpjNzKTaQFOZNO9pP4ucWnOqYd9RH2QrYcYDb9lOp9ULiTTCAFuXd
-	EDF62BPyoinOIYwg4Utmx7BCjg+tAT4E8H0OiANrrXedAsttG3n9R7t3Drgin9AdBDx1epSU8y8
-	/1Ns3qw/vD/UI/eKD5p++dZrdq2Z7tcuVnBjCq9tJMe2CcFqfMY6l9i037OvVEjgixxhSZEE8ph
-	QXivwtAM=
-X-Received: by 2002:a05:7300:3119:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-3875213a1f7mr2148252eec.13.1796390448598;
-        Fri, 04 Dec 2026 05:20:48 -0800 (PST)
+        bh=NxWvK4XoWbZWlXWs22CEO6Q1z+hsLh6EL9T8ozniqfE=;
+        b=rkqdt37WH5oUOrI0esEV0usEteUjfttNNR9sQJYDy4QUVzcJndXBXJ1gNg0/aQwD8n
+         Xe56BrnUmStja5nGA2pjbXnInNP+2K6EKJRKTF4CknjfRFmRc11P/X2nmfM+MDYKQPD4
+         3YfToTiBuRK6f/srI1qqmMA1+XfBqU6D1/6XNafnPzTEFYbeOXJwFJthky0hn05nPhC+
+         sJ58dbJOHghNX3THciZ8CXaTZzTpS8/OI3UCguTTdPmLwUplXuNCEghiN0ccm1v4W7Op
+         kWQK8usfldZyHdPvbyyk13bEBX3l7o3u9nUBfy0+mzUBAKFkPYzl5Dr8F7bQhcoKEFHE
+         lcwg==
+X-Forwarded-Encrypted: i=1; AL+hErH6JWPOLv1TUitO1x8GR7GSq9dj1/3sX0eDfzaKPnVmnugZ8R5FahuCSPYdDwvBx1Aqb1zwaw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+0IO+SQzfUQ+Z3vB0gXDpDlNE+j/Wn1xvEr9tZS2mab/JPG8PM
+	hPIlcNIj8Lfwz2Jq9zHkJcpHThH6LsfRPAEsFmWzhWFZLkSHT+E5aUU=
+X-Gm-Gg: AZFdTZdnz/nVoii65VgzZTCdLKUOyjKHykNJBZG+ujPnU4iCDfIaAw/9E4yP7BjSrHt
+	78/pgwxU9DSRfyEAIf91zZNzyH3ZjmCzgUpQOGVwTmVMWi/w4KPn64VlBEn8czyUMK/jbJk8s2x
+	KTBYMveYjgbxZkOjmLaCl5Lbqb0bP4etjyNogyCOgIR9+bCd3kswheHZRRSCT2aTchtdNGmJuUk
+	5WQFbCdiT7h+RNPHycmWVgeoA1KfeEQK6X+/MJQA1WdFv4/wZRGDT2TPTASi5EsBdODctZlKrVD
+	QdlIpIyVTUDC7l0KFhoPilOSED9XC8flxgoxuUxrKK5iy82kP3Ol/JMjEPlSwGfgYa0pphFPbXu
+	qI5Z37peGjv+Eegb0goe3fzpMJu+cbxWFQlsk9IyDWe1fF2S+zKsb6ED/LGFDAbdufybPDdCnPS
+	YvO1WJ2bKNo4g6q9ovH4Z2fzooz0Ul8NUaRC2DV8vAsoeHD9p34shGTkyPRpRXf+SQHw1bqT8/R
+	W08ZApYERboq+2AElJ6h7SRvlvlzPVr6F9ovmjDvq2G7eR5PYCwWvm84VYCu2uV9bqd2TxqOE98
+	WalhuW6+IhssqG9Yrv2lKsjauULA7Nk/pa0aZ7aYfc7lgsTTsPG7VJuOxF5bH9Q=
+X-Received: by 2002:a05:7300:3aa5:b0:386:a728:6c11 with SMTP id 5a478bee46e88-3875211c357mr2104898eec.17.1796390477298;
+        Fri, 04 Dec 2026 05:21:17 -0800 (PST)
 Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.20.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.21.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:20:48 -0800 (PST)
+        Fri, 04 Dec 2026 05:21:16 -0800 (PST)
 From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 To: 
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -135,9 +135,9 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 05/14] iio/accel: add driver for apple SMS
-Date: Fri,  4 Dec 2026 08:12:45 -0500
-Message-ID: <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
+Subject: [PATCH 06/14] leds: add support for macsmc kbl
+Date: Fri,  4 Dec 2026 08:12:46 -0500
+Message-ID: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
@@ -152,343 +152,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a driver for the Sudden Motion Sensor accelerometer,
-exposed through IIO. It reports the three axes and also
-drop, orientation and shock events.
+Add a LED class driver to control the keyboard backlight.
 
-This replaces the motion sensor support in applesmc.
+This replaces the keyboard backlight support in applesmc.
 
 Tested-by: Ihor Odainyi <pv4k@odayny.com>
+Tested-by: Antoine Sidem <sidemantoine@gmail.com>
 Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
- drivers/iio/accel/Kconfig        |  10 ++
- drivers/iio/accel/Makefile       |   1 +
- drivers/iio/accel/macsmc-accel.c | 260 +++++++++++++++++++++++++++++++
- drivers/mfd/macsmc-core.c        |  10 ++
- 4 files changed, 281 insertions(+)
- create mode 100644 drivers/iio/accel/macsmc-accel.c
+ drivers/leds/Kconfig       | 11 +++++
+ drivers/leds/Makefile      |  1 +
+ drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
+ drivers/mfd/macsmc-core.c  | 11 +++++
+ 4 files changed, 114 insertions(+)
+ create mode 100644 drivers/leds/leds-macsmc.c
 
-diff --git a/drivers/iio/accel/Kconfig b/drivers/iio/accel/Kconfig
-index 141ac9842..50bc127a4 100644
---- a/drivers/iio/accel/Kconfig
-+++ b/drivers/iio/accel/Kconfig
-@@ -532,6 +532,16 @@ config KXCJK1013
+diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+index 7ec2c8d78..30cd64d41 100644
+--- a/drivers/leds/Kconfig
++++ b/drivers/leds/Kconfig
+@@ -729,6 +729,17 @@ config LEDS_ADP5520
  	  To compile this driver as a module, choose M here: the module will
- 	  be called kxcjk-1013.
+ 	  be called leds-adp5520.
  
-+config MACSMC_ACCEL
-+	tristate "Apple SMC Motion Sensor Driver"
++config LEDS_MACSMC
++	tristate "Keyboard Backlight support for Intel-Macs"
++	depends on LEDS_CLASS
 +	depends on MACSMC_ACPI
 +	help
-+	  Say yes here if you want support for Apple Motion Sensors, that uses
-+	  the System Management Controller.
++	  This option enables support for the Keyboard backlight in
++	  Intel-Macs using macsmc.
 +
 +	  To compile this driver as a module, choose M here: the module will
-+	  be called macsmc-accel.
++	  be called leds-macsmc.
 +
- config MC3230
- 	tristate "mCube MC3230 Digital Accelerometer Driver"
- 	depends on I2C
-diff --git a/drivers/iio/accel/Makefile b/drivers/iio/accel/Makefile
-index fa440a859..52fe661de 100644
---- a/drivers/iio/accel/Makefile
-+++ b/drivers/iio/accel/Makefile
-@@ -54,6 +54,7 @@ obj-$(CONFIG_KXSD9)	+= kxsd9.o
- obj-$(CONFIG_KXSD9_SPI)	+= kxsd9-spi.o
- obj-$(CONFIG_KXSD9_I2C)	+= kxsd9-i2c.o
- obj-$(CONFIG_MC3230)	+= mc3230.o
-+obj-$(CONFIG_MACSMC_ACCEL)	+= macsmc-accel.o
- 
- obj-$(CONFIG_MMA7455)		+= mma7455_core.o
- obj-$(CONFIG_MMA7455_I2C)	+= mma7455_i2c.o
-diff --git a/drivers/iio/accel/macsmc-accel.c b/drivers/iio/accel/macsmc-accel.c
+ config LEDS_MAX5970
+ 	tristate "LED Support for Maxim 5970"
+ 	depends on LEDS_CLASS
+diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+index 4d4b08915..1ef8b970d 100644
+--- a/drivers/leds/Makefile
++++ b/drivers/leds/Makefile
+@@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
+ obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
+ obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
+ obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
++obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
+ obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
+ obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
+ obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
+diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
 new file mode 100644
-index 000000000..79891fd13
+index 000000000..095653765
 --- /dev/null
-+++ b/drivers/iio/accel/macsmc-accel.c
-@@ -0,0 +1,260 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
++++ b/drivers/leds/leds-macsmc.c
+@@ -0,0 +1,91 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
 +/*
-+ * Apple SMC sudden motion sensor (SMS) driver
++ * Apple SMC Keyboard backlight driver
 + *
 + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 + *
-+ * Based on drivers/hwmon/applesmc.c:
++ * Based on drivers/hwmon/applesmc.c
 + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
 + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
++ *
 + */
 +
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/container_of.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/errno.h>
++#include <linux/leds.h>
 +#include <linux/mfd/macsmc.h>
-+#include <linux/module.h>
-+#include <linux/notifier.h>
 +#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/types.h>
-+#include <linux/byteorder/generic.h>
 +
-+#include <linux/iio/events.h>
-+#include <linux/iio/iio.h>
-+
-+struct macsmc_accel {
++struct macsmc_led {
++	struct led_classdev cdev;
 +	struct apple_smc *smc;
-+	struct iio_dev *indio_dev;
-+	struct notifier_block nb;
++	u8 brightness;
 +};
 +
-+static int macsmc_accel_read(struct macsmc_accel *drv, smc_key key, s16 *p)
++static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
 +{
++	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
++
++	return drv->brightness;
++}
++
++static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
++{
++	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
 +	int ret;
 +
-+	ret = apple_smc_read_s16(drv->smc, key, p);
++	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
 +	if (ret < 0)
 +		return ret;
 +
-+	*p = (s16)be16_to_cpu(*p);
++	drv->brightness = value & 0xFF;
++
 +	return 0;
 +}
 +
-+static int macsmc_accel_dev_init(struct macsmc_accel *drv)
++static int macsmc_led_probe(struct platform_device *pdev)
 +{
-+	int ret, total;
-+	u16 buf, write_value;
++	struct macsmc_led *drv;
 +
-+	ret = apple_smc_read_u16(drv->smc, SMC_KEY(MOCN), &buf);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* 0xE0 enables the interrupts and the actual motion sensors */
-+	write_value = buf | 0xE0;
-+
-+	for (total = 0; total < 100; total++) {
-+		ret = apple_smc_read_u16(drv->smc, SMC_KEY(MOCN), &buf);
-+		if (!ret && (buf & 0xE0) == 0xE0)
-+			return 0;
-+
-+		apple_smc_write_u16(drv->smc, SMC_KEY(MOCN), write_value);
-+		msleep(50);
-+	}
-+
-+	return -ENODEV;
-+}
-+
-+static int macsmc_accel_read_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
-+		int *val, int *val2, long mask)
-+{
-+	struct macsmc_accel *drv = iio_priv(indio_dev);
-+	smc_key key;
-+	int ret;
-+	s16 buf;
-+
-+	if (mask != IIO_CHAN_INFO_RAW)
-+		return -EINVAL;
-+
-+	switch (chan->channel2) {
-+	case IIO_MOD_X:
-+		key = SMC_KEY(MO_X);
-+		break;
-+	case IIO_MOD_Y:
-+		key = SMC_KEY(MO_Y);
-+		break;
-+	case IIO_MOD_Z:
-+		key = SMC_KEY(MO_Z);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	ret = macsmc_accel_read(drv, key, &buf);
-+	if (ret < 0)
-+		return ret;
-+
-+	*val = buf;
-+
-+	return IIO_VAL_INT;
-+}
-+
-+static int macsmc_accel_event(struct notifier_block *nb, unsigned long event, void *data)
-+{
-+	struct macsmc_accel *drv = container_of(nb, struct macsmc_accel, nb);
-+	u64 code;
-+
-+	switch (event) {
-+	case SMC_INT_SMS_DROP:
-+		code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_AND_Y_AND_Z,
-+					  IIO_EV_TYPE_THRESH, IIO_EV_DIR_FALLING);
-+		break;
-+	case SMC_INT_SMS_ORIENTATION:
-+		code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
-+					  IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
-+		break;
-+	case SMC_INT_SMS_SHOCK:
-+		code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
-+					  IIO_EV_TYPE_THRESH, IIO_EV_DIR_RISING);
-+		break;
-+	default:
-+		return NOTIFY_DONE;
-+	}
-+
-+	iio_push_event(drv->indio_dev, code, iio_get_time_ns(drv->indio_dev));
-+	return NOTIFY_OK;
-+}
-+
-+static void macsmc_accel_unregister_notifier(void *data)
-+{
-+	struct macsmc_accel *drv = data;
-+
-+	blocking_notifier_chain_unregister(drv->smc->event_handlers,
-+					&drv->nb);
-+}
-+
-+static const struct iio_event_spec macsmc_accel_drop_events[] = {
-+	{
-+		.type = IIO_EV_TYPE_THRESH,
-+		.dir = IIO_EV_DIR_FALLING,
-+		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
-+	},
-+};
-+
-+static const struct iio_event_spec macsmc_accel_any_axis_events[] = {
-+	{
-+		.type = IIO_EV_TYPE_THRESH,
-+		.dir = IIO_EV_DIR_RISING,
-+		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
-+	},
-+	{
-+		.type = IIO_EV_TYPE_CHANGE,
-+		.dir = IIO_EV_DIR_NONE,
-+		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
-+	},
-+};
-+
-+static const struct iio_chan_spec macsmc_accel_channels[] = {
-+	{
-+		.type = IIO_ACCEL,
-+		.modified = 1,
-+		.channel2 = IIO_MOD_X,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
-+	},
-+	{
-+		.type = IIO_ACCEL,
-+		.modified = 1,
-+		.channel2 = IIO_MOD_Y,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
-+	},
-+	{
-+		.type = IIO_ACCEL,
-+		.modified = 1,
-+		.channel2 = IIO_MOD_Z,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
-+	},
-+	{
-+		.type = IIO_ACCEL,
-+		.modified = 1,
-+		.channel2 = IIO_MOD_X_AND_Y_AND_Z,
-+		.event_spec = macsmc_accel_drop_events,
-+		.num_event_specs = ARRAY_SIZE(macsmc_accel_drop_events),
-+	},
-+	{
-+		.type = IIO_ACCEL,
-+		.modified = 1,
-+		.channel2 = IIO_MOD_X_OR_Y_OR_Z,
-+		.event_spec = macsmc_accel_any_axis_events,
-+		.num_event_specs = ARRAY_SIZE(macsmc_accel_any_axis_events),
-+	},
-+};
-+
-+static const struct iio_info macsmc_accel_info = {
-+	.read_raw = macsmc_accel_read_raw
-+};
-+
-+static int macsmc_accel_restore(struct device *dev)
-+{
-+	struct macsmc_accel *drv = dev_get_drvdata(dev);
-+
-+	return macsmc_accel_dev_init(drv);
-+}
-+
-+static const struct dev_pm_ops macsmc_accel_pm_ops = {
-+	.restore = macsmc_accel_restore,
-+};
-+
-+static int macsmc_accel_probe(struct platform_device *pdev)
-+{
-+	struct macsmc_accel *drv;
-+	struct iio_dev *indio_dev;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(&pdev->dev, sizeof(*drv));
-+	if (!indio_dev)
++	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
++	if (!drv)
 +		return -ENOMEM;
 +
-+	drv = iio_priv(indio_dev);
 +	drv->smc = dev_get_drvdata(pdev->dev.parent);
 +
-+	ret = macsmc_accel_dev_init(drv);
-+	if (ret)
-+		return ret;
-+
-+	drv->indio_dev = indio_dev;
-+	drv->nb.notifier_call = macsmc_accel_event;
-+	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(&pdev->dev, macsmc_accel_unregister_notifier, drv);
-+	if (ret)
-+		return ret;
++	drv->cdev.name = "smc::kbd_backlight";
++	drv->cdev.max_brightness = 255;
++	drv->cdev.brightness_get = macsmc_led_get_brightness;
++	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
++	drv->cdev.dev = &pdev->dev;
 +
 +	platform_set_drvdata(pdev, drv);
 +
-+	indio_dev->name = "macsmc-accel";
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->info = &macsmc_accel_info;
-+	indio_dev->channels = macsmc_accel_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(macsmc_accel_channels);
-+
-+	return devm_iio_device_register(&pdev->dev, indio_dev);
++	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
 +}
 +
-+static struct platform_driver macsmc_accel_driver = {
-+	.probe = macsmc_accel_probe,
++static int macsmc_led_resume(struct device *dev)
++{
++	struct macsmc_led *drv = dev_get_drvdata(dev);
++	int ret;
++
++	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
++	if (ret < 0)
++		return ret;
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
++
++static struct platform_driver macsmc_led_driver = {
++	.probe = macsmc_led_probe,
 +	.driver = {
-+		.name = "macsmc-accel",
-+		.pm = pm_sleep_ptr(&macsmc_accel_pm_ops),
++		.name = "macsmc-led",
++		.pm = pm_sleep_ptr(&macsmc_led_pm),
 +	},
 +};
-+module_platform_driver(macsmc_accel_driver);
++module_platform_driver(macsmc_led_driver);
 +
 +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
-+MODULE_DESCRIPTION("Apple SMC Motion Sensor Driver");
++MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
 +MODULE_LICENSE("Dual MIT/GPL");
-+MODULE_ALIAS("platform:macsmc-accel");
++MODULE_ALIAS("platform:macsmc-led");
 diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-index 6014df4fe..6567d2f1f 100644
+index 6567d2f1f..bc4200f57 100644
 --- a/drivers/mfd/macsmc-core.c
 +++ b/drivers/mfd/macsmc-core.c
-@@ -24,6 +24,10 @@ static const struct mfd_cell apple_smc_rtkit_devs[] = {
-  * There isn't device tree on acpi backend, so we need to use
-  * apple_smc_key_exists to register mfd devs
-  */
-+static const struct mfd_cell apple_smc_acpi_accel[] = {
-+	MFD_CELL_NAME("macsmc-accel"),
+@@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
+ 	MFD_CELL_NAME("macsmc-power"),
+ };
+ 
++static const struct mfd_cell apple_smc_acpi_led[] = {
++	MFD_CELL_NAME("macsmc-led"),
 +};
 +
- static const struct mfd_cell apple_smc_acpi_common[] = {
- 	MFD_CELL_NAME("macsmc-hwmon"),
- 	MFD_CELL_NAME("macsmc-power"),
-@@ -169,6 +173,12 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+ static const struct mfd_cell apple_smc_acpi_light[] = {
+ 	MFD_CELL_NAME("macsmc-light"),
+ };
+@@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+ 			if (ret < 0)
  				return ret;
  		}
- 
-+		if (apple_smc_key_exists(smc, SMC_KEY(MOCN))) {
-+			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_accel,
-+				ARRAY_SIZE(apple_smc_acpi_accel), NULL, 0, NULL);
++
++		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
++			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
++				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
 +			if (ret < 0)
 +				return ret;
 +		}
