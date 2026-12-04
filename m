@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.81.229.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379004;
-	b=0THqKoHdchHtRIDZBlo+1k+bDozLmIVuJ3YnoQGHKhPqRzGwjqrYRq+HE2tQ4XApHGB4
-	 ZYqBZ4W4WP4HUeLUNYlpb2h3odeSz/kWIAUvf8r3WLbphmjoHoe2suiaHKBQkGkmmMcWo
-	 g827IwhPzyHEYxtYf6tSS30bmh3MTTagU6lzo1NeC6nRRsKgIdbFFMS9GRu2iQI/vZmp+
-	 ggyj9uK1WE6mlcpjqwlwZ8uFdFbXkrKBvu9/02NhjmEkHuR4yjjd400iFHtBLGwNbroos
-	 M29rMbrh6VzKZUkb4fW/hvANC1rG1Og0aFE1CEX9iEDnTvff7ngIKKaZfYCE67s8Aqw==
+	t=1796380449;
+	b=CxKdNbf1YOtELGPgJ+tm7guNPpT6Fw0Vo4alz98N/gzVW6UpxVaknAec8YzMbKc3uxfs
+	 YaDxuXscd1RBb4ivGmMeuF8pZBb33KNSKZzXQQgfbLMDYTPNVZhYzuMXGb289HVPH1UNH
+	 /MtB4+rLqGsKzbu53m6RQ2vdOBT9UBCacP4uTggRHgicL6JIZjn8GwnSPjqQkV0ePJ7Rn
+	 zMLmPR4wxxN7ZB8WXdCiiWdJXistIepVEmYw02pDfAmXEdfNq4nSKHsuzdq+AP/dU4Ga2
+	 qFXAV7yGw4TeiJ7HgF2JeW446MD25cKjNLf6oDyEX9TjKxm++VjtoBYNoO4xru2HVlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379004;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
-	b=cJMBYjZRIWX6KjJ8r0PETNc9NxuIlcfDd+ZLqYmMfiz82di39vBcqIlSAQ8CEkUvUHUe
-	 fMbeVSCiQy9AwhVLyYumYAsW9DryNATUWn5FYHyxnSH+Wz4H/478pbD92qTdmeJ4bt96s
-	 hihUd6tMFoFJHvxXOJieaR42fbyHcHhCt2LBX/sdJFe5vuRhdyymHieLYkRgnB0ItTNKe
-	 FWKEXSFgqycBnvPLVrsTqKUjwxVxf8xoGExUaz5GiJ9jVlTXvqSigwPz7CLdMSyfT6rDC
-	 4jFZnxMbNZBZ4qtJKDS0GtkbtnxqJIe+2EXg9pKl9xomxdn/ig0Er93pqDR2ZaNeH6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380449;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=HG+nTxsGGOlGVg96usBWZq0WgJmFaB3hahGnCY3Ci6E=;
+	b=mtGutaaOTEdh9mCnXnNU+wXfRnElIpLJp1JRK9R2ETv2BLtSoVHom7fei9pgKt78DPKG
+	 ulQur43InEWtUOPB7iwnjZIzwkOPCD+PNBWFCL2Nbrv1sCEUl/sfaEkOeV9cbQzUcg3Ac
+	 G3YHeZj/ivnDlcYHaDW48z800a4PJ5IbRky3XjGDXTT87rQsumGpKuptUxEdNEA7x1LCE
+	 NSa8IPV1xywFGnoxrtYqr1qQFzr+lNsqD7KstcWhOS0vkOeMDSnQtrTQgL+RaKM/p83ve
+	 Hbnf/ZCYheQI80uKfht84JpswMF1VhW4OtaxOUgroI3cTAbKTSY3YAJSr1gnA3f57pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chaosmail.tech;
+	spf=pass smtp.mailfrom=chaosmail.tech;
+	dkim=pass header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=TwoL9BdY;
+	arc=none smtp.remote-ip=77.81.229.115
+Received: from chaosmail.tech (chaosmail.tech [77.81.229.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F266606A322
-	for <asahi@lists.linux.dev>; Fri,  4 Dec 2026 10:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F266606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B12606A692
+	for <asahi@lists.linux.dev>; Fri,  4 Dec 2026 10:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B12606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chaosmail.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chaosmail.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796379004; x=1827915004;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
-  b=EVkUY2atFYtP6PQbUO35GyykMRo3ggajHFrBz79nvA34Wr49/uNEqZev
-   7XH8KZfwVc9vXmX5WtjZkg0UyHFsxmMtszQzaTTg4QVNlil1jo04Thqko
-   UiTz3pgoUqKCBADic7t3oKRrFL4EHzwJORDmb/+PdSrX9xjP/FadSXy+f
-   6ywSseZhEseO4af3tr2BLNRu2TVReEaUKyoN2X5l4FmjPkfVUQRO7uc93
-   axPYpV0CVtQNUFM4M286lMsRJ3RY5Zon/5bdlEl9pS/U821/DbjpYXyef
-   UlsyNoldqhRjTieeCh3O9xuKog3fJfftrqItUF/wqM4cBC6kdtQUbygtp
-   Q==;
-X-CSE-ConnectionGUID: X9Js1bEnSJ+bSHbEwEBDgg==
-X-CSE-MsgGUID: /m4auVYaRnaekK5Gjt2YtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5374460"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5374460"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:10:03 -0800
-X-CSE-ConnectionGUID: uDXNhtHOTxi8/xP041Ed6Q==
-X-CSE-MsgGUID: fbuOnoc0RGOFKYaW6QTJPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14620088"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa010.fm.intel.com with ESMTP; 04 Dec 2026 02:10:01 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 55BDF98; Fri, 04 Dec 2026 11:09:59 +0100 (CET)
-Date: Fri, 4 Dec 2026 11:09:59 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: iasnezhkov@gmail.com
-Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
-	j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] usb: roles: serialize registered checks and
- unregister under sw->lock
-Message-ID: <axKRdxbxbLXY5ytH@black.igk.intel.com>
-References: <20261130154304.90482-1-iasnezhkov@gmail.com>
- <20261130154304.90482-3-iasnezhkov@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=TwoL9BdY
+Received: by chaosmail.tech (Postfix) id 230281C312E;
+	Fri, 04 Dec 2026 10:33:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
+	s=mail; t=1796380438;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=HG+nTxsGGOlGVg96usBWZq0WgJmFaB3hahGnCY3Ci6E=;
+	b=TwoL9BdYW9CVZIgXHAgKtH5ocfG2QBKD/EuTJ28sDF5PEaOAa3QwIVDBlpXNsyIZLm1xRP
+	KM+Nj7nG4jNV8eNc2RKEyA5cOXUQKrhWDrtai+A9Z5i7DbH2o4XcyEgR6dPZtoT9VlXv3w
+	JmEFByk9Ihg8oXYRLBY1E7Z631vDZ9A=
+From: Sasha Finkelstein <k@chaosmail.tech>
+Subject: [PATCH v10 0/2] usb: typec: tipd: Add sn201202x (ACE3) support
+Date: Fri, 04 Dec 2026 11:33:56 +0100
+Message-Id: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -83,130 +57,106 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130154304.90482-3-iasnezhkov@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23PzU7DMAwH8FdBOVMU2/moOfEeiEOaOiwItqktF
+ Wjau5MOiWUiRyf+/W2f1CxTllk93p3UJGue82FfCtD3dyruwv5VujyWB4UanfZouyUfxy5EoU6
+ zHpL1WpJlVfqPk6T8dQl7fvmt58/hTeKyBWwduzwvh+n7Mm2Fra+Vu0KnO0/lZyQH1Iensslh/
+ gj5/WGRuFNb+Io19zXHwoGMZeuH0ZFtcrryXkPNy2FdT4QJJQaTYpObmruam2157q0dwGoG0+S
+ 24ngz3RZOaIyMNIyRUpO7mt9Md4ULAyfiwBSwyf2VM+ia+8JddDIIAlNq8/6PA2iqeb/d7nUya
+ BC8pSbnit/ezoVzwASEPhDpf/x8Pv8AsTmgWrICAAA=
+X-Change-ID: 20260725-tipd-ace3-090bf570ef59
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sasha Finkelstein <k@chaosmail.tech>, 
+ Alyssa Milburn <amilburn@zall.org>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380438; l=2757;
+ i=k@chaosmail.tech; s=20241124; h=from:subject:message-id;
+ bh=eosTcE6rdqKjLPDMhz/my6K7YaAJ2G5i3+8c6oYLy7M=;
+ b=HljTdX4Fduo5xN2owJkboL/hqmp/3k7nxjpSfoXrKjyDKU3++sIFKTlYY2qKYSow+3uov9//+
+ jNzXA3RZX1zCp6rOZ3zxSSF7H+cbbTyWvSBazoRVq8bY53hHilQz6sH
+X-Developer-Key: i=k@chaosmail.tech; a=ed25519;
+ pk=aSkp1PdZ+eF4jpMO6oLvz/YfT5XkBUneWwyhQrOgmsU=
 
-On Mon, Nov 30, 2026 at 03:43:06PM +0000, Ilia Snezhkov via B4 Relay wrote:
-> From: Ilia Snezhkov <iasnezhkov@gmail.com>
-> 
-> usb_role_switch_set_role() and usb_role_switch_get_role() check
-> sw->registered outside sw->lock, while usb_role_switch_unregister()
-> clears sw->registered without acquiring sw->lock.
-> 
-> A consumer can observe sw->registered == true, be preempted before
-> acquiring sw->lock, and still invoke sw->set() or sw->get() after
-> usb_role_switch_unregister() has returned and the provider driver has
-> torn down its state. Likewise, an in-flight callback already holding
-> sw->lock is not drained before usb_role_switch_unregister() returns.
-> 
-> Move the sw->registered check inside sw->lock in both
-> usb_role_switch_set_role() and usb_role_switch_get_role(), clear
-> sw->registered under sw->lock in usb_role_switch_unregister() so new
-> callbacks are rejected and in-flight callbacks finish before teardown
-> proceeds, and document the lock-ordering contract on
-> usb_role_switch_unregister().
-> 
-> Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-> ---
-> Changes in v3:
-> - Add Cc: stable@vger.kernel.org (per Heikki Krogerus).
-> - Move the AI coding assistant note below ---.
-> 
-> Found and drafted with an AI coding assistant.
-> 
->  drivers/usb/roles/class.c | 19 ++++++++++++++-----
->  1 file changed, 14 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
-> index edec139..ce23e95 100644
-> --- a/drivers/usb/roles/class.c
-> +++ b/drivers/usb/roles/class.c
-> @@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
->  	if (IS_ERR_OR_NULL(sw))
->  		return 0;
->  
-> -	if (!sw->registered)
-> -		return -EOPNOTSUPP;
-> -
->  	mutex_lock(&sw->lock);
-> +	if (!sw->registered) {
-> +		ret = -EOPNOTSUPP;
-> +		goto out;
-> +	}
+Add support for sn201202x (a.k.a ACE3), an Apple-specific tps6598x
+variant that wraps the tps6598x core register set with a SPMI based
+regmap-like protocol, first appearing in Apple M3 devices. This series
+first makes the core parts bus-agnostic, and then adds the new SPMI
+interface as a custom regmap implementation.
 
-Sorry, I failed to notice this before, but with guard(mutex) you can
-avoid adding the label.
+To simplify the merge strategy, the device tree entries will be sent
+in a future patch series.
 
-        guard(mutex)(&sw->lock);
+Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
+---
+Changes in v10:
+- Rebase on usb-testing
+- Link to v9: https://patch.msgid.link/20261121-tipd-ace3-v9-0-9a2f1327a330@chaosmail.tech
 
-	if (!sw->registered)
-		return -EOPNOTSUPP;
+Changes in v9:
+- Add the new no_mode_control = true
+- Improve some error handling
+- Link to v8: https://patch.msgid.link/20261103-tipd-ace3-v8-0-770f42421753@chaosmail.tech
 
->  	ret = sw->set(sw, role);
->  	if (!ret) {
-> @@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
->  		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
->  	}
->  
-> +out:
->  	mutex_unlock(&sw->lock);
+Changes in v8:
+- Rebase on latest
+- Link to v7: https://patch.msgid.link/20260910-tipd-ace3-v7-0-6c6ebe2193f2@chaosmail.tech
 
-Then just drop that mutex_unlock().
+Changes in v7:
+- Rebase on usb-testing
+- Link to v6: https://patch.msgid.link/20260826-tipd-ace3-v6-0-e919f39a93a2@chaosmail.tech
 
->  	return ret;
-> @@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
->   */
->  enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
->  {
-> -	enum usb_role role;
-> +	enum usb_role role = USB_ROLE_NONE;
->  
-> -	if (IS_ERR_OR_NULL(sw) || !sw->registered)
-> +	if (IS_ERR_OR_NULL(sw))
->  		return USB_ROLE_NONE;
->  
->  	mutex_lock(&sw->lock);
-> +	if (!sw->registered)
-> +		goto out;
->  
->  	if (sw->get)
->  		role = sw->get(sw);
->  	else
->  		role = sw->role;
->  
-> +out:
+Changes in v6:
+- Fix rebase issues
+- Link to v5: https://patch.msgid.link/20260821-tipd-ace3-v5-0-3244ed3bdc3f@chaosmail.tech
 
-The same here.
+Changes in v5:
+- Rebase on usb-next
+- Link to v4: https://patch.msgid.link/20260806-tipd-ace3-v4-0-79855b150914@chaosmail.tech
 
-Thanks,
+Changes in v4:
+- Unexport variant data
+- One more debugfs-safety fix
+- Link to v3: https://patch.msgid.link/20260801-tipd-ace3-v3-0-8332f2eca4fc@chaosmail.tech
 
->  	mutex_unlock(&sw->lock);
->  
->  	return role;
-> @@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
->   * @sw: USB Role Switch
->   *
->   * Unregister switch that was registered with usb_role_switch_register().
-> + * Callers must not hold locks acquired by the switch's ->set() or ->get()
-> + * callbacks.
->   */
->  void usb_role_switch_unregister(struct usb_role_switch *sw)
->  {
->  	if (IS_ERR_OR_NULL(sw))
->  		return;
-> +	mutex_lock(&sw->lock);
->  	sw->registered = false;
-> +	mutex_unlock(&sw->lock);
->  	if (dev_fwnode(&sw->dev))
->  		component_del(&sw->dev, &connector_ops);
->  	device_unregister(&sw->dev);
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
-> 
+Changes in v3:
+- Restore accidentally deleted static
+- Fix building with tracepoints
+- Sleep the device on failed probe
+- Link to v2: https://patch.msgid.link/20260727-tipd-ace3-v2-0-1345957bd635@chaosmail.tech
 
--- 
-heikki
+Changes in v2:
+- Use a -core module instead of building everything twice
+- Fix completion handling
+- Make regmaps debugfs-safe
+- Link to v1: https://patch.msgid.link/20260725-tipd-ace3-v1-0-73202d36138a@chaosmail.tech
+
+---
+Alyssa Milburn (1):
+      usb: typec: tipd: Factor out i2c specifics
+
+Sasha Finkelstein (1):
+      usb: typec: tipd: Add sn201202x support
+
+ MAINTAINERS                       |   1 +
+ drivers/usb/typec/Makefile        |   1 +
+ drivers/usb/typec/tipd/Kconfig    |  21 ++-
+ drivers/usb/typec/tipd/Makefile   |  14 +-
+ drivers/usb/typec/tipd/core.c     | 252 ++++++++-----------------------
+ drivers/usb/typec/tipd/i2c.c      | 107 ++++++++++++++
+ drivers/usb/typec/tipd/spmi.c     | 303 ++++++++++++++++++++++++++++++++++++++
+ drivers/usb/typec/tipd/tps6598x.h | 132 +++++++++++++++++
+ 8 files changed, 633 insertions(+), 198 deletions(-)
+---
+base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
+change-id: 20260725-tipd-ace3-090bf570ef59
+
+Best regards,
+--  
+Sasha Finkelstein <k@chaosmail.tech>
+
