@@ -1,45 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623614;
-	b=MuNW1z3wdwoBB5vPMt7cIg3ZmPYhsb1v7jba+2kZMxjWBKqfv95NxtFi4z6rnWNZg+M6
-	 FxJqoBgwPoUG4idPdtRCR2QqKYBIoeRRLLadeDKQwLNRJAi24/Exm0a7BWdKfnUiOemw0
-	 JI/7aOTNKCHlS9zJbUpC/dhqhAbu2c194q0nCWya5JwRILJCwjytoLzW5Xk4eGVgJYa/o
-	 F2FiFS63Y34K3J8X+MO/bXFtcycE0PH2t6DkQYePkCCfbSxtNZsCghY/h82BBC9Jx+aa1
-	 x5h4PJC5z9udfmWUPDn/gXeLjDR+VyeL3kPUIyFw8Kzx724qW7mSuY9bOg7Iczxgrmg==
+	t=1796646847;
+	b=vbKlNi7Fgiueq8qkD6sNn/a9OP5v5g4qn4PONKZ2CbToQeeHgCeOC79/8F27mtfgb7HV
+	 z5n80cUiSeHJs85qa9ds2gayhoW0DEP9d6GrXIhMz1rMHXRBxkUQjrr2uvjqnH2/v5w3D
+	 YhMD437r2X5pzMLVnknezbi8d0zYlgC5jEsVv+SRewuXJCc82LRch6pbsLuj5ZCkc+3ep
+	 D6VeYENEDFo8/cK52QpHMrGultzuqZJCI0KUFE8PHmvjTAuEMQriDXTtdpDtGeej5eR1G
+	 1tJ6yrcd4wp3J1E4+RftB/bCoFuTt5ZBo/dERlSRjp84NY/m3YVDoOHDzPENjDNRohA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623614;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=04RNIxLcFzbxTL338YUijkIhvMAMsxULcf72Z/i0R6w=;
-	b=IZ3sNqVYgmrpU3l97Nsm6vqGD5G6yZRKGeRhe2NGTrfL17Z5iDZrd5jkeUKDqoaZBZU9
-	 BZ4YuGvOrq98IhkrNIYO39yI3MWhXxtpZwoggBFNOuLkub8W6yPClOi9Ju8W2LyYoFsBx
-	 6kUQ1Dc+lgSA9kf96JA3FYL/7DWe9Q/N5okK7IMktGzRN6Vwh6Ju+N85ZF9Z9auwerOaH
-	 HEuLE94VCaafAKqbULUiuuoqTYznAP0Mc/97jgRKguzRn15/+4OYkefnxAzvYTuZhg44z
-	 VoY0Tcj8/lpWPNTNpDBD927YX4S3b6DLBt5HTvkFqzJjaUyv9EBv/HgQB9eZOpKUoXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646847;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
+	b=qy6LrgCeoKIkOfje1rS+eeJocPkzMA/mNj+exMsnkTvai/COVqTuzsjOjC5+Z5Xldoky
+	 iK1ZwdN9LyXBxRGaAjKx8xY0Axv9+vlvrWK1PsqRgSNVnZow6RCFZ3iBz6V6jNuiqckop
+	 xwQWcPMBIDHSDA924JOpiVCDNJcOMlfy8lFsOu9XDLlBUMRPTKXeU292fWvpXa/bjh++t
+	 W0p5GGLnnxnSDXFKNaxI7qS/+8Al9MKxvRgWXTiToYxTep73snYRMptRAtXhvXQdEloK3
+	 F3VuUXokuvCZD9d9j1R1mWUFMCFSu1M8bWVWg9sQDIQGNFQvMk/FMe2a4h17yGTDyJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIiFl36n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ggzQbr/U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577A9606A31D;
-	Mon,  7 Dec 2026 06:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D071606A31D;
+	Mon,  7 Dec 2026 12:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIiFl36n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1631F0093B;
-	Mon,  7 Dec 2026 06:06:52 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggzQbr/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E17D1F00A13;
+	Mon,  7 Dec 2026 12:34:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796623614;
-	bh=04RNIxLcFzbxTL338YUijkIhvMAMsxULcf72Z/i0R6w=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=fIiFl36n85CB1Q7/UFjpcDl9cWnlqEEqxa0CjPIi/5Uv8MSBwHsSXfSS0Bh8lDc/h
-	 wwlfsYTQHFtRS3Fn90zb5csywG3dfPQny0AsNTPuwowDNY/QWttjOyMVwKtw0jCW0y
-	 OWMCeFoVqwBalPBMSlXdSjN1VyU4M3qA+HsIWx20yP6KCz0jajzAHUw7krCXDvh4g7
-	 im2NPXLuH00mVqIHRN8F2lMZplpQKQZ/G/HmOgdcv157E8Jm2OgG6f1NTdaQ08YFGR
-	 3CfUmsB5cPjqcq968LCQ4cvgNWy7IJJe8fffZKKmISEq0CI6u+vyN65uZpiGmlQKjd
-	 g+KuNmO1MnfmQ==
+	s=k20260515; t=1796646847;
+	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ggzQbr/Uj+IGhwHWp4F1xYUtHSWO2E9ADXr8f7j+2y0BALVabM35vAh4eWylaUS88
+	 J2QCd1hCC1WCbM31fnXEJ+fCHN17ZHz28n/v0ePSMJ8eHai5WUnmnZa0oXfY33sfwS
+	 FQB7uNe/n+UufZHWfRLPr2B8s/Wia5zFBj9vr4o+C0J+CuU6V7Th3qOL3PZeBKKkxj
+	 pLKcV2MdhD7kNO7u3c+tu0PGAu5rjBefG7eJcbv5qwfGWADLvbTZFnZslLwTyr3hmN
+	 ru/urkqbclm5Cb1nVfReQOs8uF+xjqD7SJgPO/FaABdECjw324g+FdcRqOdMGi37OH
+	 5z8yP74m8Ghog==
+From: Mark Brown <broonie@kernel.org>
+To: Peter Rosin <peda@lysator.liu.se>, 
+ =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
+ Lars-Peter Clausen <lars@metafoo.de>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Shenghao Ding <shenghao-ding@ti.com>, 
+ Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
+ Sen Wang <sen@ti.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
+Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org, 
+ patches@opensource.cirrus.com, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-amarula@amarulasolutions.com, 
+ Michael Trimarchi <michael@amarulasolutions.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
+References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
+Subject: Re: [PATCH v3 0/5] ASoC: pcm179x: Add support for pcm1795 and
+ pcm1796
+Message-Id: <179640195376.164407.2770253175988689653.b4-ty@b4>
+Date: Fri, 04 Dec 2026 16:32:33 +0000
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -50,128 +73,64 @@ List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/3] dt-bindings: thermal: Add Apple T7000 die
- temperature sensors
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jeroen Trappers <jeroen.trappers@gmail.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, sven@kernel.org, 
- j@jannau.net, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- rui.zhang@intel.com, lukasz.luba@arm.com, neal@gompa.dev, 
- towinchenmi@gmail.com, konradybcio@kernel.org, asahi@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261204074328.3741080-2-jeroen.trappers@gmail.com>
-References: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
- <20261204074328.3741080-2-jeroen.trappers@gmail.com>
-Date: Mon, 07 Dec 2026 07:06:50 +0100
-Message-Id: <179662361004.586375.3793944469141549035.b4-reply@b4>
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2129; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=C8QoXtY7lhep9D8rAzRxvSkdralfYveb1hdCW4SwjTE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFlu+c/iC/6HLxmadnda0uqfcuuFt5snnZchv2hf+C9
+ 53ZdMvNp6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATkfnCyHC9qk907+IfYXOc
+ /IMtAhzvmed3GoX1SXn3/2JZfj2P4TbD/4KLVwqn6rya/fDNvj3f7z29vCitfkPEkQnFrh9f2eU
+ z7OcBAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 2026-12-04 08:43 +0100, Jeroen Trappers wrote:
-> The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
-> nodes of Apple's device tree, in two independent blocks with their own
-> register pages and layouts: two sensors in the power manager (PMGR) and
-> three in the CPU complex (TCC). Describe each block as its own thermal
-> sensor node, with a compatible per block and the sensor within the block
-> as the cell.
+On Thu, 03 Dec 2026 09:51:27 +0100, Roman Smrž wrote:
+> ASoC: pcm179x: Add support for pcm1795 and pcm1796
 > 
-> The binding was drafted with an LLM coding assistant and reviewed by me.
-
-Drop sentence. It should not be in commit msg, but changelog.
-
+> This adds support for the PCM1795 and the PCM1796 to the pcm179x driver.
 > 
-> Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
-> ---
->  .../bindings/thermal/apple,t7000-thermal.yaml | 57 +++++++++++++++++++
->  MAINTAINERS                                   |  7 +++
->  2 files changed, 64 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+> The PCM1795 is register compatible with the PCM1792A, but it encodes two
+> of the register 18 FMT[2:0] values differently, so the format encoding is
+> described with a per-codec table instead of the width switches. Only the
+> PCM1795 has real 32-bit formats; on the PCM1792A and the PCM1796 a 32-bit
+> container keeps the 24-bit code, as it always has. Left-justified, which
+> the driver accepted but never programmed, is added on the way.
 > 
-> diff --git a/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
-> new file mode 100644
-> index 000000000000..1d969a8fbab2
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
-> @@ -0,0 +1,57 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/thermal/apple,t7000-thermal.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Apple T7000 (A8) die temperature sensors
-> +
-> +maintainers:
-> +  - Jeroen Trappers <jeroen.trappers@gmail.com>
-> +
-> +description:
-> +  The Apple A8 (T7000) has two blocks of die temperature sensors, each with
-> +  its own register page and layout. The power manager (PMGR) block has two
-> +  sensors; the CPU complex (TCC) block has three. Each sensor accumulates
-> +  samples between a start and a freeze of its control register; the result
-> +  is a signed fixed-point temperature in degrees Celsius, converted with the
-> +  calibration the boot chain programs.
-> +
-> +$ref: thermal-sensor.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - apple,t7000-pmgr-thermal
-> +      - apple,t7000-tcc-thermal
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#thermal-sensor-cells":
-> +    const: 1
-> +    description:
-> +      The sensor within the block, 0 to 1 in the power manager block and
-> +      0 to 2 in the CPU complex block.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#thermal-sensor-cells"
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    thermal-sensor@e02b000 {
-> +        compatible = "apple,t7000-pmgr-thermal";
-> +        reg = <0x0e02b000 0x1000>;
-> +        #thermal-sensor-cells = <1>;
-> +    };
-> +
-> +  - |
-> +    thermal-sensor@2230000 {
-> +        compatible = "apple,t7000-tcc-thermal";
-> +        reg = <0x02230000 0x1000>;
-> +        #thermal-sensor-cells = <1>;
+> [...]
 
-Drop the second example. It's the same as first one.
+Applied to
 
-> +    };
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 84cb98ef4c49..667f9f37b824 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -2140,6 +2140,13 @@ L:	linux-hwmon@vger.kernel.org
->  S:	Odd fixes
->  F:	drivers/hwmon/applesmc.c
->  
-> +APPLE T7000 THERMAL DRIVER
-> +M:	Jeroen Trappers <jeroen.trappers@gmail.com>
-> +L:	asahi@lists.linux.dev
-> +L:	linux-pm@vger.kernel.org
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-You do not need linux-pm here, most likely.
+Thanks!
 
-Best regards,
-Krzysztof
+[1/5] ASoC: dt-bindings: Add ti,pcm1795 and ti,pcm1796
+      https://git.kernel.org/broonie/sound/c/342db5fbe596
+[2/5] ASoC: pcm179x: Refactor regmap value lookup
+      https://git.kernel.org/broonie/sound/c/c76bcbb68b08
+[3/5] ASoC: pcm179x: Add left-justified formats for pcm1792a
+      https://git.kernel.org/broonie/sound/c/4b326a883a48
+[4/5] ASoC: pcm179x: Add compatible string for pcm1796 and spi_ids entry
+      https://git.kernel.org/broonie/sound/c/74edcb114d93
+[5/5] ASoC: pcm179x: Add support for pcm1975
+      https://git.kernel.org/broonie/sound/c/d81921545ec7
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
