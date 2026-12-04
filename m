@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414567;
-	b=TPq4o28AXR0GPPuyNR4XaCJYmMZbXXq+rYzWJ/cSbiimyZyUCwfufJ8dODSBVuLFWhAF
-	 7eCYT3GSVl3Q3XHUdUpNyeVtb5ZMAkJ/O+fxL4Q9gxjbZRDBN+pHASCoqY6DBGiUo3Yjo
-	 9R7ObRsWzUUC+eoW+d512DPMMJ7QfWdRJA0oYcjXkx8SazwmO3h9wQzYIhflGpZ6OCqml
-	 FSFihHApm+csOGvKb35xwsePkUOd3AJNI5BuQEpLijE7dyiK7yEQlAUvWPty+6N/cEeaj
-	 S7L276YfY1DjlkbpL5ErDFLWPCbRHsr7yC6VnRP3cttQqZBfKdYneud/MEw5Vib3woA==
+	t=1796415254;
+	b=HskBg+shD8rNsed127j7+0d5FrtyGKqKXdC9cCIchqy5+qykXzky9AaZxGLY6dFudAE0
+	 wN+ECSJSfIU5G5m/mMZPpmgKhwzYZhoOcDK16qe1SK/HK5ybMwROYLmccXFtYL6ot5bPy
+	 +/Ko/d0ipbJszIvwGtkNOqpJiy98b6NS3icOK+5AflGsy9Sy5F4w0fKVIa04RLWlmtnkc
+	 nzK1x+Sz2NaX5zrM/IGd394mzIo2573KGkSFCe2IEO01rVjLzNyxU1N555GpmWBoLSQaZ
+	 y7+exS2mWO1Tsv9Xo9hSpIFahRQV1lR076ebI7ZiOC28gzflpEJFy+HRU1ttzJR/m4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415254;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
 	 Organization;
-	bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
-	b=VRmXS0jH3N3YzrEOd8IbuZ5htzFpMAgyoaDtjfRGDWJ5ueRRhkV7vEY2hnEPVVTpoL9/
-	 RO8VLuH1fex1E+x9jXFst9n3AHNNdeRGlF/+k6W/QmDPj0zqdXNP6M61utmdJzBS6+gkm
-	 8vEfnaIeusq4YzxFGLSYYR4olwKAgZBhEqDHGs6vYS7iKr2MtRJshX8mP/fCUewJlB+yA
-	 1llZFjhnyl83xjdyUu2zfCCjyOadQU8IBeDXS7BNpBYkSgfnutk1FMTmB8H78dI6hHd6K
-	 szhrdJMvOUL8nwYbxD78MCQCTOo/Zi9gsvYnEsbvVIl/LYUaDQUkqxgia32NGxwxiyQ==
+	bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
+	b=oFFdsivjNZee6kLEo9u15yO5PZZzfaoasZSK06pSz8qWhESWR112QO228kSPDnrOSN26
+	 fySQpIEK3fh3a+2ieP/s/jAkubXhn4lQh6049aRWr9yCeJVlUjovLqfcG/rN6lljSwiH3
+	 2ERcSlWYUW9i9nIDPeCfzE1Hu+gdv7M7Ax/s0ZzofzD9UwT6KPfYq34Z8X/Bw20FRc7uK
+	 Cz6LBSjn8ki+wA1h2w7UVEPrimn1+uz46BwhIRy6XsodI0S+1UghiFghATs1SGFNaHAnv
+	 +8IEM3DT3VuAWUInjn+I1jt1V6DZv9/pHN/ehkWkE2x5Mu56BkdOEAbVrVKuTUHHgEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030CB606A330;
-	Fri,  4 Dec 2026 20:02:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 030CB606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5E7606A32C;
+	Fri,  4 Dec 2026 20:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE5E7606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796414567; x=1827950567;
+  t=1796415253; x=1827951253;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:content-transfer-encoding:in-reply-to;
-  bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
-  b=kT3cG612KjkcQl33RreEtyWeoprvFiDlQEw9h8kAjFQcri0nS/cIDECK
-   uBLdh3D0n0Km8rjf/0B7OBCTK3j3XH3E8XgqaPogZowdp7sZhhDRmAydc
-   ZFffqAkNlEYTz4r7CbLvNxqF2GYf5xXuwPdu+GBwFEAhw3m/jBKrg+f0k
-   3Cy81BwGyznosX4sjYZgXfWc824Ru+ySbQe6oPWlFqNAKMgOks4b84ZSw
-   xBtOda5f1qBFb/6Bvk7zBg+UYjEzG/LKPRU2zFHwqlOh+1FT2vq7m3zpT
-   hhpV739g7Jjf928bJjgNSy5PUHa+YAgp2BkEaFtwxy47qfGM8O/jItUmm
-   A==;
-X-CSE-ConnectionGUID: a+PlSPZwSYqHxdZN8LLAKw==
-X-CSE-MsgGUID: +bGVkm4oQ3u/urE5VsQxSA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5508062"
+  bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
+  b=GScwYSMuerwq1UVTdmqdXqk3zZr++wO2ngqpQWdII6DaNxxrHs240fig
+   5UBXolVolSWeBWH8E6ASnlTJ85N5y6EX8RlesUlQlttjSVje1TLS8HGEv
+   GZPDxHV6nx+wUIAK/2IhyTQtXWtZqzTdYtH/sm+WrkBNsovpk0Awez4WY
+   E6gSy6saWwu7xVAPYoYcckYZQke7yhmSa+8lIAqgnpJdCNOXoLtUC3f9O
+   9yT8osIx8X1HHm+w/6OIyMrdvcz3IJDfslph5ScUsWkxx8huLqK+HZdkb
+   36J75/EY0x2KMv5lJHcozp72iOHLwfW7XQIHGGzwSGEAwfI6Zed75+PjU
+   g==;
+X-CSE-ConnectionGUID: EPkaogENS/eyqnXCd9HNuw==
+X-CSE-MsgGUID: QUTe0PtJSKKn5SytWFqVwg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5307060"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5508062"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:46 -0800
-X-CSE-ConnectionGUID: liAWw92+T/SyfqRX6AktVw==
-X-CSE-MsgGUID: JecBMolYT4Sdn/59K0ii9g==
+   d="scan'208";a="5307060"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:12 -0800
+X-CSE-ConnectionGUID: uNYUllRARE6VxRWmDjSADA==
+X-CSE-MsgGUID: 8DPlWNA+QrOHzmwnUMF81g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="13941038"
+   d="scan'208";a="14359523"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:35 -0800
-Date: Fri, 4 Dec 2026 22:02:32 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:00 -0800
+Date: Fri, 4 Dec 2026 22:13:57 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Aditya Garg <aditya.garg@linux.dev>
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
@@ -106,9 +106,10 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
 Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
  machines
-Message-ID: <axMcWBgx--Hh6GZm@ashevche-desk.local>
+Message-ID: <axMfBTJPg9srUTrW@ashevche-desk.local>
 References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
  <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+ <axMcWBgx--Hh6GZm@ashevche-desk.local>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -121,50 +122,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+In-Reply-To: <axMcWBgx--Hh6GZm@ashevche-desk.local>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
-> 
-> 
-> > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> > 
-> > ﻿On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
-> >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
-> > 
-> > ...
-> > 
-> >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
-> >>>> +        return -ENODEV;
-> >>> 
-> >>> This is a hack. And it's even indented wrongly.
-> >> 
-> >> Do you have a better idea to avoid using duplicate devices?
-> > 
-> > The commit message is poorly written to advice anything.
-> > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
-> > Can MAC case be enumerated differently? When the SMS driver is not compiled
-> > this one is still in use, why is it not a problem? So, there are many unaswered
-> > questions...
-> 
-> On Macs you can get battery and adapter stats using both ACPI and SMC. The
-> SMC reported values are more reliable so we developed a driver for that. But
-> if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
-> other from SMC. So we need to disable it from ACPI.
-> 
-> One way is to simply check is the device is a Mac and disable ACPI
-> permanently. Other way is check if SMC is compiled or not. If not, fall back
-> to ACPI so that we don't loose battery.
+On Fri, Dec 04, 2026 at 10:02:46PM +0200, Andy Shevchenko wrote:
+> On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
+> > > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > > On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+> > >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> > >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
 
-Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
-Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
+...
 
-> I understand the issue with commit messages. The author's native language
-> isn't English so he is unable to communicate properly and thus is using AI to
-> write the messages. I'll try and help him here.
+> > >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> > >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> > >>>> +        return -ENODEV;
+> > >>> 
+> > >>> This is a hack. And it's even indented wrongly.
+> > >> 
+> > >> Do you have a better idea to avoid using duplicate devices?
+> > > 
+> > > The commit message is poorly written to advice anything.
+> > > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
+> > > Can MAC case be enumerated differently? When the SMS driver is not compiled
+> > > this one is still in use, why is it not a problem? So, there are many unaswered
+> > > questions...
+> > 
+> > On Macs you can get battery and adapter stats using both ACPI and SMC. The
+> > SMC reported values are more reliable so we developed a driver for that. But
+> > if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
+> > other from SMC. So we need to disable it from ACPI.
+> > 
+> > One way is to simply check is the device is a Mac and disable ACPI
+> > permanently. Other way is check if SMC is compiled or not. If not, fall back
+> > to ACPI so that we don't loose battery.
+> 
+> Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
+> Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
+
+Since we have already acpi_quirk_skip_acpi_ac_and_battery() quirk, perhaps the
+proper place is to have it only in utils.c and apply in sbs.c via a call to
+acpi_quirk_skip_acpi_ac_and_battery(). Would that work?
+
+> > I understand the issue with commit messages. The author's native language
+> > isn't English so he is unable to communicate properly and thus is using AI to
+> > write the messages. I'll try and help him here.
 
 -- 
 With Best Regards,
