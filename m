@@ -1,55 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404256;
-	b=bxLib+tquKPkiM63lj42N8xvxcNY26BOS5IeNwZSSPK93S+AX9wZjwwQzdDDH1Rclx4V
-	 ZqA6Hn7VPpj4VDfWLWqa4kLL4jf9oyNZDcXIUv4n7zTQLLBLay0GrZYmfGSAHe+v+SbA2
-	 Yf0geqMTF3+tH+EsLv/IT3RROZDGH4qSg9m5DxeT+vfevsf20ovZjQwdZr3X1xZmZMDeh
-	 x1dUjBY1O5UfTpmgBYS8W9BTqGLZN5EYRO8QnRr8m/oswDOEBFJinDI9hU163k2FCBP5T
-	 /usFxVUUf8Q0MOOhCAGYjYkiE1yU7SQqEXtJBqBuJVzJN112rImMcUiTI157ltbTFGA==
+	t=1796404507;
+	b=sWmlV9dyO/9op9zo0vkzf3vDEwz/BMaTobDGghelKRLKKGqcAXKoXhIT8JGh17zKsqZf
+	 xh8FNB2Y2cmwj1Elc3KFwr66ieRI4d/cGbV1AWNHwHYaTI9tl2qVzIQpZYzRGsbfi5BOF
+	 xKrAZaaKQzeULC9xq8j1TM/3nNxuRT/gDnEtrbyYXWNWX9obmILMI1kKj+8WhOR5maa6a
+	 dkSTODlrsEdwoS8Jbkdl8aRHbefYsqr5dQb5I8uUIcTg30upoC0e0j/TrznOvZ1v3eOcW
+	 X7yPbkpRKx9FlW1qP4DXEr5APVIChwIAqPDAh+NI1DQlKbnpkhi8G3k5zilT2eWidxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404256;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=6O37+YfLqnP7Flhw1oSM/t2q3xf7ypg8s0oNlo9xuV0=;
-	b=vZuzG79L0RdF9pyU9QkJR/ybvvO5SYImlrfNPUX9vQsnURGTu36M7o9WfxNHsqDjcIpr
-	 gC38ryqFDBz8h1LJxmVZy3tPh23FhauxeXwh+wyz9oiHkXr6FUsNhXOhSI/tN5QLqGtLg
-	 e+qqoUi5r8jog+Yft6vpCCMnqqD76mY5aTsr8mK1aX7PBD0LmDj3JYQa075SIz5q30e4W
-	 8DwrDj/M2OeExP5SEPlL5m5coJHwPaE9PcLtC7N3UdjG+PpcHS/H8BVPJyIZmvapWTCai
-	 j/qtdU0kyGpal5qAPkdzoj6XaCLKSclrt8ND1bXnFMNHsjqWuuHQZNETLPylQ3/RQ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404507;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=b5+QY1YBrlUGE0cDXzMkRJeIvVFTj4XkIHU60HnU6Ps=;
+	b=VSNzRp6w5hhu5llkLiKbwXtljBdM6jPhgJa+J17qs9EIqA5skYqDqev2Lr8oWCfkVPkn
+	 qLuGDNlUnz2Rit0oiE2kMFZS8605kVqRyGzLJTHQ4+dh7YFKVudIFoNsF9VxRfN7viWuS
+	 wIjG0x+99nRYB/VpCJg8mQSsvNtQ245uWb6KtEWwPWJOqq6eVkqfFNa2E0bEsmVJDVyUj
+	 SB/ocAtoxsNVlM70Jk/p/Qu1N6roxr2ylBlvGAVf3OA1jsiGhb1FT7uiyAd5NDMWnsFkX
+	 Kuv+cFmGfoF8/YIquCivAqxrq22BbfKmXF1tMjvgj8w/L/X+j0BrgLUlTQzLjzQ3O/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsP2IZyr;
-	arc=none smtp.remote-ip=91.218.175.110
-Received: from mta0.migadu.com (out-110.mta0.migadu.com [91.218.175.110])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RlbJ2iR2;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2831606A690
-	for <asahi@lists.linux.dev>; Fri,  4 Dec 2026 17:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2831606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F72C606A32F;
+	Fri,  4 Dec 2026 17:15:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F72C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsP2IZyr
-X-Envelope-To: asahi@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=6O37+YfLqnP7Flhw1oSM/t2q3xf7ypg8s0oNlo9xuV0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796404251; v=1; x=1797009051;
- b=fsP2IZyroKlozR3pb9tJpOi6JuuXNGAaIrUc1zqMR8StIz3R3r/Pb8F3299lCyHrYrsDSUP3
- ZHhBuM5DcmiFJvg/LrRQRFnPLYebWmBbg2esrz5YP2O6ak6yA+QSHWSmd9HKJ0o+kWd2cUuZedp
- KSTMa0DbmzajLJtFKGQqe/ac=
-X-Envelope-To: asahi@lists.linux.dev
-Received: by mta12.migadu.com with ESMTPS id 2dd71f740a0a2f62;
-	Fri, 04 Dec 2026 17:10:50 +0000
-X-Mizu-Trace-ID: 2dd71f740a0a2f62
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RlbJ2iR2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796404507; x=1827940507;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=b5+QY1YBrlUGE0cDXzMkRJeIvVFTj4XkIHU60HnU6Ps=;
+  b=RlbJ2iR2ZfF5pnu/dM6DdVNx2+AwWJhzbCrTNjG6sx4gQJlZpFKF+sqV
+   1OM4W/t0RZqy1CZzMFqrAzIQJhMKhbYI2SuWAVNp106X5Mkf7HN+45H4g
+   4KbG38XK1Y/rQBg5x5k/WKTW4Q43Um+k1+I3nTwHLMEoiVkZYNkjp10CC
+   Nw2kAZZtVlwwW1Sa0n9yA2H1XU4rlgUpnRKoads0ixcPIVIoU8IjzzAWk
+   2JDz13hmnVSwaefbt5Hfa9/LcMQgd5K5tpZKFRRTw7vmn1tS1AGbAqYtL
+   phIrxt0s6xRaM1sS0ieFidpkcaRsPXe+A+oc1RAeYgDRd+gpX9Twnad6o
+   A==;
+X-CSE-ConnectionGUID: usirT6E1QHmUOmgw4Rw0/A==
+X-CSE-MsgGUID: T9nLkbr8Roi8f6OneOxh5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5297793"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5297793"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:15:06 -0800
+X-CSE-ConnectionGUID: DZMbvO+hSE2h2HfW/u7f6A==
+X-CSE-MsgGUID: hnFWEsB7SwSDiCTWLxCpMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5600040"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:14:54 -0800
+Date: Fri, 4 Dec 2026 19:14:51 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+Message-ID: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
+ <axLJYvPr8XmszLZg@ashevche-desk.local>
+ <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -58,93 +118,35 @@ List-Subscribe: <mailto:asahi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Date: Fri, 4 Dec 2026 22:40:34 +0530
-Message-Id: <1D792D87-F2C1-4A9C-A12B-5461A7B39660@linux.dev>
-References: <axLzJ855jcuues_Q@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axLzJ855jcuues_Q@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+
+On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> > On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+
+...
+
+> >> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> >> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> >> +		return -ENODEV;
+> > 
+> > This is a hack. And it's even indented wrongly.
+> 
+> Do you have a better idea to avoid using duplicate devices?
+
+The commit message is poorly written to advice anything.
+It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
+Can MAC case be enumerated differently? When the SMS driver is not compiled
+this one is still in use, why is it not a problem? So, there are many unaswered
+questions...
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-
-> On 4 Dec 2026, at 10:37=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:18:54PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>> Overall impression that you copied'n'pasted AI slop without much effort m=
-ade on
->>> editing and understanding. Also looks like each patch requires a logical=
- split
->>> to a mini-series.
->>=20
->> The whole code is being developed before AI was compatible enough to gene=
-rate
->> all this. Thanks for the AI insight. The logical split is good enough IMO=
-.
->=20
-> Not only me thinks otherwise.
-
-No worries. It's probably not worth discussing AI here anyways.
->=20
->> Pretty much same as what Asahi Linux did.
->=20
-> Is Asahi Linux now the Golden Standard for the Linux kernel patches?
-
-What I am quoting are patches that are upstreamed into the kernel. I believe=
- they had similar vigorous review like these. Nevertheless, Sven has pointed=
- out the errors here.
->=20
->> I would be nicer if you could elaborate the split by a few examples rathe=
-r
->> than just making a statement.
->=20
-> Examples? Hmm... I'm puzzled a bit by the request, but if you really want
-> something, take any of my 8+ patch series in the past from Git history.
-
-Well this was a reply to a comment where you were asking where the author wa=
-s for the past half year. My bad, I replied to the wrong email here.
->=20
-> --
-> With Best Regards,
-> Andy Shevchenko
->=20
->=20
