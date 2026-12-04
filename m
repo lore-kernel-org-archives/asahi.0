@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355993;
-	b=AzpBbZFeZrPEeEDByOyxbcgZDyZlTOeEEKxh6tyk71b2RBY6SRJaUXetfzOeiKE2gj+g
-	 w8ehRSoxCo4tqhiy0VfldbxpACX2ZcNA9Q9ADc61OZnbfCQ/DpbVYpsZe/4RAY2l5eLh1
-	 6WR5eaXMD67U1IbR2GLBsz0lJyCrSLMCjscW7zow21I7+uvO0zR9hfSxRemuWG1AhbUX3
-	 NypgDMbyiuRCxbkOa3g44+hvGrklKh8JiGSDhdski+mWQI4AZw+GfhkrixUAmDxUapAPX
-	 PzsQrBQN5PrQ3eT7Y9y2xkYjbBGoZFCpUNXUmtw3YT0fR8tsW7/kWe5mKH+7GWqoV0g==
+	t=1796370213;
+	b=GyzY6SqWeZyGTFuCcI+XFLX61swqf2oFbz90dN1uPd6y6FeZ6F5dJNsAzUCMtCIrD9zb
+	 RT5yVhkzvEOU2v5sVHnP1i2sXOJ1fA7rsQK2iRHK/scWhR9SfAcLFWcGHLlouS7mGuyew
+	 xToUo4qZiEkJHOnBOqfeI89DMn6C2TgO54mTKqPgeIxEV6qvQ+JEA+4BR78zSfqxn2DWp
+	 LOcPmyXaL7zNShSYPrckBP7UO83B5APnC+jjLh3pNpknJKWcjzvdCFDaOCgG9RKnLUzI/
+	 6FtFjZ0+suXXaShlUcko9nICO5DraW1whlNHGHc16219u0ESc8uiCUfeETpegef1HzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355993;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ozAUsFWxUByjluc2spFTWIdIUlGQB+n/Fi9/qiGzP1g=;
-	b=pWbjQllFjhfr94vg7HSIKkRkWQw6HqJLd5Jn0CzNbyKTGG3wENCDJJUwkEh9jxMZPjGf
-	 jmayv0pX1MHHVGEkDBpOZRYEFUDaNNR3W0KMw4Mk/PSdXQ+HJU9NYwsIvZPMcmWOFbPnV
-	 P1XO0COxGoNznusvCbCbOOA7zjkog0qwf4CXL+roLOqPSKD2DXrReZqu6lTVX5yXYLu2q
-	 EuhD5hjPUCkV8yzZ1oXsYenCork89lGg1SraANWdv9ijjE1KwZjxXu7wCQOj+6T2V92aL
-	 VpMUj/sB4e5Ah0/AJ3NOu7+J/p2xEwUUmTKMz4ku1r6YJyzXPQemGMWfhRkS3uUidWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370213;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+	b=2iokalBTgZABR8tIH/koeNtQaiTUALzLHTPOlxbKccR9PJbnU3J6mCgpXyS+3ypXX5g9
+	 hElEhZYDwzxGzvr55eb2wxtoX03ab3LTpTN65hptmK7bp4kszUpy2Ii5ZkrSilm+xUiH9
+	 PyIbinGWfCEaJaxtdqc3zGde9VorJXcj1/rYyyGYMzUn0+CI8wUUtOVraPubEElpus9mF
+	 W0L9cq2awV6wI44smZH0Usw6Z0i23AwYY/w75EYBTuFDv1qfjBwlBw1mCt2kNoiMC3Lx6
+	 zxD/R+10wZtHbem6nKZLAp9QCaUCa6OoN9vMSzTJuWIIuI0eF4WflRdXbXHtWAQPZjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q2gKM86n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3hPfm95;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72511606A322;
-	Fri,  4 Dec 2026 03:46:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CF9606A684
+	for <asahi@lists.linux.dev>; Fri,  4 Dec 2026 07:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CF9606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q2gKM86n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2341F000C2;
-	Fri,  4 Dec 2026 03:46:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355993;
-	bh=ozAUsFWxUByjluc2spFTWIdIUlGQB+n/Fi9/qiGzP1g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=q2gKM86nJ/QzNoysiGY50A/gwyG5Bf1QlNRJDr6x/uQYDWGv0Y5YnRO+/tgQy7qIa
-	 Xv/XtRom3znwZ5ZEzu4+V98QVai/WLSsWgiirdSL3WcBUcaU0QtWiWbe6H69OS37v+
-	 b2x2Q/3O2+M0g8qUT6d/T2jutng7UyoY8CQ5lrQQ=
-Date: Thu, 3 Dec 2026 23:03:03 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Sasha Finkelstein <k@chaosmail.tech>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Alyssa Milburn <amilburn@zall.org>
-Subject: Re: [PATCH v9 2/3] usb: typec: tipd: Factor out i2c specifics
-Message-ID: <2026120341-couch-resigned-069c@gregkh>
-References: <20261121-tipd-ace3-v9-0-9a2f1327a330@chaosmail.tech>
- <20261121-tipd-ace3-v9-2-9a2f1327a330@chaosmail.tech>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3hPfm95
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so5714995e9.2
+        for <asahi@lists.linux.dev>; Thu, 03 Dec 2026 23:43:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796370211; x=1796975011; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+        b=y3hPfm95J7RBqUy3FHxh/FzcQsLkU8EAnO9PQr1TdGOOphTo+gUL4YsKZUe975C7FT
+         E3QvofIpC2bt8UYryUYbJ1jhitANYkhKHkNFBUoyH2YxVW/ZguWNUXDqhCVu+Als/WtY
+         BwTOlSAL6H7AuIZ16qinZMCV7Fgb0T3+BM3b6gWVutGwGq2ZzEuk9NUoEC589t7S/g39
+         pgRFF/yxEpa8UpN0Ah/S5jGq9wjCnCaXXWhtCjIOnCfpGT19+oSw6yFz5cU1bIStDKKZ
+         SJrRKwgS/bD6C+OTvPomBCEbyKifCmeEGDveYi1/XMJkj4Qoz50IFmMPs7zndIhVKAo1
+         eJmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796370211; x=1796975011;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+        b=Lyutk86Rd2p5HzSG7zi+wRRZp6gD48hd7oS0/V4rmr6Lx3hTXAiRrFxhWUwwE8jAxd
+         UqXpARO5anLL1h3/QCphWUieQBoh3/Z9L0DvRuzNSrtZ1ky72c5GU8qFGZe1Jtd1XKpB
+         lkdrSXOCqJpbSfjW9SiHZJqeaOyOE1a/dulttOcCyeZFb5hOaDn3CJ0EW8lnw3XAiAb6
+         YKjUJYDcrMD1pTstmJNSQlLOB0/ZTrRKp0KH/hgkkGFBqBV4EqY+d0YWXcpWx15Xf1C0
+         wIZFCq5Tky299/pW/e1PfMcYh6VhL82bZ/8Ue2PBxiZpznumUNuTHCsdwo3/tG/DZ4+f
+         JbLQ==
+X-Forwarded-Encrypted: i=1; AL+hErE7qRW9PkvcYIRNyZLniFuHUc+sr6K+Kkgs3g8EuGLKcWX4Rjf2rNaqDMK/Sd8ErQfoCmFKwg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/oKgz7lbMZq/mchywCaeyoTIJGLhr5RwGb8VSF/eIvcQJDkCHj
+	MsN6kUZk0NL7OsoCkHKkK+baYrSrayeL1epuCaXCy4IpsShtZTxcx2X6
+X-Gm-Gg: AZFdTZfSkf1aFoUyt12HIqMsrTXXdQVU798YdJXCblQpKt77jxke7lZC5J7FD66/g9h
+	ICbmnbeWpAc2PS3n3jaMf3W7a453U4fC1kCsfnDrFFHRxlH0yxhLuGEI2qQYGsnbbaJIHI8UtZi
+	fkaMnVdxznHwhheyRcagM2SxjOlTWjSQtwE/3Lt8zw2YaSw/16mXQzCPXcGM/kNFlmQPI0ze4gH
+	3o+hzpNjb5v/tApHyth4N5nt/gJA/KvPGZ4yay+XxXoKFDcpDzgZtlERsIrTogbhGeTktJrG10P
+	5D68pOBhOQEECLPC4GxtdP9/bbjOix8/P5LpZQ0Pj2N3X7Xrm4q0naPtzNEvoMHecR7FBZpwpVH
+	HPBnJuc+xJ2wymk/fWdHhIa9pUYGsvUZt73MdeVu3T2dtMeErpnn9KPy23qnsfQW7yZJYKyZSZK
+	+gLXBTHznIb9QlHv4VdC/SADlFreegIkF4Q9qWxG1XnNX2LKQ1QLOBP1suoDOASlqYZqDJoG9n/
+	ncMXQKt1sXUlyaOk/mVTHeggE8u9RdhjsAASiwVM/MIG2JW4U8wtlom6IEqPefdkyM1FprVBorW
+	o/z7nf30BHZbbz7xOLX1jUtYSFde/EbQfOL6ytUEU+l0DlpSfH/TddPfdqp430sbcMvOzFWtddP
+	lw2BlWVGBMQ4rBsZrx0w0s3yV5JiSLyfEqnERH6CD8IOL
+X-Received: by 2002:a05:600c:8b33:b0:49f:e8bf:8f9b with SMTP id 5b1f17b1804b1-4bbeb6ec9c5mr17768435e9.4.1796370211022;
+        Thu, 03 Dec 2026 23:43:31 -0800 (PST)
+Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm129692405e9.1.2026.12.03.23.43.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:43:30 -0800 (PST)
+From: Jeroen Trappers <jeroen.trappers@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	sven@kernel.org,
+	j@jannau.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	neal@gompa.dev,
+	towinchenmi@gmail.com,
+	konradybcio@kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jeroen Trappers <jeroen.trappers@gmail.com>
+Subject: [PATCH v2 0/3] Apple T7000 (A8) die temperature sensors and thermal zones
+Date: Fri,  4 Dec 2026 08:43:25 +0100
+Message-ID: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -60,729 +111,103 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261121-tipd-ace3-v9-2-9a2f1327a330@chaosmail.tech>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 21, 2026 at 02:07:21PM +0100, Sasha Finkelstein wrote:
-> From: Alyssa Milburn <amilburn@zall.org>
-> 
-> Make the core driver more bus-agnostic to prepare for SPMI variants of
-> the tipd chip
-> 
-> Signed-off-by: Alyssa Milburn <amilburn@zall.org>
-> Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
-> Reviewed-by: Sven Peter <sven@kernel.org>
-> ---
->  drivers/usb/typec/tipd/Kconfig    |   8 +-
->  drivers/usb/typec/tipd/Makefile   |  11 +-
->  drivers/usb/typec/tipd/core.c     | 230 +++++++-------------------------------
->  drivers/usb/typec/tipd/i2c.c      | 107 ++++++++++++++++++
->  drivers/usb/typec/tipd/tps6598x.h | 123 ++++++++++++++++++++
->  5 files changed, 281 insertions(+), 198 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tipd/Kconfig b/drivers/usb/typec/tipd/Kconfig
-> index b82715293072..c87cbe6109ca 100644
-> --- a/drivers/usb/typec/tipd/Kconfig
-> +++ b/drivers/usb/typec/tipd/Kconfig
-> @@ -1,9 +1,13 @@
-> +config TYPEC_TPS6598X_CORE
-> +	tristate
-> +	select USB_ROLE_SWITCH
-> +	select POWER_SUPPLY
-> +
->  config TYPEC_TPS6598X
->  	tristate "TI TPS6598x USB Power Delivery controller driver"
->  	depends on I2C
-> -	select POWER_SUPPLY
->  	select REGMAP_I2C
-> -	select USB_ROLE_SWITCH
-> +	select TYPEC_TPS6598X_CORE
->  	help
->  	  Say Y or M here if your system has TI TPS65982 or TPS65983 USB Power
->  	  Delivery controller.
-> diff --git a/drivers/usb/typec/tipd/Makefile b/drivers/usb/typec/tipd/Makefile
-> index aa439f80a889..c741bf44f52f 100644
-> --- a/drivers/usb/typec/tipd/Makefile
-> +++ b/drivers/usb/typec/tipd/Makefile
-> @@ -1,6 +1,9 @@
->  # SPDX-License-Identifier: GPL-2.0
-> -CFLAGS_trace.o			:= -I$(src)
-> +CFLAGS_trace.o				:= -I$(src)
->  
-> -obj-$(CONFIG_TYPEC_TPS6598X)	+= tps6598x.o
-> -tps6598x-y			:= core.o
-> -tps6598x-$(CONFIG_TRACING)	+= trace.o
-> +obj-$(CONFIG_TYPEC_TPS6598X_CORE)	+= tps6598x-core.o
-> +tps6598x-core-y				:= core.o
-> +tps6598x-core-$(CONFIG_TRACING)		+= trace.o
-> +
-> +obj-$(CONFIG_TYPEC_TPS6598X)		+= tps6598x.o
-> +tps6598x-y				:= i2c.o
-> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-> index 02539378ffed..6c953e4a66d5 100644
-> --- a/drivers/usb/typec/tipd/core.c
-> +++ b/drivers/usb/typec/tipd/core.c
-> @@ -9,11 +9,9 @@
->  #include <linux/i2c.h>
->  #include <linux/acpi.h>
->  #include <linux/gpio/consumer.h>
-> -#include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/power_supply.h>
->  #include <linux/regmap.h>
-> -#include <linux/interrupt.h>
->  #include <linux/usb/typec.h>
->  #include <linux/usb/typec_altmode.h>
->  #include <linux/usb/typec_dp.h>
-> @@ -92,30 +90,6 @@ struct tps6598x_rx_identity_reg {
->  	struct usb_pd_identity identity;
->  } __packed;
->  
-> -/* TPS_REG_USB4_STATUS */
-> -struct tps6598x_usb4_status_reg {
-> -	u8 mode_status;
-> -	__le32 eudo;
-> -	__le32 unknown;
-> -} __packed;
-> -
-> -/* TPS_REG_DP_SID_STATUS */
-> -struct tps6598x_dp_sid_status_reg {
-> -	u8 mode_status;
-> -	__le32 status_tx;
-> -	__le32 status_rx;
-> -	__le32 configure;
-> -	__le32 mode_data;
-> -} __packed;
-> -
-> -/* TPS_REG_INTEL_VID_STATUS */
-> -struct tps6598x_intel_vid_status_reg {
-> -	u8 mode_status;
-> -	__le32 attention_vdo;
-> -	__le16 enter_vdo;
-> -	__le16 device_mode;
-> -} __packed;
-> -
->  /* Standard Task return codes */
->  #define TPS_TASK_TIMEOUT		1
->  #define TPS_TASK_REJECTED		3
-> @@ -144,83 +118,6 @@ static const char *const modes[] = {
->  /* Unrecognized commands will be replaced with "!CMD" */
->  #define INVALID_CMD(_cmd_)		(_cmd_ == 0x444d4321)
->  
-> -struct tps6598x;
-> -
-> -struct tipd_data {
-> -	irq_handler_t irq_handler;
-> -	u64 irq_mask1;
-> -	size_t tps_struct_size;
-> -	bool no_mode_control;
-> -	void (*remove)(struct tps6598x *tps);
-> -	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
-> -	void (*unregister_port)(struct tps6598x *tps);
-> -	void (*trace_data_status)(u32 status);
-> -	void (*trace_power_status)(u16 status);
-> -	void (*trace_status)(u32 status);
-> -	int (*apply_patch)(struct tps6598x *tps);
-> -	int (*init)(struct tps6598x *tps);
-> -	int (*switch_power_state)(struct tps6598x *tps, u8 target_state);
-> -	bool (*read_data_status)(struct tps6598x *tps);
-> -	bool (*read_power_status)(struct tps6598x *tps);
-> -	int (*reset)(struct tps6598x *tps);
-> -	int (*connect)(struct tps6598x *tps, u32 status);
-> -};
-> -
-> -struct tps6598x {
-> -	struct device *dev;
-> -	struct regmap *regmap;
-> -	struct mutex lock; /* device lock */
-> -	u8 i2c_protocol:1;
-> -
-> -	struct gpio_desc *reset;
-> -	struct typec_port *port;
-> -	struct typec_partner *partner;
-> -	struct usb_pd_identity partner_identity;
-> -	struct usb_role_switch *role_sw;
-> -	struct typec_capability typec_cap;
-> -
-> -	struct power_supply *psy;
-> -	struct power_supply_desc psy_desc;
-> -	enum power_supply_usb_type usb_type;
-> -
-> -	int wakeup;
-> -	u32 status; /* status reg */
-> -	u32 data_status;
-> -	u16 pwr_status;
-> -	struct delayed_work	wq_poll;
-> -
-> -	const struct tipd_data *data;
-> -};
-> -
-> -struct cd321x_status {
-> -	u32 status;
-> -	u32 pwr_status;
-> -	u32 data_status;
-> -	u32 status_changed;
-> -	struct usb_pd_identity partner_identity;
-> -	struct tps6598x_dp_sid_status_reg dp_sid_status;
-> -	struct tps6598x_intel_vid_status_reg intel_vid_status;
-> -	struct tps6598x_usb4_status_reg usb4_status;
-> -};
-> -
-> -struct cd321x {
-> -	struct tps6598x tps;
-> -
-> -	struct tps6598x_dp_sid_status_reg dp_sid_status;
-> -	struct tps6598x_intel_vid_status_reg intel_vid_status;
-> -	struct tps6598x_usb4_status_reg usb4_status;
-> -
-> -	struct typec_altmode *port_altmode_dp;
-> -	struct typec_altmode *port_altmode_tbt;
-> -
-> -	struct typec_mux *mux;
-> -	struct typec_mux_state state;
-> -
-> -	struct cd321x_status update_status;
-> -	struct delayed_work update_work;
-> -	struct usb_pd_identity cur_partner_identity;
-> -};
-> -
->  static enum power_supply_property tps6598x_psy_props[] = {
->  	POWER_SUPPLY_PROP_USB_TYPE,
->  	POWER_SUPPLY_PROP_ONLINE,
-> @@ -1135,11 +1032,12 @@ static int tps6598x_check_mode(struct tps6598x *tps)
->  	return -ENODEV;
->  }
->  
-> -static const struct regmap_config tps6598x_regmap_config = {
-> +const struct regmap_config tps6598x_regmap_config = {
->  	.reg_bits = 8,
->  	.val_bits = 8,
->  	.max_register = 0x7F,
->  };
-> +EXPORT_SYMBOL_GPL(tps6598x_regmap_config);
->  
->  static int tps6598x_psy_get_online(struct tps6598x *tps,
->  				   union power_supply_propval *val)
-> @@ -1787,28 +1685,14 @@ static void cd321x_remove(struct tps6598x *tps)
->  	cancel_delayed_work_sync(&cd321x->update_work);
->  }
->  
-> -static int tps6598x_probe(struct i2c_client *client)
-> +int tipd_init(struct tps6598x *tps)
->  {
-> -	const struct tipd_data *data;
-> -	struct tps6598x *tps;
->  	struct fwnode_handle *fwnode;
->  	bool patch_loaded = false;
->  	u32 status;
->  	u32 vid = 0;
->  	int ret;
->  
-> -	data = i2c_get_match_data(client);
-> -	if (!data)
-> -		return -EINVAL;
-> -
-> -	tps = devm_kzalloc(&client->dev, data->tps_struct_size, GFP_KERNEL);
-> -	if (!tps)
-> -		return -ENOMEM;
-> -
-> -	mutex_init(&tps->lock);
-> -	tps->dev = &client->dev;
-> -	tps->data = data;
-> -
->  	tps->reset = devm_gpiod_get_optional(tps->dev, "reset", GPIOD_OUT_LOW);
->  	if (IS_ERR(tps->reset))
->  		return dev_err_probe(tps->dev, PTR_ERR(tps->reset),
-> @@ -1816,10 +1700,6 @@ static int tps6598x_probe(struct i2c_client *client)
->  	if (tps->reset)
->  		msleep(TPS_SETUP_MS);
->  
-> -	tps->regmap = devm_regmap_init_i2c(client, &tps6598x_regmap_config);
-> -	if (IS_ERR(tps->regmap))
-> -		return PTR_ERR(tps->regmap);
-> -
->  	if (!device_is_compatible(tps->dev, "ti,tps25750")) {
->  		ret = tps6598x_read32(tps, TPS_REG_VID, &vid);
->  		if (ret < 0 || !vid) {
-> @@ -1829,13 +1709,6 @@ static int tps6598x_probe(struct i2c_client *client)
->  		}
->  	}
->  
-> -	/*
-> -	 * Checking can the adapter handle SMBus protocol. If it can not, the
-> -	 * driver needs to take care of block reads separately.
-> -	 */
-> -	if (i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
-> -		tps->i2c_protocol = true;
-> -
->  	if (tps->data->switch_power_state) {
->  		ret = tps->data->switch_power_state(tps, TPS_SYSTEM_POWER_STATE_S0);
->  		if (ret)
-> @@ -1872,7 +1745,7 @@ static int tps6598x_probe(struct i2c_client *client)
->  	 * with existing DT files, we work around this by deleting any
->  	 * fwnode_links to/from this fwnode.
->  	 */
-> -	fwnode = device_get_named_child_node(&client->dev, "connector");
-> +	fwnode = device_get_named_child_node(tps->dev, "connector");
->  	if (fwnode)
->  		fw_devlink_purge_absent_suppliers(fwnode);
->  
-> @@ -1898,14 +1771,14 @@ static int tps6598x_probe(struct i2c_client *client)
->  			goto err_unregister_port;
->  		ret = tps->data->connect(tps, status);
->  		if (ret)
-> -			dev_err(&client->dev, "failed to register partner\n");
-> +			dev_err(tps->dev, "failed to register partner\n");
->  	}
->  
-> -	if (client->irq) {
-> -		ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
-> +	if (tps->irq) {
-> +		ret = devm_request_threaded_irq(tps->dev, tps->irq, NULL,
->  						tps->data->irq_handler,
->  						IRQF_SHARED | IRQF_ONESHOT,
-> -						dev_name(&client->dev), tps);
-> +						dev_name(tps->dev), tps);
->  	} else {
->  		dev_dbg(tps->dev, "no IRQ specified, using polling mode\n");
->  		INIT_DELAYED_WORK(&tps->wq_poll, tps6598x_poll_work);
-> @@ -1916,13 +1789,12 @@ static int tps6598x_probe(struct i2c_client *client)
->  	if (ret)
->  		goto err_disconnect;
->  
-> -	i2c_set_clientdata(client, tps);
->  	fwnode_handle_put(fwnode);
->  
->  	tps->wakeup = device_property_read_bool(tps->dev, "wakeup-source");
-> -	if (tps->wakeup && client->irq) {
-> -		devm_device_init_wakeup(&client->dev);
-> -		enable_irq_wake(client->irq);
-> +	if (tps->wakeup && tps->irq) {
-> +		devm_device_init_wakeup(tps->dev);
-> +		enable_irq_wake(tps->irq);
->  	}
->  
->  	return 0;
-> @@ -1944,15 +1816,14 @@ static int tps6598x_probe(struct i2c_client *client)
->  
->  	return ret;
->  }
-> +EXPORT_SYMBOL_GPL(tipd_init);
->  
-> -static void tps6598x_remove(struct i2c_client *client)
-> +void tipd_remove(struct tps6598x *tps)
->  {
-> -	struct tps6598x *tps = i2c_get_clientdata(client);
-> -
-> -	if (!client->irq)
-> +	if (!tps->irq)
->  		cancel_delayed_work_sync(&tps->wq_poll);
->  	else
-> -		devm_free_irq(tps->dev, client->irq, tps);
-> +		devm_free_irq(tps->dev, tps->irq, tps);
->  
->  	if (tps->data->remove)
->  		tps->data->remove(tps);
-> @@ -1967,29 +1838,26 @@ static void tps6598x_remove(struct i2c_client *client)
->  	if (tps->reset)
->  		gpiod_set_value_cansleep(tps->reset, 1);
->  }
-> +EXPORT_SYMBOL_GPL(tipd_remove);
->  
-> -static int __maybe_unused tps6598x_suspend(struct device *dev)
-> +int tipd_suspend(struct tps6598x *tps)
->  {
-> -	struct i2c_client *client = to_i2c_client(dev);
-> -	struct tps6598x *tps = i2c_get_clientdata(client);
-> -
->  	if (tps->wakeup) {
-> -		disable_irq(client->irq);
-> -		enable_irq_wake(client->irq);
-> +		disable_irq(tps->irq);
-> +		enable_irq_wake(tps->irq);
->  	} else if (tps->reset) {
->  		gpiod_set_value_cansleep(tps->reset, 1);
->  	}
->  
-> -	if (!client->irq)
-> +	if (!tps->irq)
->  		cancel_delayed_work_sync(&tps->wq_poll);
->  
->  	return 0;
->  }
-> +EXPORT_SYMBOL_GPL(tipd_suspend);
->  
-> -static int __maybe_unused tps6598x_resume(struct device *dev)
-> +int tipd_resume(struct tps6598x *tps)
->  {
-> -	struct i2c_client *client = to_i2c_client(dev);
-> -	struct tps6598x *tps = i2c_get_clientdata(client);
->  	int ret;
->  
->  	ret = tps6598x_check_mode(tps);
-> @@ -2003,25 +1871,22 @@ static int __maybe_unused tps6598x_resume(struct device *dev)
->  	}
->  
->  	if (tps->wakeup) {
-> -		disable_irq_wake(client->irq);
-> -		enable_irq(client->irq);
-> +		disable_irq_wake(tps->irq);
-> +		enable_irq(tps->irq);
->  	} else if (tps->reset) {
->  		gpiod_set_value_cansleep(tps->reset, 0);
->  		msleep(TPS_SETUP_MS);
->  	}
->  
-> -	if (!client->irq)
-> +	if (!tps->irq)
->  		queue_delayed_work(system_power_efficient_wq, &tps->wq_poll,
->  				   msecs_to_jiffies(POLL_INTERVAL));
->  
->  	return 0;
->  }
-> +EXPORT_SYMBOL_GPL(tipd_resume);
->  
-> -static const struct dev_pm_ops tps6598x_pm_ops = {
-> -	SET_SYSTEM_SLEEP_PM_OPS(tps6598x_suspend, tps6598x_resume)
-> -};
-> -
-> -static const struct tipd_data cd321x_data = {
-> +static const struct tipd_data tipd_cd321x_data = {
->  	.irq_handler = cd321x_interrupt,
->  	.irq_mask1 = APPLE_CD_REG_INT_POWER_STATUS_UPDATE |
->  		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
-> @@ -2042,7 +1907,7 @@ static const struct tipd_data cd321x_data = {
->  	.connect = cd321x_connect,
->  };
->  
-> -static const struct tipd_data tps6598x_data = {
-> +static const struct tipd_data tipd_tps6598x_data = {
->  	.irq_handler = tps6598x_interrupt,
->  	.irq_mask1 = TPS_REG_INT_POWER_STATUS_UPDATE |
->  		     TPS_REG_INT_DATA_STATUS_UPDATE |
-> @@ -2061,7 +1926,7 @@ static const struct tipd_data tps6598x_data = {
->  	.connect = tps6598x_connect,
->  };
->  
-> -static const struct tipd_data tps66993_data = {
-> +static const struct tipd_data tipd_tps66993_data = {
->  	.irq_handler = tps6598x_interrupt,
->  	.irq_mask1 = TPS_REG_INT_DATA_STATUS_UPDATE |
->  		     TPS_REG_INT_PLUG_EVENT,
-> @@ -2079,7 +1944,7 @@ static const struct tipd_data tps66993_data = {
->  	.connect = tps6598x_connect,
->  };
->  
-> -static const struct tipd_data tps25750_data = {
-> +static const struct tipd_data tipd_tps25750_data = {
->  	.irq_handler = tps25750_interrupt,
->  	.irq_mask1 = TPS_REG_INT_POWER_STATUS_UPDATE |
->  		     TPS_REG_INT_DATA_STATUS_UPDATE |
-> @@ -2098,33 +1963,14 @@ static const struct tipd_data tps25750_data = {
->  	.connect = tps6598x_connect,
->  };
->  
-> -static const struct of_device_id tps6598x_of_match[] = {
-> -	{ .compatible = "ti,tps6598x", &tps6598x_data},
-> -	{ .compatible = "ti,tps66993", &tps66993_data},
-> -	{ .compatible = "apple,cd321x", &cd321x_data},
-> -	{ .compatible = "ti,tps25750", &tps25750_data},
-> -	{}
-> -};
-> -MODULE_DEVICE_TABLE(of, tps6598x_of_match);
-> -
-> -static const struct i2c_device_id tps6598x_id[] = {
-> -	{ .name = "tps6598x", .driver_data = (kernel_ulong_t)&tps6598x_data },
-> -	{ }
-> -};
-> -MODULE_DEVICE_TABLE(i2c, tps6598x_id);
-> -
-> -static struct i2c_driver tps6598x_i2c_driver = {
-> -	.driver = {
-> -		.name = "tps6598x",
-> -		.pm = &tps6598x_pm_ops,
-> -		.of_match_table = tps6598x_of_match,
-> -	},
-> -	.probe = tps6598x_probe,
-> -	.remove = tps6598x_remove,
-> -	.id_table = tps6598x_id,
-> +const struct tipd_data *tipd_hw_variants[] = {
-> +	[TIPD_VARIANT_CD321X] = &tipd_cd321x_data,
-> +	[TIPD_VARIANT_TPS6598X] = &tipd_tps6598x_data,
-> +	[TIPD_VARIANT_TPS66993] = &tipd_tps66993_data,
-> +	[TIPD_VARIANT_TPS25750] = &tipd_tps25750_data,
->  };
-> -module_i2c_driver(tps6598x_i2c_driver);
-> +EXPORT_SYMBOL_GPL(tipd_hw_variants);
->  
->  MODULE_AUTHOR("Heikki Krogerus <heikki.krogerus@linux.intel.com>");
-> -MODULE_LICENSE("GPL v2");
-> -MODULE_DESCRIPTION("TI TPS6598x USB Power Delivery Controller Driver");
-> +MODULE_LICENSE("GPL");
-> +MODULE_DESCRIPTION("TI TPS6598x USB Power Delivery Controller Core Functions");
-> diff --git a/drivers/usb/typec/tipd/i2c.c b/drivers/usb/typec/tipd/i2c.c
-> new file mode 100644
-> index 000000000000..a51fc6c39771
-> --- /dev/null
-> +++ b/drivers/usb/typec/tipd/i2c.c
-> @@ -0,0 +1,107 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Driver for TI TPS6598x USB Power Delivery controller family
-> + *
-> + * Copyright (C) The Asahi Linux Contributors
-> + */
-> +
-> +#include <linux/i2c.h>
-> +#include <linux/module.h>
-> +#include <linux/regmap.h>
-> +
-> +#include "tps6598x.h"
-> +
-> +static int tps6598x_probe_i2c(struct i2c_client *client)
-> +{
-> +	enum tipd_hw_variant variant;
-> +	const struct tipd_data *data;
-> +	struct tps6598x *tps;
-> +	int ret;
-> +
-> +	variant = (enum tipd_hw_variant)(uintptr_t)i2c_get_match_data(client);
-> +	if (!variant || variant >= TIPD_VARIANT_MAX)
-> +		return -EINVAL;
-> +	data = tipd_hw_variants[variant];
-> +
-> +	tps = devm_kzalloc(&client->dev, data->tps_struct_size, GFP_KERNEL);
-> +	if (!tps)
-> +		return -ENOMEM;
-> +
-> +	mutex_init(&tps->lock);
-> +	tps->dev = &client->dev;
-> +	tps->data = data;
-> +	tps->irq = client->irq;
-> +
-> +	tps->regmap = devm_regmap_init_i2c(client, &tps6598x_regmap_config);
-> +	if (IS_ERR(tps->regmap))
-> +		return PTR_ERR(tps->regmap);
-> +
-> +	/*
-> +	 * Checking can the adapter handle SMBus protocol. If it can not, the
-> +	 * driver needs to take care of block reads separately.
-> +	 */
-> +	if (i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
-> +		tps->i2c_protocol = true;
-> +
-> +	ret = tipd_init(tps);
-> +
-> +	if (ret == 0)
-> +		i2c_set_clientdata(client, tps);
-> +
-> +	return ret;
-> +}
-> +
-> +static void tps6598x_remove_i2c(struct i2c_client *client)
-> +{
-> +	struct tps6598x *tps = i2c_get_clientdata(client);
-> +
-> +	tipd_remove(tps);
-> +}
-> +
-> +static int __maybe_unused tps6598x_suspend(struct device *dev)
-> +{
-> +	struct tps6598x *tps = dev_get_drvdata(dev);
-> +
-> +	return tipd_suspend(tps);
-> +}
-> +
-> +static int __maybe_unused tps6598x_resume(struct device *dev)
-> +{
-> +	struct tps6598x *tps = dev_get_drvdata(dev);
-> +
-> +	return tipd_resume(tps);
-> +}
-> +
-> +static const struct dev_pm_ops tps6598x_pm_ops = {
-> +	SET_SYSTEM_SLEEP_PM_OPS(tps6598x_suspend, tps6598x_resume)
-> +};
-> +
-> +static const struct of_device_id tps6598x_of_match[] = {
-> +	{ .compatible = "ti,tps6598x", (void *)TIPD_VARIANT_TPS6598X},
-> +	{ .compatible = "ti,tps66993", (void *)TIPD_VARIANT_TPS66993},
-> +	{ .compatible = "apple,cd321x",  (void *)TIPD_VARIANT_CD321X},
-> +	{ .compatible = "ti,tps25750",  (void *)TIPD_VARIANT_TPS25750},
-> +	{}
-> +};
-> +MODULE_DEVICE_TABLE(of, tps6598x_of_match);
-> +
-> +static const struct i2c_device_id tps6598x_id[] = {
-> +	{ .name = "tps6598x", .driver_data = (kernel_ulong_t)TIPD_VARIANT_TPS6598X },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, tps6598x_id);
-> +
-> +static struct i2c_driver tps6598x_i2c_driver = {
-> +	.driver = {
-> +		.name = "tps6598x",
-> +		.pm = &tps6598x_pm_ops,
-> +		.of_match_table = tps6598x_of_match,
-> +	},
-> +	.probe = tps6598x_probe_i2c,
-> +	.remove = tps6598x_remove_i2c,
-> +	.id_table = tps6598x_id,
-> +};
-> +module_i2c_driver(tps6598x_i2c_driver);
-> +
-> +MODULE_LICENSE("GPL");
-> +MODULE_DESCRIPTION("TI TPS6598x USB Power Delivery Controller Driver");
-> diff --git a/drivers/usb/typec/tipd/tps6598x.h b/drivers/usb/typec/tipd/tps6598x.h
-> index 11ab58ba9a18..5af575d18354 100644
-> --- a/drivers/usb/typec/tipd/tps6598x.h
-> +++ b/drivers/usb/typec/tipd/tps6598x.h
-> @@ -8,6 +8,10 @@
->  
->  #include <linux/bits.h>
->  #include <linux/bitfield.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/power_supply.h>
-> +#include <linux/usb/typec.h>
-> +#include <linux/usb/typec_mux.h>
->  
->  #ifndef __TPS6598X_H__
->  #define __TPS6598X_H__
-> @@ -273,4 +277,123 @@
->  #define TPS_65981_2_6_INTEVENT_LEN             8
->  #define TPS_65987_8_INTEVENT_LEN               11
->  
-> +enum tipd_hw_variant {
-> +	TIPD_VARIANT_INVALID = 0,
-> +	TIPD_VARIANT_CD321X,
-> +	TIPD_VARIANT_TPS6598X,
-> +	TIPD_VARIANT_TPS66993,
-> +	TIPD_VARIANT_TPS25750,
-> +	TIPD_VARIANT_MAX,
-> +};
-> +
-> +struct tps6598x;
-> +
-> +struct tipd_data {
-> +	irq_handler_t irq_handler;
-> +	u64 irq_mask1;
-> +	size_t tps_struct_size;
-> +	bool no_mode_control;
-> +	void (*remove)(struct tps6598x *tps);
-> +	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
-> +	void (*unregister_port)(struct tps6598x *tps);
-> +	void (*trace_data_status)(u32 status);
-> +	void (*trace_power_status)(u16 status);
-> +	void (*trace_status)(u32 status);
-> +	int (*apply_patch)(struct tps6598x *tps);
-> +	int (*init)(struct tps6598x *tps);
-> +	int (*switch_power_state)(struct tps6598x *tps, u8 target_state);
-> +	bool (*read_data_status)(struct tps6598x *tps);
-> +	bool (*read_power_status)(struct tps6598x *tps);
-> +	int (*reset)(struct tps6598x *tps);
-> +	int (*connect)(struct tps6598x *tps, u32 status);
-> +};
-> +
-> +struct tps6598x {
-> +	struct device *dev;
-> +	struct regmap *regmap;
-> +	struct mutex lock; /* device lock */
-> +	int irq;
-> +	u8 i2c_protocol:1;
-> +
-> +	struct gpio_desc *reset;
-> +	struct typec_port *port;
-> +	struct typec_partner *partner;
-> +	struct usb_pd_identity partner_identity;
-> +	struct usb_role_switch *role_sw;
-> +	struct typec_capability typec_cap;
-> +
-> +	struct power_supply *psy;
-> +	struct power_supply_desc psy_desc;
-> +	enum power_supply_usb_type usb_type;
-> +
-> +	int wakeup;
-> +	u32 status; /* status reg */
-> +	u32 data_status;
-> +	u16 pwr_status;
-> +	struct delayed_work	wq_poll;
-> +
-> +	const struct tipd_data *data;
-> +};
-> +
-> +/* TPS_REG_USB4_STATUS */
-> +struct tps6598x_usb4_status_reg {
-> +	u8 mode_status;
-> +	__le32 eudo;
-> +	__le32 unknown;
-> +} __packed;
-> +
-> +/* TPS_REG_DP_SID_STATUS */
-> +struct tps6598x_dp_sid_status_reg {
-> +	u8 mode_status;
-> +	__le32 status_tx;
-> +	__le32 status_rx;
-> +	__le32 configure;
-> +	__le32 mode_data;
-> +} __packed;
-> +
-> +/* TPS_REG_INTEL_VID_STATUS */
-> +struct tps6598x_intel_vid_status_reg {
-> +	u8 mode_status;
-> +	__le32 attention_vdo;
-> +	__le16 enter_vdo;
-> +	__le16 device_mode;
-> +} __packed;
-> +
-> +struct cd321x_status {
-> +	u32 status;
-> +	u32 pwr_status;
-> +	u32 data_status;
-> +	u32 status_changed;
-> +	struct usb_pd_identity partner_identity;
-> +	struct tps6598x_dp_sid_status_reg dp_sid_status;
-> +	struct tps6598x_intel_vid_status_reg intel_vid_status;
-> +	struct tps6598x_usb4_status_reg usb4_status;
-> +};
-> +
-> +struct cd321x {
-> +	struct tps6598x tps;
-> +
-> +	struct tps6598x_dp_sid_status_reg dp_sid_status;
-> +	struct tps6598x_intel_vid_status_reg intel_vid_status;
-> +	struct tps6598x_usb4_status_reg usb4_status;
-> +
-> +	struct typec_altmode *port_altmode_dp;
-> +	struct typec_altmode *port_altmode_tbt;
-> +
-> +	struct typec_mux *mux;
-> +	struct typec_mux_state state;
-> +
-> +	struct cd321x_status update_status;
-> +	struct delayed_work update_work;
-> +	struct usb_pd_identity cur_partner_identity;
-> +};
-> +
-> +extern const struct tipd_data *tipd_hw_variants[];
-> +extern const struct regmap_config tps6598x_regmap_config;
-> +
-> +int tipd_init(struct tps6598x *tps);
-> +void tipd_remove(struct tps6598x *tps);
-> +int tipd_suspend(struct tps6598x *tps);
-> +int tipd_resume(struct tps6598x *tps);
-> +
->  #endif /* __TPS6598X_H__ */
-> 
-> -- 
-> 2.56.1
-> 
-> 
+The Apple A8 has no thermal zones in Linux today. Unlike Apple Silicon
+Macs, it has no SMC doing thermal management in firmware; on iOS the
+kernel reads the die sensors itself. With nothing reading them, the
+only protection is the hardware failsafe (SoCHOT) at 120 C.
 
-Does not apply to my usb-testing branch.  Can you rebase and resend and
-address the sashiko issue as well?
+This series adds a binding and a driver for the A8's five die
+temperature sensors, in two blocks: two sensors in the power manager
+(PMGR) and three in the CPU complex (TCC). It also adds thermal zones
+in t7000.dtsi on three of the sensors. The zones throttle the CPUs
+from 70 C, with 90 C hot and 100 C critical.
 
-thanks,
+The register interface is the one iOS drives (AppleT700XTempSensor):
+ - only 32-bit accesses;
+ - a freeze / read / restart of each sensor's accumulator;
+ - no writes to calibration, alarm or SoCHOT registers;
+ - the per-sensor offsets from the tempsensor0..4 nodes of the iPhone 6
+   device tree.
+The driver is adapted from Berkay Kösebay's out-of-tree A9 (S8003)
+driver for the same block.
 
-greg k-h
+Changes in v2 (all from the Sashiko review of v1):
+ - Binding: each block is its own node, with its own compatible
+   (apple,t7000-pmgr-thermal and apple,t7000-tcc-thermal) and the
+   sensor index within the block as the cell. This replaces one node
+   with two reg pages, where the TCC page was optional.
+ - Driver: an accumulation interval is never cut shorter than 100 ms,
+   so fast polling cannot starve the accumulator. In v1, a read that
+   found no sample still restarted the interval.
+ - Driver: a sensor without a valid sample for 5 s reads -EIO, and one
+   disabled since probe reads -ENODEV without being restarted. v1 kept
+   returning the last sample forever.
+ - Driver: a sensor is only started once a zone using it is
+   registered. Sensors no zone uses are not written at all; v1 started
+   and then stopped them.
+ - DTS: both CPUs are in the cooling maps.
+ - DTS: the commit message explains why TCC sensors 0 and 1 get no zone
+   yet.
+
+Testing on v2, on an iPhone 6 (N61): the driver is byte-identical on a
+7.3-rc1 based kernel, the iPhone 6 port this work comes from. That
+kernel's n61 device tree has the same two sensor nodes and zones, plus
+a GPU cooling map for a GPU driver that is not upstream. The v7.4-rc5
+tree itself was not booted.
+ - Both nodes bind after a cold boot. The zones read 31.5 / 29.0 /
+   29.8 C idle (CPU complex / SOC0 / SOC1).
+ - 2000 back-to-back reads of the CPU zone return no errors.
+ - The unused TCC sensors 0 and 1 keep the CTL0 value the boot chain
+   left. The three used sensors accumulate while bound, stop on unbind,
+   and start again on rebind.
+ - Two busy cores take the CPU complex sensor from 33 to 62 C in 5 s.
+   It is back at 34 C seconds after the load stops.
+The 70 C throttling step was tested on v1, with the same zones and
+trips: the CPUs stepped to 1128 MHz and held 67-74 C. It was not
+repeated on v2.
+
+On v7.4-rc5, all of these are clean:
+ - a W=1 arm64 build;
+ - checkpatch --strict;
+ - dt_binding_check;
+ - CHECK_DTBS for every t7000 board.
+
+v1: https://lore.kernel.org/r/20261203155600.3911447-1-jeroen.trappers@gmail.com
+
+Tool use (Documentation/process/generated-content.rst): the series was
+written with an LLM coding assistant over a longer working session. The
+assistant drafted:
+ - the driver, adapting the A9 driver to the A8 offsets and the iOS
+   register sequence;
+ - the binding;
+ - the device tree nodes;
+ - the changelogs.
+Under my direction, it also ran the on-device tests and the build and
+schema checks, and made the v2 changes. A separate LLM review pass, with
+the review prompts Sashiko uses, found an issue that was fixed before
+posting. I have reviewed the series and can answer for it.
+
+Jeroen Trappers (3):
+  dt-bindings: thermal: Add Apple T7000 die temperature sensors
+  thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
+  arm64: dts: apple: t7000: Add die temperature sensors and thermal
+    zones
+
+ .../bindings/thermal/apple,t7000-thermal.yaml |  57 ++++
+ MAINTAINERS                                   |   8 +
+ arch/arm64/boot/dts/apple/t7000.dtsi          | 130 ++++++++
+ drivers/thermal/Kconfig                       |  13 +
+ drivers/thermal/Makefile                      |   1 +
+ drivers/thermal/apple_t7000_thermal.c         | 295 ++++++++++++++++++
+ 6 files changed, 504 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+ create mode 100644 drivers/thermal/apple_t7000_thermal.c
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+--
+2.47.3
+
