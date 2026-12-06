@@ -1,75 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577665;
-	b=hkxoHJKBtn20uFZUAxj5GgGg11QS1SGs6/D6Ivv2tLPqMiD2dFGJEGr3Dd0P9u8C8OLB
-	 uYLLFRU04wOc6IIFRmhrUqSYBZpuQAaU/V8+fqVFxf/fUhaMrCDoPMhHeUQJwOssfga0V
-	 btm0z7dvHAFbgXjRgW7p8v2Ac+YiEqm98w4WYFDUiu6mAPt7d8fZrL/Z+CndhsNuO7+fe
-	 cvBNaHrAPIaiDcCCi4dB+M647Vy32YRjJdPBXO5gNOtwixqMrNxaQWWB2JKjDsYUBQBsS
-	 CO3RmdzLSE8yedYYDxmQeBb5+zhHehPmyCRi9ksEaZRr8r5I/TlsyYpvsTZ/ONlgC3g==
+	t=1796597725;
+	b=IpGcTcJgGYIqcCV56vfvUlIILkgDYS9UK9agAPVl48kSCY8l/fnFMtRze7vS5Mh9zrhX
+	 NQZO6QsPX8BktzmcRzDJZiYGKB6BD7eznYisLTmvMG2LlUgCQIM4TGyQrSHk2txqTOk1F
+	 WyJZJ9ZMGLmg6t6q2JvjtJRsZYlui9TINFGIWTnlJxWMgiP4MaOlwk2CFZMCcWd5ANVZf
+	 NaB+Pe6nOGvfa70xZ5TasE4b4O803YCTj1z42YoBFXusZD6nURXHO+3Ljxv3jKAMbwQgt
+	 4lJO9INKR2PWolLBIZApDxUacQKiWLPNQLYzhBr5SAH4eEQiclZQ5Qy+KKy13XLlUtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=Q5dBctb7QcRLxv1pkuKXsZ7yz/ddpijW2ntncSZfwd4=;
-	b=5pEAPFfIv+0LglOLjViam4P108IF4AtntsPLEVAM3rBvSHjkX8qpeJvDEUgT37MED7HL
-	 zbg2nxUxWme/ddbK/xHLO3T5NqGqziEhQPwiC2Loqbtz1+zDi+aZuwX+9PtVCzsvQVrOX
-	 RTLpZEO6ivUDZb54vTc/G+rlhzRl5T06K6KhYnh/SCmsS+7b2w18/VFZ5rI23kV9GLSef
-	 Kod41WErgz4EbFwQct9XaZQ7HzbZW7Q1IavSR1DaKeDjtObJmCXlf0d545qrP0xKARnH9
-	 0jMwQFxfPKyj9m5G3RvwZ+FlnTvuO78R6uqXNm1SP0bxiqnr1ithIVuNeLWtoIL0rlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597725;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	b=Mu3hZRuw5iJq6g5ClWXoixhN0g/JI7uVWvwjd69xc8gn6t2fPiChvtx+mlSCruf4hKnb
+	 kiVXD9TKFvcccmHdiLJFwrSajcTPZq38JzqcdsMbTfHM459N4qBAn45ltUMaWxD+qT4wM
+	 rPrYf2fn9qOt/AIx0ePXZ7vv/U8S3XZH8gqY3TlNDknMSfSC4rhnkC4925uLwqvk08qfZ
+	 JoUdFKUnXAy7eFiOemwYJd8xHqwPNrA/71xJ0nWPXI8vAe9GbOLkvNYmUgZ5BcALgjyQs
+	 kxITzBZUDK7GXOd1HYIs3r9W0f4rJkQsBc0es8V+rYygaVkoi7emprXGEWqOesOW7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dIrKHN0m;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C23606A335
-	for <asahi@lists.linux.dev>; Sun,  6 Dec 2026 17:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C23606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3879F606A31F;
+	Sun,  6 Dec 2026 22:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dIrKHN0m
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4dab94dc3e7so3440433b6e.0
-        for <asahi@lists.linux.dev>; Sun, 06 Dec 2026 09:21:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577664; x=1797182464; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q5dBctb7QcRLxv1pkuKXsZ7yz/ddpijW2ntncSZfwd4=;
-        b=dIrKHN0mY7C1LEap+dm3o2cJT+bYLz0LEkQ7uhjzm63K38h7zzz9PPwpGfJozXjrip
-         6UKuNGg68KM7EHNTlR9iU2/fshYlPo3dYcZ6r3GUQKjebodqo3PsTGe4oiv08D3spYXG
-         d/vndnP1h70bQdsxCktplBntiO21g5k6cTdQh/hQvBqRJaU6YCMqieolsGm92k0GZd9U
-         /Jfh0AYFDNjskJANGMzQZbIh/PL95EHTutNk3aOLogprGXUHDRJ8Xo6nYlrU02UvqU/u
-         X1kWWe7QUTO7v1/ddYeYVEx+GidE2SUOHIy47sGbAywtNPBZ/lS1s39rxHlpmJkmS4Xy
-         u2wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577664; x=1797182464;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q5dBctb7QcRLxv1pkuKXsZ7yz/ddpijW2ntncSZfwd4=;
-        b=HNpQiWMRDusNF+FpRrLPtD/Omd3ARwjxbKh3q0hHfnz/6AAPgfOnroTWkvX/yDXpGS
-         Ixt1L9pdJlv7DW5N3z683EwmWJcVZ0TrSAPJsxdVJPSySfl6P5elBWZmPLsCPt1x4WjA
-         csxlmvFNFQAh/SZ2mGRlv93QKfQ9H0T7G7IGK6k72qnx7sUsiUAH92qY/be6X6XzbYIK
-         ix1OdLkrjs3lAati4hMGE7Qncsc4WE/+wbLbPEW19/3Bz7F2XPlqtyQys1cYSDt2pz8W
-         sHTBxtRqWDffy6pVd0+fZrfg3ELB/FKGj8LP/FzIBwrbiUUVII+6Uvtgohrvzox5a3vd
-         luUw==
-X-Forwarded-Encrypted: i=1; AL+hErGZ2fVL+mwpTwxutWsBIioaI1BT3aMMj5upBLO42HzuZpioxMOpMjWwzAyTmOoUCzbqufw7YA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8opRQhi5irXHjW/QIPylMTvecWPSgX50pRQaijfoPnoZRjuQT5
-	ZMFqCMFWXYajEMpoywzPipnq5KkHTAIBCXpNvgFQFTCtRLhxeAtddEGH4dEM6/E6DaW/3IU9Kb3
-	bQPMAYOGO2g==
-X-Received: from iobp27-n1.prod.google.com ([2002:a05:6602:869b:10b0:9c7:6571:3e03])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:e85:b0:4f4:3790:65fd
- with SMTP id 5614622812f47-57f20740b9bmr6933129b6e.29.1796577664077; Sun, 06
- Dec 2026 09:21:04 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:20:52 -0800
-In-Reply-To: <20261206172052.3906812-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC29E1F0092B;
+	Sun,  6 Dec 2026 22:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796597725;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=I2oLdLhr/tePMgG1H5HaCGNYW1G53/NiRYb5MwE0rKJxjk+xoiO7nIPIdZL0WIAFQ
+	 +fVnIp6ifp+7eAm59mxM9ZzvgzoOcuDk1Q6SKXHRADD+ZI7LoMmArbhh9hOUV3hsGz
+	 jVSUE9HmjEYQk1bMrjiNcOIubRr1uAMk/3uURUHlH7fDT4/iX345pndsexf449EnBc
+	 6THA1EbgVDIWI+LFutZ9XWCcAEFGcYZbxRw8NPT3hTFkpN5zZvda97lgi0eLsufPU9
+	 iTtmg46CFCEShusje/STtR5XNVK1TPC1Juoeb8qkZi9vE1s0VTyef2FmjL2/IZ1Q3C
+	 mwZk46Ee7jCkw==
+Date: Sun, 6 Dec 2026 22:55:10 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
+ <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
+ <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
+ <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
+ <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
+ Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
+ <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Message-ID: <20261206225510.5bda292a@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -78,63 +85,96 @@ List-Subscribe: <mailto:asahi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206172052.3906812-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172052.3906812-4-irogers@google.com>
-Subject: [PATCH 3/3] pinctrl: bcm4908: Set .owner = THIS_MODULE in bcm4908_pinctrl_desc
-From: Ian Rogers <irogers@google.com>
-To: "=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?=" <rafal@milecki.pl>, Linus Walleij <linusw@kernel.org>, Sven Peter <sven@kernel.org>, 
-	Janne Grunau <j@jannau.net>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Neal Gompa <neal@gompa.dev>, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-pinctrl_init_controller() copies pctldesc->owner into pctldev->owner,
-and pin_request() / pin_free() in drivers/pinctrl/pinmux.c call
-try_module_get(pctldev->owner) / module_put(pctldev->owner) to keep the
-pin controller module pinned while consumers hold pinmux reservations.
+On Fri,  4 Dec 2026 08:12:44 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-Because bcm4908_pinctrl_desc omits .owner (and bcm4908_pinctrl_probe()
-copies it verbatim before calling devm_pinctrl_register()),
-pctldev->owner remains NULL and try_module_get(NULL) silently succeeds
-without taking a module reference. When built as a module
-(CONFIG_PINCTRL_BCM4908=m), the driver can be unloaded while consumers
-are actively using its pins.
+> Add a driver for the ambient light sensors, exposed through
+> the standard IIO interface with left and right channels.
+> 
+> This replaces the light sensor support in applesmc.
+> 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
+Hi,
 
-Set .owner = THIS_MODULE in bcm4908_pinctrl_desc.
+This had an RFC I think?  There should be a change log either
+here (always my preference as focused on individual patches!) or
+in the cover letter (which can work better if big changes spanning
+lots of the series).
 
-Fixes: f7e322d99f11 ("pinctrl: bcm: add driver for BCM4908 pinmux")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Context:
-  Following the Linux Plumbers Conference discussion [1], the __must_init
-  attribute (wrapping Clang's require_explicit_initialization) has been
-  queued in driver-core-next for v7.5-rc1 (commit b8a53320a885 ("Compiler
-  Attributes: Add __must_init macro"), alongside its initial user on
-  struct kobj_type::release). This bug was found while auditing struct
-  pinctrl_desc::owner initializers across the tree in preparation for
-  follow-up __must_init annotations after v7.5-rc1 lands.
 
-  [1] https://lpc.events/event/20/contributions/2392/
+Otherwise this is looking good to me.  One suggestion inline
+that we might be able to generalize the notifier devm stuff so
+we don't need to keep open coding that!
 
- drivers/pinctrl/bcm/pinctrl-bcm4908.c | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-light.c
+> new file mode 100644
+> index 000000000..12d88035a
+> --- /dev/null
+> +++ b/drivers/iio/light/macsmc-light.c
 
-diff --git a/drivers/pinctrl/bcm/pinctrl-bcm4908.c b/drivers/pinctrl/bcm/pinctrl-bcm4908.c
-index 3ccfc45f7a8d..5e822ac0621e 100644
---- a/drivers/pinctrl/bcm/pinctrl-bcm4908.c
-+++ b/drivers/pinctrl/bcm/pinctrl-bcm4908.c
-@@ -457,6 +457,7 @@ static const struct pinmux_ops bcm4908_pinctrl_pmxops = {
- 
- static const struct pinctrl_desc bcm4908_pinctrl_desc = {
- 	.name = "bcm4908-pinctrl",
-+	.owner = THIS_MODULE,
- 	.pctlops = &bcm4908_pinctrl_ops,
- 	.pmxops = &bcm4908_pinctrl_pmxops,
- };
--- 
-2.56.1.915.g69d5ec7298-goog
+
+> +
+> +static void macsmc_light_unregister_notifier(void *data)
+> +{
+> +	struct macsmc_light *drv = data;
+> +
+> +	blocking_notifier_chain_unregister(drv->smc->event_handlers,
+> +					   &drv->nb);
+
+See below.  Feels like this driver alone justifies a general solution!
+
+> +}
+
+> +
+> +static int macsmc_light_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct macsmc_light *drv;
+> +	struct apple_smc_key_info info;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	drv = iio_priv(indio_dev);
+> +	drv->smc = dev_get_drvdata(dev->parent);
+> +
+> +	ret = apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
+> +	if (ret < 0)
+> +		return -ENODEV;
+> +
+> +	if (info.size < 3 || info.size > 10)
+> +		return -ENODEV;
+> +
+> +	drv->size = info.size;
+> +	drv->single_sensor = info.size == 10;
+> +	drv->indio_dev = indio_dev;
+> +	drv->nb.notifier_call = macsmc_light_event;
+> +	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
+
+This turns up quite a bit with devm_ actions added to unregister it again.
+Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+I would be a little more complex as it would need to allocate storage for
+the two pointers needed to unregister but not too hard and there
+are a lot of devres examples that do this to copy.
+
+If that's for some reason not acceptable outside this driver you could
+still have a local version.
+
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, macsmc_light_unregister_notifier, drv);
+> +	if (ret)
+> +		return ret;
 
