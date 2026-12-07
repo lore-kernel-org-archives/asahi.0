@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646906;
-	b=u0HqmGUKWj0+KGDmV6IRDo2kTHelNLzekVI0cUtfRbGytbDBCguTjMwAlv9eWcv6PRDl
-	 yiUV+LyDDWWXW+4n04MuXIZQ2TJt29UMr4RYygmN6U13J1cxWlq7KCqwwVprMdtUUMD5m
-	 qOXa1cR2MSMRkBUXMWyCz/ZSyIUPtFUIseEPiGOoJbKL+LgaKMxL+Y/FAqREQ7P1jPRAh
-	 n0l+TTMEscdJyK32fOQW1oaSKtl2UJH+uYZowGTUNwKTim61mYM9VUfV5RRNCQuOr9TXP
-	 ySbHCLEZzwSLXwjTc1WKQlLEhyGQ0NrCMB25Oum1F2VjijiOtliCBv+FoDlfn/bdstw==
+	t=1796646907;
+	b=rZNbc+383cz6s9grlz/jqGUrPOlw9j+q2/tzaApqQ1kGt6m6bz9oTI45LWZESLIymZ2/
+	 78GmOq+kGbSeVEPjcCSit3OsZjw5R1s9IXpP+O8R0qoYdW1xY1rrfshss4rRxHjg891Qc
+	 ZKbuApSkiVKolV3YdjU+uLbhLwTTNk9aPAF2xeBDWh/tA/73QKbpeMmwFzEuci30EqXig
+	 OVwMfAT5Ckx8rDde76w/Ba8rLJHY+6koMvTJrI1N7wpf0TbTMHZnh6ZgunsCSf0sLJsqE
+	 z7Fmgur8DN3yWMWGDx/hi5hI6OoQeGsGlQ3ObUTVPkWS7zcDtQ1nV2b8CNFn5qvBLuA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646907;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bd9/XXAC7zNBwP8/WnsVU1oqeOvjrHXRDtYDD+kISQQ=;
-	b=ruYMx0N4uz1jUJ5xarv0+5GW/nniJhJU5t6uHDGs9u3vhwVCPwgwJgAUjp39IaHYw49N
-	 f6GQUBzNWb4u7kxqFPG/+cmCz/xAc1IVhSyKsllbgx/rNWVEFKAkyxiH0fFM83e2Ncd8M
-	 mUTkdG7IJU+3A3XuP/zyJf65M6eCkCT+uhb7nRkjAF4NvgwrQjLnubRqvqwu2sSjeY/7n
-	 QCsvjz3rjbA8GfkT2EYE+zBLeNp6G7OBtfEvjvlryH0O5CrwbyMskDv1Zgw3wNYfz84lu
-	 S5CvzqKk0c/24tCqXpLMgyYrNCJCAwmzQIqKcNcHJjHJ4l/0I5j16ETb0gyjWhasbFQ==
+	bh=E1zLAVIr8aJAarqGEfcNM2wz1iGP/WQ22iIPuUSPSeI=;
+	b=ybUNYiX13A2r56GQjcfAwnXTvgDkeMl8lOu0t2iWN7yhRe85sjT0tYjUnwVXnhFb8EJc
+	 79Qbsk01/5VrM6xhlV+bYytPcCthspa6UUbIyYGfXE02XhbKaUHh2G3tTfSbcCFWhcokA
+	 ovqT5zNWcesabiyRRcsAMXlEnkZSgAzgXRz2dCthUcvpgCtCthbIZMJOosajj2Hyve6w4
+	 SNhpbvT8haU1pYoZ7K6RydP7F6fF4IZ/MBK+PUSwiONsyuR1sPnm8pn8c3oB7rYFf6PAX
+	 gWWo/NF6XGcliuj4ZZBDHk+DNQKqzWypPUQj+vBNV1gqU/lGViSmuWVvvOwQjEyvUFg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N79HOMVx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qjs8zZK1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDCD606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D4FE606A69B;
 	Mon,  7 Dec 2026 12:35:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N79HOMVx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qjs8zZK1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796646906;
-	b=1QS70g7fLXhH5tR/R2h6rGyySyb/4VuKrQtR8pWpSSxLL+skhB9zKZzyyiBjqpuIrDF9
-	 za4Bjpu7YFqn+tXCpt/COcxhfv+8BiihJHgLSDr3tt/hJ//3BETwaW2aMYqit3Vbl0Rcc
-	 cazY1HarBDZElJrovJnSmrWhregycAmQEUcCx/zTSsg78qhNBOacjYTvGrojKy+kk6nJu
-	 H1LnrupMvVUj1RbyjcTFpBEdgIGWm8DyF+G8j3y9tJ3TPImZ9Hcn6ePpjO9Cah36Uq6xO
-	 JDxGS5dFfEj1EOgPqAXdRl2xomB+xRulYkdPyntyoH1GonvVkkB3yOEpQFarwGZopug==
+	b=EqWv1VRmNd1+SsChvVL1kkuBkdmUdaaBx5glsugZP2c3qXV7CnPPypOOD2i1QoYTGL77
+	 ynw4Q5X9GYIiwqRESvSkfbqkXXW8VM0CirXWBeNKq4uQE2UJdTICWCy4Vn/Q5x7+niy3y
+	 55HsDZW+HkBSZaNhf3ag34nbj877p3NlFEgpmjITWi8DSsI6WZEY2B+z3PZP2syNrJGZh
+	 m4Vg8vDeklfBtiVqYxZzX5PsXlb7VuVadr/oZP3LODEyws8n4XaJj40DBWlE5zhj9WKsx
+	 iajp70f/OD8MQbnC5OnVBvnuYacnyEVpeCBRVG3Ovfb3iOWyzCjQuCoChMU91r1Pt3g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796646906;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bd9/XXAC7zNBwP8/WnsVU1oqeOvjrHXRDtYDD+kISQQ=;
-	b=J+v/MsdNZ7VlNCoaj0yM8n80M6HnJ83BMNCZJ2zDuNGY5MiqNdIJFoznHUGE5I14ojvR
-	 wlZwMEMKZ4cHw7OYA3n5YXk+qy3jQ7IIjewDehprBt9aR83JMGMa8QYKMW6ADARlVTWLP
-	 ZQkGeeFa8aLpiLV/86rPhvi7iedE/1J5PzvWYDem/zT7GG4BGiNNxpv+b+wmsNSIzwTRe
-	 E/k7bHOLpLDZCcKBFkYuf3YyR6X6lP+EhVY8uhFSK+OaOEZU9ffZCep9V5JjEDszDPyw1
-	 m2QHST3cc5jr8bqcwhRO9TLJwS9StpkCibNfPBD96uUilaCAGIPg0OWu6cpSvIFeVoQ==
+	bh=E1zLAVIr8aJAarqGEfcNM2wz1iGP/WQ22iIPuUSPSeI=;
+	b=C2rugPek/nSzQo6UMkHnTTPysTf/+XH6dNo/wXCb753gI4bCJ/hkCWKJKeFzHK/s284d
+	 Af0dkDgCAIy2hPe7ny0ob+7C9lMEPFsT1lzkZbk5Nsoa0AzOWMj8Ty85DZi0bs78ZjsH6
+	 PslPwlIk0AoZnWVxyVaIe29I181dtonI4CXiQwDYE5LKUa4hkrxs9P2Chx4REzzDvqhwo
+	 xU4sNwn3EmfeTa3G7IrYPIMCoQcSAAGUo7knZnJ9TwpEWw4i9WTag0rxpI7mioZxFWlwg
+	 rOcURwHX6jINIuBg1IhTeFQQvis7KyQic+seiIaOeN9qiRHpNTZ34VSh9m+E5oAPJIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1818C1F00A20;
-	Mon,  7 Dec 2026 12:35:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A6F381F00A2E;
+	Mon,  7 Dec 2026 12:35:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796646906;
-	bh=bd9/XXAC7zNBwP8/WnsVU1oqeOvjrHXRDtYDD+kISQQ=;
+	bh=E1zLAVIr8aJAarqGEfcNM2wz1iGP/WQ22iIPuUSPSeI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N79HOMVxCPzNbL1CkG5Hx+F6zaqLozF8mHBO0+pbQFIEO5wb+W4LwKKFD0XaMVwTx
-	 avm2GADbr5xu4P5AIbi4ROKXDTCCjQuz0hdUXGs58xw8x3ssyQM/UZKrxqk3zC2oGZ
-	 qlMOAH/nVf0ZdEP06HrMWtrASR3F2TO8bN55Oqv/ZRE24j12eQRadSeLD58qB2WkAn
-	 4A2u32i3hoxcwjHqvbGU5wGTfL2eb3gq9mg9UGC63XVC05NOAF3IVZkMSGS+Wdj1pf
-	 OjFHLOVfovIjNlF4vptUAw4A34xEXSqgwTYDAX+0J2xXFUYlrc5Tb6R99Y3KBwN3Bl
-	 xFDLadw/FKR2w==
+	b=Qjs8zZK1EwN7C2iR3SeTkaMR8AxhWd95PPvPfO7mXj6Rsqm6raOEQAghzh2FBtues
+	 uKZFdLNkFYI5TGR+6plEKRjjkQ0LxgWz2mLA6u7Nr+BRHBaxSpfHQphC46f2KNKr3e
+	 yVibRKgiM12lBgznqzRqzYwBIxLOP+Hei1FFI89+jId4j8f4W4Xvh3nFtNWquYv/kP
+	 ohNQPMhYaPPLSGseg+nr6QJkYP6oPE79OYPEDenr2kX8acj/V8VuDKPmG+Qi7ig45Z
+	 Ul+jHmFKwiZj7PqzhF/KxME2X01e42JjBC4IxpvztmSOTW42gcrm5d30p8OMe6WR4Z
+	 f3au6foeje45A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A0CD50CCB;
-	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 78B1850CDD;
+	Mon,  7 Dec 2026 12:35:01 +0000 (UTC)
 From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 12:35:00 +0000
-Subject: [PATCH v6 4/8] mailbox: apple: Add DockChannel FIFO controller
+Date: Mon, 07 Dec 2026 12:35:04 +0000
+Subject: [PATCH v6 8/8] arm64: dts: apple: Enable DockChannel HID on M2 and
+ M3 laptops
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -83,7 +84,7 @@ List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-apple-mtp-keyboard-v6-4-5981a5a9700d@gmail.com>
+Message-Id: <20261207-b4-apple-mtp-keyboard-v6-8-5981a5a9700d@gmail.com>
 References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
 In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
@@ -97,11 +98,11 @@ Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-input@vger.kernel.org, Hector Martin <marcan@marcan.st>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=14456;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=6829;
  i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
- bh=0KmyAUHPxXybxVN49C1jfoRTLtVL+A8BgpNO14qumTA=;
- b=NHgeSAv4ZcIaUfZtUb03qCZ3dpxwtaA1SfxtpuNmvll85SAG/YEgZH8D5yRUF5PCJtqH1iNNd
- KRs3y/zNkUvBltWddyC3yxF7ndIPkbUpKYvCSrkatuL999Fbk1Jke/S
+ bh=OTWoajsanIqBLtzgfP/1kWVgwgwAJbHflfDBdOOnRWQ=;
+ b=gK9ZohhnRJu0Thvz5mwcbZGZcDrojCxnNjHPVq4VXhlJljuU2v189bSK703oVw+/hZyo/JymW
+ DZ6U8u1mfawBbkohsDQbNi0/fmGn0+I6xjyueBuV8zmGs4WxZND2ZLw
 X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
  pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
 X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
@@ -112,491 +113,313 @@ Content-Transfer-Encoding: 7bit
 
 From: Michael Reeves <michael.reeves077@gmail.com>
 
-DockChannel is a hardware FIFO used by Apple coprocessors for
-low-latency byte-stream communication with the AP.
+Enable the MTP mailbox, DART, DockChannel mailbox, and HID transport on
+the M2 and M3 laptop device trees using this internal input path.
 
-Expose it as a mailbox controller for HID and future serial clients,
-with TX completion signalled by the TX-empty interrupt. Handle interrupts
-in a thread so mailbox callbacks run outside hard-IRQ context.
+Add a keyboard alias and enable DockChannel HID on each machine so the
+transport can expose the internal keyboard.
 
 Co-developed-by: Hector Martin <marcan@marcan.st>
 Signed-off-by: Hector Martin <marcan@marcan.st>
 Reviewed-by: Neal Gompa <neal@gompa.dev>
 Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
 ---
- MAINTAINERS                               |   2 +
- drivers/mailbox/Kconfig                   |  12 +
- drivers/mailbox/Makefile                  |   2 +
- drivers/mailbox/apple-dockchannel.c       | 367 ++++++++++++++++++++++++++++++
- include/linux/mailbox/apple-dockchannel.h |  31 +++
- 5 files changed, 414 insertions(+)
+ arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi | 23 +++++++++++++++++++++++
+ arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi | 18 ++++++++++++++++++
+ arch/arm64/boot/dts/apple/t8112-j413.dts       | 18 ++++++++++++++++++
+ arch/arm64/boot/dts/apple/t8112-j415.dts       | 18 ++++++++++++++++++
+ arch/arm64/boot/dts/apple/t8112-j493.dts       | 20 +++++++++++++++++++-
+ arch/arm64/boot/dts/apple/t8122-j504.dts       | 21 +++++++++++++++++++++
+ arch/arm64/boot/dts/apple/t8122-j613.dts       | 21 +++++++++++++++++++++
+ arch/arm64/boot/dts/apple/t8122-j615.dts       | 21 +++++++++++++++++++++
+ 8 files changed, 159 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cc44fbe5be9e..63d107eb73ff 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2753,6 +2753,7 @@ F:	drivers/input/touchscreen/apple_z2.c
- F:	drivers/iommu/apple-dart.c
- F:	drivers/iommu/io-pgtable-dart.c
- F:	drivers/irqchip/irq-apple-aic.c
-+F:	drivers/mailbox/apple-dockchannel.c
- F:	drivers/mfd/macsmc.c
- F:	drivers/nvme/host/apple.c
- F:	drivers/nvmem/apple-efuses.c
-@@ -2771,6 +2772,7 @@ F:	drivers/video/backlight/apple_dwi_bl.c
- F:	drivers/watchdog/apple_wdt.c
- F:	include/dt-bindings/interrupt-controller/apple-aic.h
- F:	include/dt-bindings/pinctrl/apple.h
-+F:	include/linux/mailbox/apple-dockchannel.h
- F:	include/linux/mfd/macsmc.h
- F:	include/linux/soc/apple/*
- F:	include/uapi/drm/asahi_drm.h
-diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
-index ab869769e278..503d3286fa11 100644
---- a/drivers/mailbox/Kconfig
-+++ b/drivers/mailbox/Kconfig
-@@ -36,6 +36,18 @@ config ARM_MHU_V3
- 	  that provides different means of transports: supported extensions
- 	  will be discovered and possibly managed at probe-time.
+diff --git a/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi b/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi
+index 0e806d8ddf81..52862feb2c64 100644
+--- a/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi
++++ b/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi
+@@ -16,6 +16,12 @@
  
-+config APPLE_DOCKCHANNEL
-+	tristate "Apple DockChannel FIFO mailbox"
-+	depends on ARCH_APPLE || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	depends on OF
-+	help
-+	  DockChannel is a hardware FIFO used on Apple Silicon SoCs for
-+	  communication between the application processor and co-processors.
-+	  This driver exposes DockChannel FIFOs through the mailbox framework.
-+
-+	  Say Y here if you have an M2 or later Apple MacBook.
-+
- config AST2700_MBOX
- 	tristate "ASPEED AST2700 IPC driver"
- 	depends on ARCH_ASPEED || COMPILE_TEST
-diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
-index 45dc59bb3e7f..61b15fe45595 100644
---- a/drivers/mailbox/Makefile
-+++ b/drivers/mailbox/Makefile
-@@ -11,6 +11,8 @@ obj-$(CONFIG_ARM_MHU_V2)	+= arm_mhuv2.o
+ #include "t600x-j314-j316.dtsi"
  
- obj-$(CONFIG_ARM_MHU_V3)	+= arm_mhuv3.o
++/ {
++	aliases {
++		keyboard = &mtp_hid;
++	};
++};
++
+ &framebuffer0 {
+ 	power-domains = <&ps_disp0_cpu0>, <&ps_dptx_phy_ps>;
+ };
+@@ -43,3 +49,20 @@ &wifi0 {
+ &bluetooth0 {
+ 	compatible = "pci14e4,5f72";
+ };
++
++&mtp_mbox {
++	status = "okay";
++};
++
++&mtp_dart {
++	status = "okay";
++};
++
++&mtp_dockchannel {
++	status = "okay";
++};
++
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
+diff --git a/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi b/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi
+index bbee373044f9..e564dcecfeeb 100644
+--- a/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi
++++ b/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi
+@@ -21,6 +21,7 @@ / {
+ 	chassis-type = "laptop";
  
-+obj-$(CONFIG_APPLE_DOCKCHANNEL)	+= apple-dockchannel.o
-+
- obj-$(CONFIG_AST2700_MBOX)	+= ast2700-mailbox.o
+ 	aliases {
++		keyboard = &mtp_hid;
+ 		serial0 = &serial0;
+ 	};
  
- obj-$(CONFIG_CV1800_MBOX)	+= cv1800-mailbox.o
-diff --git a/drivers/mailbox/apple-dockchannel.c b/drivers/mailbox/apple-dockchannel.c
-new file mode 100644
-index 000000000000..f6e666435a6c
---- /dev/null
-+++ b/drivers/mailbox/apple-dockchannel.c
-@@ -0,0 +1,367 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Apple DockChannel mailbox controller
-+ *
-+ * Copyright The Asahi Linux Contributors
-+ *
-+ * DockChannel is a byte FIFO used by Apple co-processors. This driver exposes a
-+ * single FIFO pair as a Linux mailbox channel and moves payload bytes with PIO.
-+ * There is no DMA involved, so relaxed MMIO accessors are sufficient for the
-+ * FIFO accesses themselves.
-+ */
+@@ -67,3 +68,20 @@ &serial0 {
+ &fpwm0 {
+ 	status = "okay";
+ };
 +
-+#include <linux/device.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/mailbox/apple-dockchannel.h>
-+#include <linux/mailbox_controller.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/spinlock.h>
-+#include <linux/unaligned.h>
-+
-+#define IRQ_MASK			0x0
-+#define IRQ_FLAG			0x4
-+
-+#define CONFIG_TX_THRESH		0x0
-+#define CONFIG_RX_THRESH		0x4
-+
-+#define DATA_TX8			0x4
-+#define DATA_TX32			0x10
-+#define DATA_TX_FREE			0x14
-+#define DATA_RX8			0x1c
-+#define DATA_RX32			0x28
-+#define DATA_RX_COUNT			0x2c
-+
-+struct apple_dockchannel {
-+	struct device *dev;
-+	struct mbox_controller controller;
-+	struct mbox_chan chan;
-+
-+	void __iomem *irq_base;
-+	void __iomem *config_base;
-+	void __iomem *data_base;
-+	int irq;
-+
-+	spinlock_t lock; /* protects IRQ mask and TX state */
-+	u32 irq_mask;
-+	u32 irq_tx;
-+	u32 irq_rx;
-+
-+	bool tx_active;
-+
-+	u8 rx_buf[APPLE_DOCKCHANNEL_FIFO_SIZE];
++&mtp_mbox {
++	status = "okay";
 +};
 +
-+static void apple_dockchannel_irq_update(struct apple_dockchannel *dc,
-+					 u32 bits, bool enable)
-+{
-+	if (enable)
-+		dc->irq_mask |= bits;
-+	else
-+		dc->irq_mask &= ~bits;
-+	writel(dc->irq_mask, dc->irq_base + IRQ_MASK);
-+}
-+
-+static void apple_dockchannel_irq_enable(struct apple_dockchannel *dc, u32 bits)
-+{
-+	/*
-+	 * IRQ_FLAG is write-to-clear. Clear stale latched flags before
-+	 * unmasking so the next interrupt reflects current FIFO state.
-+	 */
-+	writel(bits, dc->irq_base + IRQ_FLAG);
-+	apple_dockchannel_irq_update(dc, bits, true);
-+}
-+
-+static void apple_dockchannel_irq_disable(struct apple_dockchannel *dc, u32 bits)
-+{
-+	apple_dockchannel_irq_update(dc, bits, false);
-+}
-+
-+static bool apple_dockchannel_tx_empty(struct apple_dockchannel *dc)
-+{
-+	return readl_relaxed(dc->data_base + DATA_TX_FREE) ==
-+	       APPLE_DOCKCHANNEL_FIFO_SIZE;
-+}
-+
-+static void apple_dockchannel_write(struct apple_dockchannel *dc,
-+				    const void *buf, size_t count)
-+{
-+	const u8 *p = buf;
-+
-+	while (count >= sizeof(u32)) {
-+		writel_relaxed(get_unaligned_le32(p), dc->data_base + DATA_TX32);
-+		p += sizeof(u32);
-+		count -= sizeof(u32);
-+	}
-+
-+	/* TX data is in bits [7:0]; RX uses those bits for the count. */
-+	while (count--)
-+		writel_relaxed(*p++, dc->data_base + DATA_TX8);
-+}
-+
-+static void apple_dockchannel_read(struct apple_dockchannel *dc, void *buf,
-+				   size_t count)
-+{
-+	u8 *p = buf;
-+	size_t left = count;
-+
-+	while (left >= sizeof(u32)) {
-+		put_unaligned_le32(readl_relaxed(dc->data_base + DATA_RX32), p);
-+		p += sizeof(u32);
-+		left -= sizeof(u32);
-+	}
-+
-+	while (left) {
-+		/*
-+		 * The byte FIFO register returns the byte in bits [15:8] on
-+		 * these instances.
-+		 */
-+		*p++ = readl_relaxed(dc->data_base + DATA_RX8) >> 8;
-+		left--;
-+	}
-+}
-+
-+static int apple_dockchannel_send_data(struct mbox_chan *chan, void *data)
-+{
-+	struct apple_dockchannel *dc = chan->con_priv;
-+	struct apple_dockchannel_msg *msg = data;
-+	unsigned long flags;
-+
-+	if (!msg || !msg->data || !msg->len)
-+		return -EINVAL;
-+
-+	if (msg->len > APPLE_DOCKCHANNEL_FIFO_SIZE)
-+		return -EMSGSIZE;
-+
-+	spin_lock_irqsave(&dc->lock, flags);
-+
-+	if (dc->tx_active) {
-+		spin_unlock_irqrestore(&dc->lock, flags);
-+		return -EBUSY;
-+	}
-+
-+	if (!apple_dockchannel_tx_empty(dc)) {
-+		writel(APPLE_DOCKCHANNEL_FIFO_SIZE,
-+		       dc->config_base + CONFIG_TX_THRESH);
-+		apple_dockchannel_irq_enable(dc, dc->irq_tx);
-+		if (!apple_dockchannel_tx_empty(dc)) {
-+			dc->tx_active = true;
-+			spin_unlock_irqrestore(&dc->lock, flags);
-+			return -EBUSY;
-+		}
-+		apple_dockchannel_irq_disable(dc, dc->irq_tx);
-+	}
-+
-+	dc->tx_active = true;
-+
-+	apple_dockchannel_write(dc, msg->data, msg->len);
-+	writel(APPLE_DOCKCHANNEL_FIFO_SIZE,
-+	       dc->config_base + CONFIG_TX_THRESH);
-+	apple_dockchannel_irq_enable(dc, dc->irq_tx);
-+
-+	spin_unlock_irqrestore(&dc->lock, flags);
-+
-+	return 0;
-+}
-+
-+static int apple_dockchannel_startup(struct mbox_chan *chan)
-+{
-+	struct apple_dockchannel *dc = chan->con_priv;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&dc->lock, flags);
-+	/*
-+	 * The mailbox framework has no per-client RX threshold. Use byte
-+	 * granularity because UART-style DockChannel clients require it.
-+	 */
-+	writel_relaxed(1, dc->config_base + CONFIG_RX_THRESH);
-+	apple_dockchannel_irq_enable(dc, dc->irq_rx);
-+	spin_unlock_irqrestore(&dc->lock, flags);
-+
-+	enable_irq(dc->irq);
-+
-+	return 0;
-+}
-+
-+static void apple_dockchannel_shutdown(struct mbox_chan *chan)
-+{
-+	struct apple_dockchannel *dc = chan->con_priv;
-+	unsigned long flags;
-+
-+	disable_irq(dc->irq);
-+
-+	spin_lock_irqsave(&dc->lock, flags);
-+	apple_dockchannel_irq_disable(dc, dc->irq_tx | dc->irq_rx);
-+	dc->tx_active = false;
-+	spin_unlock_irqrestore(&dc->lock, flags);
-+}
-+
-+static const struct mbox_chan_ops apple_dockchannel_mbox_ops = {
-+	.send_data = apple_dockchannel_send_data,
-+	.startup = apple_dockchannel_startup,
-+	.shutdown = apple_dockchannel_shutdown,
++&mtp_dart {
++	status = "okay";
 +};
 +
-+static irqreturn_t apple_dockchannel_irq_thread(int irq, void *data)
-+{
-+	struct apple_dockchannel *dc = data;
-+	unsigned long irqflags;
-+	u32 flags;
-+	u32 pending;
-+	bool tx_done = false;
-+	bool rx_pending;
-+
-+	spin_lock_irqsave(&dc->lock, irqflags);
-+
-+	flags = readl_relaxed(dc->irq_base + IRQ_FLAG);
-+
-+	pending = flags & dc->irq_mask & (dc->irq_tx | dc->irq_rx);
-+	if (!pending) {
-+		if (flags & (dc->irq_tx | dc->irq_rx))
-+			writel_relaxed(flags & (dc->irq_tx | dc->irq_rx),
-+				       dc->irq_base + IRQ_FLAG);
-+		spin_unlock_irqrestore(&dc->lock, irqflags);
-+		return IRQ_NONE;
-+	}
-+
-+	if (pending & dc->irq_tx) {
-+		writel(dc->irq_tx, dc->irq_base + IRQ_FLAG);
-+		if (apple_dockchannel_tx_empty(dc)) {
-+			apple_dockchannel_irq_disable(dc, dc->irq_tx);
-+			tx_done = dc->tx_active;
-+			dc->tx_active = false;
-+		}
-+	}
-+
-+	rx_pending = !!(pending & dc->irq_rx);
-+
-+	spin_unlock_irqrestore(&dc->lock, irqflags);
-+
-+	if (tx_done)
-+		mbox_chan_txdone(&dc->chan, 0);
-+
-+	if (rx_pending) {
-+		for (;;) {
-+			struct apple_dockchannel_msg msg;
-+			size_t avail;
-+
-+			avail = readl_relaxed(dc->data_base + DATA_RX_COUNT);
-+			if (!avail) {
-+				writel(dc->irq_rx, dc->irq_base + IRQ_FLAG);
-+				avail = readl_relaxed(dc->data_base + DATA_RX_COUNT);
-+				if (!avail)
-+					break;
-+			}
-+
-+			avail = min_t(size_t, avail, APPLE_DOCKCHANNEL_FIFO_SIZE);
-+
-+			apple_dockchannel_read(dc, dc->rx_buf, avail);
-+
-+			msg.data = dc->rx_buf;
-+			msg.len = avail;
-+			mbox_chan_received_data(&dc->chan, &msg);
-+		}
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static struct mbox_chan *
-+apple_dockchannel_of_xlate(struct mbox_controller *mbox,
-+			   const struct of_phandle_args *spec)
-+{
-+	if (spec->args_count != 0)
-+		return ERR_PTR(-EINVAL);
-+
-+	return &mbox->chans[0];
-+}
-+
-+static int apple_dockchannel_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct apple_dockchannel *dc;
-+	u32 irq_index = 1;
-+	int ret;
-+
-+	dc = devm_kzalloc(dev, sizeof(*dc), GFP_KERNEL);
-+	if (!dc)
-+		return -ENOMEM;
-+
-+	/* Older keyboard devicetrees implicitly select interrupt pair 1. */
-+	if (device_property_present(dev, "apple,irq-index")) {
-+		ret = device_property_read_u32(dev, "apple,irq-index", &irq_index);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "invalid interrupt pair index\n");
-+	}
-+	if (irq_index > 15)
-+		return dev_err_probe(dev, -EINVAL, "interrupt pair index out of range\n");
-+
-+	dc->irq_tx = BIT(2 * irq_index);
-+	dc->irq_rx = BIT(2 * irq_index + 1);
-+	dc->dev = dev;
-+	spin_lock_init(&dc->lock);
-+	platform_set_drvdata(pdev, dc);
-+
-+	dc->irq_base = devm_platform_ioremap_resource_byname(pdev, "irq");
-+	if (IS_ERR(dc->irq_base))
-+		return PTR_ERR(dc->irq_base);
-+
-+	dc->config_base = devm_platform_ioremap_resource_byname(pdev, "config");
-+	if (IS_ERR(dc->config_base))
-+		return PTR_ERR(dc->config_base);
-+
-+	dc->data_base = devm_platform_ioremap_resource_byname(pdev, "data");
-+	if (IS_ERR(dc->data_base))
-+		return PTR_ERR(dc->data_base);
-+
-+	writel_relaxed(0, dc->irq_base + IRQ_MASK);
-+	writel_relaxed(~0, dc->irq_base + IRQ_FLAG);
-+
-+	dc->irq = platform_get_irq(pdev, 0);
-+	if (dc->irq < 0)
-+		return dc->irq;
-+
-+	ret = devm_request_threaded_irq(dev, dc->irq, NULL,
-+					apple_dockchannel_irq_thread,
-+					IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+					dev_name(dev), dc);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to request IRQ\n");
-+
-+	dc->chan.con_priv = dc;
-+	dc->controller.dev = dev;
-+	dc->controller.ops = &apple_dockchannel_mbox_ops;
-+	dc->controller.chans = &dc->chan;
-+	dc->controller.num_chans = 1;
-+	dc->controller.txdone_irq = true;
-+	dc->controller.of_xlate = apple_dockchannel_of_xlate;
-+
-+	ret = devm_mbox_controller_register(dev, &dc->controller);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to register mailbox\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id apple_dockchannel_of_match[] = {
-+	{ .compatible = "apple,t8112-dockchannel" },
-+	{},
-+};
-+MODULE_DEVICE_TABLE(of, apple_dockchannel_of_match);
-+
-+static struct platform_driver apple_dockchannel_driver = {
-+	.driver = {
-+		.name = "apple-dockchannel",
-+		.of_match_table = apple_dockchannel_of_match,
-+	},
-+	.probe = apple_dockchannel_probe,
-+};
-+module_platform_driver(apple_dockchannel_driver);
-+
-+MODULE_DESCRIPTION("Apple DockChannel mailbox controller");
-+MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
-+MODULE_AUTHOR("Michael Reeves <michael.reeves077@gmail.com>");
-+MODULE_LICENSE("Dual MIT/GPL");
-diff --git a/include/linux/mailbox/apple-dockchannel.h b/include/linux/mailbox/apple-dockchannel.h
-new file mode 100644
-index 000000000000..4a54b594d5ac
---- /dev/null
-+++ b/include/linux/mailbox/apple-dockchannel.h
-@@ -0,0 +1,31 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+/*
-+ * Apple DockChannel mailbox message format.
-+ *
-+ * Copyright The Asahi Linux Contributors
-+ */
-+
-+#ifndef _LINUX_MAILBOX_APPLE_DOCKCHANNEL_H_
-+#define _LINUX_MAILBOX_APPLE_DOCKCHANNEL_H_
-+
-+#include <linux/types.h>
-+
-+#define APPLE_DOCKCHANNEL_FIFO_SIZE	0x800
-+
-+/**
-+ * struct apple_dockchannel_msg - DockChannel mailbox payload
-+ * @data: Pointer to the byte stream payload
-+ * @len: Number of payload bytes
-+ *
-+ * For TX, @data must remain valid until mbox_send_message() completes or the
-+ * client receives tx_done in non-blocking mode.
-+ *
-+ * For RX, @data is owned by the controller and is valid only for the duration
-+ * of the rx_callback.
-+ */
-+struct apple_dockchannel_msg {
-+	void *data;
-+	size_t len;
++&mtp_dockchannel {
++	status = "okay";
 +};
 +
-+#endif /* _LINUX_MAILBOX_APPLE_DOCKCHANNEL_H_ */
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
+diff --git a/arch/arm64/boot/dts/apple/t8112-j413.dts b/arch/arm64/boot/dts/apple/t8112-j413.dts
+index 7ccfceb08093..7dcd9c744f4c 100644
+--- a/arch/arm64/boot/dts/apple/t8112-j413.dts
++++ b/arch/arm64/boot/dts/apple/t8112-j413.dts
+@@ -20,6 +20,7 @@ / {
+ 
+ 	aliases {
+ 		bluetooth0 = &bluetooth0;
++		keyboard = &mtp_hid;
+ 		wifi0 = &wifi0;
+ 	};
+ 
+@@ -93,3 +94,20 @@ &fpwm1 {
+ };
+ 
+ #include "hwmon-laptop.dtsi"
++
++&mtp_mbox {
++	status = "okay";
++};
++
++&mtp_dart {
++	status = "okay";
++};
++
++&mtp_dockchannel {
++	status = "okay";
++};
++
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
+diff --git a/arch/arm64/boot/dts/apple/t8112-j415.dts b/arch/arm64/boot/dts/apple/t8112-j415.dts
+index fdc3409d2e07..236fd7e61622 100644
+--- a/arch/arm64/boot/dts/apple/t8112-j415.dts
++++ b/arch/arm64/boot/dts/apple/t8112-j415.dts
+@@ -20,6 +20,7 @@ / {
+ 
+ 	aliases {
+ 		bluetooth0 = &bluetooth0;
++		keyboard = &mtp_hid;
+ 		wifi0 = &wifi0;
+ 	};
+ 
+@@ -93,3 +94,20 @@ &fpwm1 {
+ };
+ 
+ #include "hwmon-laptop.dtsi"
++
++&mtp_mbox {
++	status = "okay";
++};
++
++&mtp_dart {
++	status = "okay";
++};
++
++&mtp_dockchannel {
++	status = "okay";
++};
++
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
+diff --git a/arch/arm64/boot/dts/apple/t8112-j493.dts b/arch/arm64/boot/dts/apple/t8112-j493.dts
+index 7cea5c594810..445dcf0c1242 100644
+--- a/arch/arm64/boot/dts/apple/t8112-j493.dts
++++ b/arch/arm64/boot/dts/apple/t8112-j493.dts
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0+ OR MIT
+ /*
+- * Apple MacBook Pro (13-inch, M1, 2022)
++ * Apple MacBook Pro (13-inch, M2, 2022)
+  *
+  * target-type: J493
+  *
+@@ -24,6 +24,7 @@ / {
+ 	 */
+ 	aliases {
+ 		bluetooth0 = &bluetooth0;
++		keyboard = &mtp_hid;
+ 		touchbar0 = &touchbar0;
+ 		wifi0 = &wifi0;
+ 	};
+@@ -149,3 +150,20 @@ touchbar0: touchbar@0 {
+ 
+ #include "hwmon-laptop.dtsi"
+ #include "hwmon-fan.dtsi"
++
++&mtp_mbox {
++	status = "okay";
++};
++
++&mtp_dart {
++	status = "okay";
++};
++
++&mtp_dockchannel {
++	status = "okay";
++};
++
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
+diff --git a/arch/arm64/boot/dts/apple/t8122-j504.dts b/arch/arm64/boot/dts/apple/t8122-j504.dts
+index e60ec3039196..d2a6970ec656 100644
+--- a/arch/arm64/boot/dts/apple/t8122-j504.dts
++++ b/arch/arm64/boot/dts/apple/t8122-j504.dts
+@@ -18,6 +18,10 @@ / {
+ 	compatible = "apple,j504", "apple,t8122", "apple,arm-platform";
+ 	model = "Apple MacBook Pro (14-inch, M3, 2023)";
+ 
++	aliases {
++		keyboard = &mtp_hid;
++	};
++
+ 	led-controller {
+ 		compatible = "pwm-leds";
+ 
+@@ -35,3 +39,20 @@ led-0 {
+ &fpwm1 {
+ 	status = "okay";
+ };
++
++&mtp_mbox {
++	status = "okay";
++};
++
++&mtp_dart {
++	status = "okay";
++};
++
++&mtp_dockchannel {
++	status = "okay";
++};
++
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
+diff --git a/arch/arm64/boot/dts/apple/t8122-j613.dts b/arch/arm64/boot/dts/apple/t8122-j613.dts
+index 40274a983849..c3abc791ff16 100644
+--- a/arch/arm64/boot/dts/apple/t8122-j613.dts
++++ b/arch/arm64/boot/dts/apple/t8122-j613.dts
+@@ -17,6 +17,10 @@ / {
+ 	compatible = "apple,j613", "apple,t8122", "apple,arm-platform";
+ 	model = "Apple MacBook Air (13-inch, M3, 2024)";
+ 
++	aliases {
++		keyboard = &mtp_hid;
++	};
++
+ 	led-controller {
+ 		compatible = "pwm-leds";
+ 
+@@ -34,3 +38,20 @@ led-0 {
+ &fpwm1 {
+ 	status = "okay";
+ };
++
++&mtp_mbox {
++	status = "okay";
++};
++
++&mtp_dart {
++	status = "okay";
++};
++
++&mtp_dockchannel {
++	status = "okay";
++};
++
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
+diff --git a/arch/arm64/boot/dts/apple/t8122-j615.dts b/arch/arm64/boot/dts/apple/t8122-j615.dts
+index 61833f6d019b..61f57c2767bb 100644
+--- a/arch/arm64/boot/dts/apple/t8122-j615.dts
++++ b/arch/arm64/boot/dts/apple/t8122-j615.dts
+@@ -17,6 +17,10 @@ / {
+ 	compatible = "apple,j615", "apple,t8122", "apple,arm-platform";
+ 	model = "Apple MacBook Air (15-inch, M3, 2024)";
+ 
++	aliases {
++		keyboard = &mtp_hid;
++	};
++
+ 	led-controller {
+ 		compatible = "pwm-leds";
+ 
+@@ -34,3 +38,20 @@ led-0 {
+ &fpwm1 {
+ 	status = "okay";
+ };
++
++&mtp_mbox {
++	status = "okay";
++};
++
++&mtp_dart {
++	status = "okay";
++};
++
++&mtp_dockchannel {
++	status = "okay";
++};
++
++&mtp_hid {
++	status = "okay";
++	apple,has-stm;
++};
 
 -- 
 2.56.0
