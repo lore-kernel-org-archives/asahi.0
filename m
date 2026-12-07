@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646847;
-	b=vbKlNi7Fgiueq8qkD6sNn/a9OP5v5g4qn4PONKZ2CbToQeeHgCeOC79/8F27mtfgb7HV
-	 z5n80cUiSeHJs85qa9ds2gayhoW0DEP9d6GrXIhMz1rMHXRBxkUQjrr2uvjqnH2/v5w3D
-	 YhMD437r2X5pzMLVnknezbi8d0zYlgC5jEsVv+SRewuXJCc82LRch6pbsLuj5ZCkc+3ep
-	 D6VeYENEDFo8/cK52QpHMrGultzuqZJCI0KUFE8PHmvjTAuEMQriDXTtdpDtGeej5eR1G
-	 1tJ6yrcd4wp3J1E4+RftB/bCoFuTt5ZBo/dERlSRjp84NY/m3YVDoOHDzPENjDNRohA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646847;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
-	b=qy6LrgCeoKIkOfje1rS+eeJocPkzMA/mNj+exMsnkTvai/COVqTuzsjOjC5+Z5Xldoky
-	 iK1ZwdN9LyXBxRGaAjKx8xY0Axv9+vlvrWK1PsqRgSNVnZow6RCFZ3iBz6V6jNuiqckop
-	 xwQWcPMBIDHSDA924JOpiVCDNJcOMlfy8lFsOu9XDLlBUMRPTKXeU292fWvpXa/bjh++t
-	 W0p5GGLnnxnSDXFKNaxI7qS/+8Al9MKxvRgWXTiToYxTep73snYRMptRAtXhvXQdEloK3
-	 F3VuUXokuvCZD9d9j1R1mWUFMCFSu1M8bWVWg9sQDIQGNFQvMk/FMe2a4h17yGTDyJg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ggzQbr/U";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796646904;
+	b=ptaiQLKljkqCZ3DraULgSzbKh5n9mtKOXHvPmaArfxguV5eMmWynhnCUpieMUubArkVM
+	 qR6REVJdu/yhsn6vdOMQ2oACyWTXTGP9YStUt820RjBkYohQ6DKmldEd3E/cVEPjkz7sp
+	 6g8aI31+R5EQ4t2KQrlZnKgFo+24hKUGtetbapXxqv0Mwp53p/kVIqwagBvdW6+FqShHW
+	 njblPJnb+Gj7rtOn5xRwxbtV8y1QH9DsHhe9X9kMtBVmNhROplUsw22i1uX9H5RQyY95E
+	 9mgKCsz0J7EoGQjpeL/2u7oCpPL+D+fFs1rgleXA6p7RRFFKp2tQ3y32FAp+mXSPGFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646904;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=349uNc2Gje5AYMWtPHcOek3Z3gTwvUm3m74nB+KCe3Y=;
+	b=moghUshuU8vyj+zB/zsezunWy8XzswLM0WCR4nmsvWc7el7VWS11ENQ1wm7cRwps6E+J
+	 02b9SbVx26MjTjSpGxaHWoN1Z/PUb6soSx9SQZ3a/gizeuBMKsJtLWAIwoRews06AGLt4
+	 jKUfhdzItAlw1uH0OeSCBTy93mqYkaDQKibsQ95CQsA9abwqbelu3s4txHNVfXLy9z46/
+	 dlItdYUyvVkn7nkIpQBlokoclD1htbQ39E+w795VPT1kRwmPsXNXaNYMtdH600ugB4P7w
+	 w33cJ1jr/raY7vchcps6MUs5EUp19ChGzwv6ho+2AHt0aThKtGhvlLZf8KNZuefevrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAUP6Nh+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D071606A31D;
-	Mon,  7 Dec 2026 12:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10587606A333;
+	Mon,  7 Dec 2026 12:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggzQbr/U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E17D1F00A13;
-	Mon,  7 Dec 2026 12:34:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAUP6Nh+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796646903;
+	b=UphGPtAAOd9Pc4uOHCLvf4Mve0B95kPWu8q5wLmrm5vm3/O08uvAX9dO+GQNK7Jxw25V
+	 hhNyWUGveieShSmfo3IoHpLQRLxXHL7OGa6dmOMeiZUCQtTHGJhEKyB4VtvA8Swx0zGfb
+	 CfUbhMBVtItBMyuYwqnzALKC/c+lomD4pjYWA6I2qQ+yUIpuRQnVbxUvxpeMFwwgXP8mr
+	 V5TFM4lQFPMcY2hxv9GEZR0bIQzcadHBxQlITjCNL2xc8GEm/UqnIdYf8bsQbWW7DXaw5
+	 1gfXCJZ2LVA2wvNDOtsCTe3ud+k4dZnPhR0Z4ekPugocEWJ/qDn2Q00jN7FoYWjl6EQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796646903;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=349uNc2Gje5AYMWtPHcOek3Z3gTwvUm3m74nB+KCe3Y=;
+	b=3Z604lV3TG1rOM+5yF0OoC4Hc0dFQofcQq082r3IMrGDRY+mGlCh8OV0WOvnH0KZ86e2
+	 jKsO36gfoVUB+eNe1umHl1fGw1CAvuyV0A4REISV+dI8XhYWSeHdOwWPMzrcbIDBgJmrg
+	 Ph+vTm8b9rklo1GNzFiSrveKWQuYp81qmb9VLDUcUZGnbjJyjxO96XVksC2/b8jiNJGCs
+	 Je+r4JTVgwYhPEUMnUiQbdrkCfLqnY+bidUAKUgGQXKDYt97WPXeB411HFFWOAQ5sx9t1
+	 J7RIXOif/rW1FlZLkvWJjoLA/4nRnTN1FZ4Z15iP2K3K5YIJeIe3RMDEwhTeUTV03kw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B5DA71F0093B;
+	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646847;
-	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ggzQbr/Uj+IGhwHWp4F1xYUtHSWO2E9ADXr8f7j+2y0BALVabM35vAh4eWylaUS88
-	 J2QCd1hCC1WCbM31fnXEJ+fCHN17ZHz28n/v0ePSMJ8eHai5WUnmnZa0oXfY33sfwS
-	 FQB7uNe/n+UufZHWfRLPr2B8s/Wia5zFBj9vr4o+C0J+CuU6V7Th3qOL3PZeBKKkxj
-	 pLKcV2MdhD7kNO7u3c+tu0PGAu5rjBefG7eJcbv5qwfGWADLvbTZFnZslLwTyr3hmN
-	 ru/urkqbclm5Cb1nVfReQOs8uF+xjqD7SJgPO/FaABdECjw324g+FdcRqOdMGi37OH
-	 5z8yP74m8Ghog==
-From: Mark Brown <broonie@kernel.org>
-To: Peter Rosin <peda@lysator.liu.se>, 
- =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
- Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Shenghao Ding <shenghao-ding@ti.com>, 
- Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
- Sen Wang <sen@ti.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org, 
- patches@opensource.cirrus.com, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amarula@amarulasolutions.com, 
- Michael Trimarchi <michael@amarulasolutions.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-Subject: Re: [PATCH v3 0/5] ASoC: pcm179x: Add support for pcm1795 and
- pcm1796
-Message-Id: <179640195376.164407.2770253175988689653.b4-ty@b4>
-Date: Fri, 04 Dec 2026 16:32:33 +0000
+	s=k20260515; t=1796646903;
+	bh=349uNc2Gje5AYMWtPHcOek3Z3gTwvUm3m74nB+KCe3Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RAUP6Nh+bXkN0dM4k/cmUNaWqAGLeu+yBd2SmGRYmRrtlr/KjcdWBaGOYv9WyRq0j
+	 R7HXLiPbP1rXJMcQuy0A5ebOZCilTkCyfPpObx+HxUwaskGDj7eydpGc58RescM4XQ
+	 GEkUXpMrKV6s4HdCpxaIj6X8kdCC5cTpAAVRGt8hWjGcxYJMZMG2hZtHvcCgwJ8z6l
+	 lVk33jnqv6C+Aovri4s2zBKfcX0AXEGBHGFPYxHvXSKGftw/ZlbV96k7hFlUyZXakP
+	 V4XdbYMj9B1bv0R3AizBVky4nPYUKLn4BAzgE86+ZbBrCxM1yRtXqxxgHkWai14gpa
+	 SLUkjKtTKglLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 42A9250CC3;
+	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
+From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 12:34:58 +0000
+Subject: [PATCH v6 2/8] dt-bindings: input: Add common HID properties
+ schema
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -73,64 +84,73 @@ List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2129; i=broonie@kernel.org;
- h=from:subject:message-id; bh=C8QoXtY7lhep9D8rAzRxvSkdralfYveb1hdCW4SwjTE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFlu+c/iC/6HLxmadnda0uqfcuuFt5snnZchv2hf+C9
- 53ZdMvNp6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATkfnCyHC9qk907+IfYXOc
- /IMtAhzvmed3GoX1SXn3/2JZfj2P4TbD/4KLVwqn6rya/fDNvj3f7z29vCitfkPEkQnFrh9f2eU
- z7OcBAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-Id: <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+ Benjamin Tissoires <bentiss@kernel.org>, 
+ Michael Reeves <michael.reeves077@gmail.com>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-input@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=1236;
+ i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=t7EN1ZkYNdmIydhLSTbmDbmk4Hyh/Oh8fykuEQ0DL4U=;
+ b=SnRyuTB3t6zBmJr/F/OkKdncQDfJTZAsnKPe6LXHOkD4RpjmTUSiHi3P6JKcmg1/zi3wPFUeB
+ 9rBeuCZ/ApuBA0PpnDm4CQQrxj+ffnj/hqa9+4w9OQkazIflDajNCLk
+X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
+ pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
+X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
+ with auth_id=1442
+X-Original-From: Michael Reeves <michael.reeves077@gmail.com>
+Reply-To: michael.reeves077@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 09:51:27 +0100, Roman Smrž wrote:
-> ASoC: pcm179x: Add support for pcm1795 and pcm1796
-> 
-> This adds support for the PCM1795 and the PCM1796 to the pcm179x driver.
-> 
-> The PCM1795 is register compatible with the PCM1792A, but it encodes two
-> of the register 18 FMT[2:0] values differently, so the format encoding is
-> described with a per-codec table instead of the width switches. Only the
-> PCM1795 has real 32-bit formats; on the PCM1792A and the PCM1796 a 32-bit
-> container keeps the 24-bit code, as it always has. Left-justified, which
-> the driver accepted but never programmed, is added on the way.
-> 
-> [...]
+From: Michael Reeves <michael.reeves077@gmail.com>
 
-Applied to
+Add a shared schema for generic HID device properties, defining
+hid-country-code to represent the USB HID bCountryCode value for
+localized keyboard layouts.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+---
+ Documentation/devicetree/bindings/input/hid.yaml | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Thanks!
+diff --git a/Documentation/devicetree/bindings/input/hid.yaml b/Documentation/devicetree/bindings/input/hid.yaml
+new file mode 100644
+index 000000000000..38a59e99e3cc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/hid.yaml
+@@ -0,0 +1,21 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/hid.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HID Devices Common Properties
++
++maintainers:
++  - Michael Reeves <michael.reeves077@gmail.com>
++
++properties:
++  hid-country-code:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    default: 0
++    maximum: 255
++    description:
++      USB HID country code (bCountryCode) for the keyboard layout variant.
++      The default value of 0 indicates a non-localized layout.
++
++additionalProperties: true
 
-[1/5] ASoC: dt-bindings: Add ti,pcm1795 and ti,pcm1796
-      https://git.kernel.org/broonie/sound/c/342db5fbe596
-[2/5] ASoC: pcm179x: Refactor regmap value lookup
-      https://git.kernel.org/broonie/sound/c/c76bcbb68b08
-[3/5] ASoC: pcm179x: Add left-justified formats for pcm1792a
-      https://git.kernel.org/broonie/sound/c/4b326a883a48
-[4/5] ASoC: pcm179x: Add compatible string for pcm1796 and spi_ids entry
-      https://git.kernel.org/broonie/sound/c/74edcb114d93
-[5/5] ASoC: pcm179x: Add support for pcm1975
-      https://git.kernel.org/broonie/sound/c/d81921545ec7
+-- 
+2.56.0
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
 
