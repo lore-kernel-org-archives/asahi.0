@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796727921;
-	b=caPZFAAKyj8D3IR6dxUbje/CMLuet4y0lNXdgxlQTFnNNG1HskSOQPhsnZCFz6bLgEkS
-	 d10lFs8fpQA848EXXYsuz4vPKVffVwJqURCQkms8lTkN/OSKmd9b5cpOCV42mKeT7aHa0
-	 D3KDAQY1jfFJMGu7x/pmhv3wwhMaveLNDk61jXGobs80KNc0tnppc7VJdLN48CPWxMwr6
-	 nRoygKKXkn3cKQQhapDpQk2by57k97FM+ft22QkEWFSQ97qSOGLlY/ZRpZNdh5mFQp8uK
-	 yiuM+y/+eTMBrX8YB0m5OXOhVrUIywqb2gXBTPVMgkmQBsSbuSvhLYFTvAobL+FLr0Q==
+	b=21wsMe01JuGci9RkCUuvbC5nlXLCORpLIXzBJblI8csInz4BuAsheogXSSBHjAInB+wg
+	 M2bLEifinRGp78yrv/FHvz+CXhc0TGYUWoP2hOjh6JSi82hK5XMBrUPXHUzmb5WX+dt6N
+	 rcQBcI1DLnpTnOI1i4Wo3yYa5XYs3IQ14TCWKrc7q4IGJyAYlmdbh8YqmD/i4FEYeCAeX
+	 WqYbrSnhhvSgr7NuBtDn4knm6Cw/zREAH9ExmSYhrccayvGfmRbFLk2EOSCGzz2WeVTK1
+	 Y16uTVQ4Ik9PkQ4GRGswMmgd7f/ZBDqCcrjyqUEKArJTQ+Gi6pViC3WBER3tnZlzvjA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796727921;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=/nc/fC0P8JJt2dulq6zGDWsKCGU7c7GXAYRl/gpsArw=;
-	b=owitwutDN3uOz7b4p+LIFdvdJOkMvNiNDg6r+mF4mNCeSheJuirWvDSesMWpdOvrz0LQ
-	 6NUUJOSMP/acBpKRSl5SKvtj9Gop/8VaRsirVAbmVe1fhs6T9ipwWSLwFbZA0JxBeaJ/y
-	 YZPkVLDgHpJOp+kSR1ylz+WbrCLYDI4RXKBCGEMXNu5cURTXZrhr2Hk/pY98mfPL7gIWx
-	 23uJWcX1bAH4fC8id9IXrmLgiBfSiEjKzuIY411nll+nffchEjuA5OoGaK6Yl5oHmjkkA
-	 6rAAF3m1zpZwHfjfv/4JNqulPkd+cFJVHdKG+g/E8ii+4zEmq8KNHMcufoZFB+YmwuQ==
+	bh=saxMkI6ZgwpA9E2izqnPhDbxIi811WhbJtCYFH5A8wU=;
+	b=3ZWuTGsUHwUWuVeJyKiW8Ci4HjAfJVKyXc2Hp1/48gmV+bjoK49XyIG3Zr2Qe5hXnc4q
+	 1tzTx22LhUv9dviw5PJJwWm+ov8KAEmZMxwwWAcCnlIl8RYFcqmpXtZAowFv1u4lXxWKi
+	 SXn0Jm6tKCRvdcmoNvRSA/mrUBucwd6dew3PYuBLTv+w3RSkJpYELrgBU97k0IjgXxPo6
+	 NL77T2ZwgbzZcLm/95y2tltHY2Ebz3Gg9VDzPSKVInww2/2mrkMu4zErfCkGaT3jpOOK2
+	 meakp+gKOK0OjOLzYnxqKFSS3N1w6SubSRGeixn6cclL0dhCUbBxzNllOVqU7pX8jcw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu8opsL9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki1QwJ7H;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78065606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC30606A336;
 	Tue,  8 Dec 2026 11:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu8opsL9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki1QwJ7H
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796727921;
-	b=mqSQsuTPA39Gaxe+1nPDcK6O+kH7WdTa9LIGDCV5k8mJ5o25owRkiQLkunDbZSKmim3K
-	 7VIHIIbhv/UBdraRElJYhzKgyAMXhz5CxG940xiY/VCxotFCPKyCo/THh/Z1wLLJu1OCJ
-	 LlhPYqNdmOp4RKS5AdR6+2C9w4/wcXCWbc68oaVQH+z8/2SxFQJ8HYfQRFkss6DP4ATno
-	 31DEqcxXlxDD9qprBoW1dECEID453W6QDRCHihERWpSvchxWGq3mn1pvVagAtsAnAlLEX
-	 B3A4RmSRNz6kHQN0TPQpV7cD9VRKsC3e7wjf0Prs/lgBSVhXUWsh2GSruKZM0d7+5YQ==
+	b=chcxJQazKJOxBqW+hje2/SCpo3EZSMqG2eG1rrjJdEcXDXZWnln8V2nEZUX/8ZqR/W5f
+	 PODwISOAiku9g0KPBNnrOjuavGHR7Uquwj5soU53pRjumvk5QX3Ris5iWf/IUvcdnB6Kk
+	 HB+YdvGYsXyqAf+8TIJjb7jDwed4YnzfvLPSPzrxqYKgFDG5qNCV2/cAJ7pM/NqlTILJl
+	 0ZC5Ii/0R45ScqPkwYFjYTOkYsY6v3mh2c/JnfnTg988VpNRkFL1aZk8FWf084FIMS+1D
+	 T3vZIY5YKgSVnTlO3MO7pD+ta1P+peclQ+aQd3+9IuGgElovw55UQGJsmqwQ7bsLAmw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796727921;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=/nc/fC0P8JJt2dulq6zGDWsKCGU7c7GXAYRl/gpsArw=;
-	b=gDcageoImJMCZh1g8PATSdQQrBofO2xldf+F0PPjW5zh+B7O0n03yiyiwYp5rphI+/ij
-	 zGfMuKS7OTS7qEA9xorLnlO6b034jxQi16gRImlNbKb2EE9cZ3jy+Usg/ZiBTPWaRBXr7
-	 WVqZJ/lCxy1B6x0di2rrqL6cnmEYQGs5VP03Pv1p+VDdioWVRlR1Q/WvMPoSztG+xtY8U
-	 ILoh8d18nOKmtCXiBuZ0HHh2fBBQmxQhKTY7zP93QhMf8lhOeYDydjs4W8PjdUH4dtVca
-	 B1l2UyMy5aOePjHtpD4e8xmEpfIifOGdKPz5RM+xv2/LM39QOJ/ueFb9OM5b2b4aXFw==
+	bh=saxMkI6ZgwpA9E2izqnPhDbxIi811WhbJtCYFH5A8wU=;
+	b=V2wSPAAgwW5d1bbGuIQ7sOx2Vz5I6nAocQbwp8R/YZFVKJX+v26PGoB3ZbY7F1q4NUwl
+	 p3AbxHtH3HNcjeqGKZAtBnbdKZS+CSCdtcn/1jEOLz1CF5jT+BzuKPTdR5SDb6Lp+LerY
+	 543rb/dj6m0EFyRyp9RnzRoLopoZemaTRye4j7Fj+l8ZyvvPzVC5eqYp23UN3eco40kpV
+	 tv/iu9hVDP4S2pqnQyigNx1iythWqbDf3KhcHw8L3zr8zDN+pDlsVBQxGOmYvuoKRmh13
+	 YyuPHzvtyeZ0xqGgAEMgDRQYO7AHBWqMbWsbJteI0stdU7SPxuUKNxTTk6kJ/VIUpLA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 98F7B1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id D3DF91F00A04;
 	Tue,  8 Dec 2026 11:05:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796727921;
-	bh=/nc/fC0P8JJt2dulq6zGDWsKCGU7c7GXAYRl/gpsArw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Fu8opsL93UF6Z5Tk2kuryOKP5mxHYj82eec564uFqi4/4Ov/5IrrUyTcN/GL5TOPs
-	 bCSCmuy8KoT+d2xbF6bToZXvMOoqvyTX7VirlpOt7hBsDXObsWYpV2cXp59komR7Vu
-	 5RXJis3ukKLPgOwmotGKwo80FO3CYyKIQff12KUZ1Vn16v2dbVRatiN6tP67ZxNJ1w
-	 jNVpiYosQ8/j0g8ZDOqK0nfXNQ8iIKUcRusUvFa84iqlxr65zM4O73HUnxGBRmV6zW
-	 uJub83mq0Y6Mc60/jjUXQ/NA7eJB5+2YSczE8su9MDe2CzzoTJYO7/PcXzS84WvZsk
-	 Objx9BbZRhE6w==
+	bh=saxMkI6ZgwpA9E2izqnPhDbxIi811WhbJtCYFH5A8wU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Ki1QwJ7HQneYaxmHeMxhRxRNuMSSk7IZ/DkvgVsuyj+Wn1jgjKGTXjtPe3U1qlt5s
+	 vj/CZDd/RbWbIzQZdMSRRB+pxA+kWB+DtVCKXpnf6FjmsXtWYzqBvsvCI6VPd5pEcZ
+	 VbXVGLSTmNBt4hHUmOYYgDN5tTBTbl2D8UF7Tqdehiuww3spd2SP/uFeETlb9ckG0L
+	 mT3z5DWq3jgexQOW1MojAlDTdSjX0k/Df1zC2/JJm0auVZ/sNsbiuWH6WOvmCzFv5C
+	 9UsAq+/vhe2awCDBz5oUoiUL2biPw6iUUVlKa5VfCazRS+PegtWOkq31BUlDIZPESR
+	 7olwKW4Hnh9lQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0BA48512CF;
+	by lkml.kernel.org (Postfix) with ESMTP id 60759512CB;
 	Tue,  8 Dec 2026 11:05:20 +0000 (UTC)
 From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
-Subject: [PATCH wireless-next v2 0/4] wifi: brcmfmac: Add support for 6 GHz
- operation
-Date: Tue, 08 Dec 2026 11:05:16 +0000
-Message-Id: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
+Date: Tue, 08 Dec 2026 11:05:17 +0000
+Subject: [PATCH wireless-next v2 1/4] wifi: brcmfmac: Add support for 6 GHz
+ chanspecs
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -86,11 +85,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNzQ6CMBCEX4Xs2ZoWtPycfA/DoZQV1kAxXUSU8
- O4WPHn8MjPfLMDoCRmKaAGPEzENLkB8iMC2xjUoqA4MsYy1UioRumk/wmT1OUtNlViLEKoPjze
- ad80VXuSxQ2bhcB6h/MX8rO5ox021DVricfDv/XZS++z/YVJCClnlRqd4UonJL01vqDvaoYdyX
- dcvGvC27rkAAAA=
-X-Change-ID: 20261113-6ghz-a8d587ab3cce
+Message-Id: <20261208-6ghz-v2-1-0b38e2811716@gmail.com>
+References: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
+In-Reply-To: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>
 Cc: asahi@lists.linux.dev, linux-wireless@vger.kernel.org, 
  brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
@@ -98,11 +95,11 @@ Cc: asahi@lists.linux.dev, linux-wireless@vger.kernel.org,
  Daniel Berlin <dberlin@dberlin.org>, Yureka Lilian <yureka@cyberchaos.dev>, 
  Neal Gompa <neal@gompa.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727918; l=2223;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727918; l=5624;
  i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
- bh=9kAwzZaNAZqVanPiPf4iEHrvmJJ3BtJwyQm3A7l57yo=;
- b=CyP99OhNVw1U7XMa7zTxTh1Tk3njLxQbp4isxwXINfm99hhKu9pSHe3FzmJU0cFWHUmDFRBIQ
- vRfmtOQ5AzuAbna0ixV+EJJFxvf+Bh8KhDlBfbHmqjkhZyIoT/29IGz
+ bh=Khp/bETI0w6w7W2yZIfX5iy1GzFHLHMEZ+fiXTjMzuw=;
+ b=hXncc3hX61VzNKabrrVHxRIJOZGQCuPg8ir92tXhp1+7G2hc0CDI5BydqIUKW56wYxwRt8dZP
+ S4GQskbdnG4DThytsVbxECfZ5VnSD996Gq88pLqjvnfvhiiMWF3u6xv
 X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
  pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
 X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
@@ -110,61 +107,160 @@ X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
 X-Original-From: Michael Reeves <michael.reeves077@gmail.com>
 Reply-To: michael.reeves077@gmail.com
 
-Hi Arend, all,
+From: Daniel Berlin <dberlin@dberlin.org>
 
-This series adds support for 6 GHz (Wi-Fi 6E) operation to brcmfmac.
+Although the AC chanspec format defines a band value for 6 GHz, the
+driver currently neither encodes nor decodes it.
 
-It includes HE capability advertisement, 6 GHz chanspec and band
-handling and PNO version 3 support. The PNO support is required to avoid
-channel-number collisions with 2.4/5 GHz during scheduled scans.
+Extend the chanspec encoder and decoder to support the 6 GHz band,
+replacing the obsolete and unused 3 GHz definition. Populate the band
+when converting cfg80211 channels to chanspecs.
 
-It is adapted from our downstream work in the Asahi kernel by Daniel
-Berlin, but reworked to make the code cleaner and more maintainable.
+Additionally, initialise channel structures prior to encoding in the P2P
+path, as the encoder now requires a valid band field.
 
-As I don't have a 6 GHz AP to test with, Yureka Lilian tested this
-series on my behalf, on her Apple Silicon M3 Mac (BCM4388). Connection
-and use of a 6 GHz network was successful, without regressions on 2.4 
-GHz or 5 GHz operation.
-
-Thank you for your time,
-Michael
-
+Tested-by: Yureka Lilian <yureka@cyberchaos.dev>
+Reviewed-by: Neal Gompa <neal@gompa.dev>
+Signed-off-by: Daniel Berlin <dberlin@dberlin.org>
+Co-developed-by: Michael Reeves <michael.reeves077@gmail.com>
 Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
 ---
-Changes in v2:
-- Rebased onto latest wireless-next.
-- Picked up Reviewed-by tag from Neal Gompa.
-- Fixed sparse & kdoc warnings.
-- Fixed various minor issues raised by Sashiko review.
-- Wrap lines to stay within 80 columns.
-- Link to v1: https://patch.msgid.link/20261113-6ghz-v1-0-0b9a67e413a9@gmail.com
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c         | 28 +++++++++++++---------
+ .../net/wireless/broadcom/brcm80211/brcmfmac/p2p.c |  6 ++---
+ .../net/wireless/broadcom/brcm80211/brcmutil/d11.c |  7 +++++-
+ .../broadcom/brcm80211/include/brcmu_d11.h         |  3 ++-
+ 4 files changed, 28 insertions(+), 16 deletions(-)
 
----
-Daniel Berlin (2):
-      wifi: brcmfmac: Add support for 6 GHz chanspecs
-      wifi: brcmfmac: Add support for the 6 GHz band
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 57689026525e..6368a73adbbc 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -327,6 +327,21 @@ static u8 nl80211_band_to_fwil(enum nl80211_band band)
+ 	return 0;
+ }
+ 
++static u8 nl80211_band_to_chanspec_band(enum nl80211_band band)
++{
++	switch (band) {
++	case NL80211_BAND_2GHZ:
++		return BRCMU_CHAN_BAND_2G;
++	case NL80211_BAND_5GHZ:
++		return BRCMU_CHAN_BAND_5G;
++	case NL80211_BAND_6GHZ:
++		return BRCMU_CHAN_BAND_6G;
++	default:
++		WARN_ON_ONCE(1);
++		return BRCMU_CHAN_BAND_2G;
++	}
++}
++
+ static u16 chandef_to_chanspec(struct brcmu_d11inf *d11inf,
+ 			       struct cfg80211_chan_def *ch)
+ {
+@@ -386,17 +401,7 @@ static u16 chandef_to_chanspec(struct brcmu_d11inf *d11inf,
+ 	default:
+ 		WARN_ON_ONCE(1);
+ 	}
+-	switch (ch->chan->band) {
+-	case NL80211_BAND_2GHZ:
+-		ch_inf.band = BRCMU_CHAN_BAND_2G;
+-		break;
+-	case NL80211_BAND_5GHZ:
+-		ch_inf.band = BRCMU_CHAN_BAND_5G;
+-		break;
+-	case NL80211_BAND_60GHZ:
+-	default:
+-		WARN_ON_ONCE(1);
+-	}
++	ch_inf.band = nl80211_band_to_chanspec_band(ch->chan->band);
+ 	d11inf->encchspec(&ch_inf);
+ 
+ 	brcmf_dbg(TRACE, "chanspec: 0x%x\n", ch_inf.chspec);
+@@ -410,6 +415,7 @@ u16 channel_to_chanspec(struct brcmu_d11inf *d11inf,
+ 
+ 	ch_inf.chnum = ieee80211_frequency_to_channel(ch->center_freq);
+ 	ch_inf.bw = BRCMU_CHAN_BW_20;
++	ch_inf.band = nl80211_band_to_chanspec_band(ch->band);
+ 	d11inf->encchspec(&ch_inf);
+ 
+ 	return ch_inf.chspec;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
+index e6f73188d42d..2dfa7b32bdce 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
+@@ -957,7 +957,7 @@ brcmf_p2p_discover_listen(struct brcmf_p2p_info *p2p, u16 channel, u32 duration)
+ {
+ 	struct brcmf_pub *drvr = p2p->cfg->pub;
+ 	struct brcmf_cfg80211_vif *vif;
+-	struct brcmu_chan ch;
++	struct brcmu_chan ch = {};
+ 	s32 err = 0;
+ 
+ 	vif = p2p->bss_idx[P2PAPI_BSSCFG_DEVICE].vif;
+@@ -1091,7 +1091,7 @@ static s32 brcmf_p2p_act_frm_search(struct brcmf_p2p_info *p2p, u16 channel)
+ 	u32 channel_cnt;
+ 	u16 *default_chan_list;
+ 	u32 i;
+-	struct brcmu_chan ch;
++	struct brcmu_chan ch = {};
+ 
+ 	brcmf_dbg(TRACE, "Enter\n");
+ 
+@@ -2029,7 +2029,7 @@ static void brcmf_p2p_get_current_chanspec(struct brcmf_p2p_info *p2p,
+ {
+ 	struct brcmf_if *ifp;
+ 	u8 mac_addr[ETH_ALEN];
+-	struct brcmu_chan ch;
++	struct brcmu_chan ch = {};
+ 	struct brcmf_bss_info_le *bi;
+ 	u8 *buf;
+ 
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmutil/d11.c b/drivers/net/wireless/broadcom/brcm80211/brcmutil/d11.c
+index 1e2b1e487eb7..6cd43920fe67 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmutil/d11.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmutil/d11.c
+@@ -87,7 +87,9 @@ static void brcmu_d11ac_encchspec(struct brcmu_chan *ch)
+ 			0, d11ac_bw(ch->bw));
+ 
+ 	ch->chspec &= ~BRCMU_CHSPEC_D11AC_BND_MASK;
+-	if (ch->chnum <= CH_MAX_2G_CHANNEL)
++	if (ch->band == BRCMU_CHAN_BAND_6G)
++		ch->chspec |= BRCMU_CHSPEC_D11AC_BND_6G;
++	else if (ch->chnum <= CH_MAX_2G_CHANNEL)
+ 		ch->chspec |= BRCMU_CHSPEC_D11AC_BND_2G;
+ 	else
+ 		ch->chspec |= BRCMU_CHSPEC_D11AC_BND_5G;
+@@ -222,6 +224,9 @@ static void brcmu_d11ac_decchspec(struct brcmu_chan *ch)
+ 	}
+ 
+ 	switch (ch->chspec & BRCMU_CHSPEC_D11AC_BND_MASK) {
++	case BRCMU_CHSPEC_D11AC_BND_6G:
++		ch->band = BRCMU_CHAN_BAND_6G;
++		break;
+ 	case BRCMU_CHSPEC_D11AC_BND_5G:
+ 		ch->band = BRCMU_CHAN_BAND_5G;
+ 		break;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_d11.h b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_d11.h
+index f6344023855c..aae75329e266 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_d11.h
++++ b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_d11.h
+@@ -81,12 +81,13 @@
+ #define BRCMU_CHSPEC_D11AC_BND_MASK	0xc000
+ #define BRCMU_CHSPEC_D11AC_BND_SHIFT	14
+ #define  BRCMU_CHSPEC_D11AC_BND_2G	0x0000
+-#define  BRCMU_CHSPEC_D11AC_BND_3G	0x4000
++#define  BRCMU_CHSPEC_D11AC_BND_6G	0x4000
+ #define  BRCMU_CHSPEC_D11AC_BND_4G	0x8000
+ #define  BRCMU_CHSPEC_D11AC_BND_5G	0xc000
+ 
+ #define BRCMU_CHAN_BAND_2G		0
+ #define BRCMU_CHAN_BAND_5G		1
++#define BRCMU_CHAN_BAND_6G		2
+ 
+ enum brcmu_chan_bw {
+ 	BRCMU_CHAN_BW_20,
 
-Michael Reeves (2):
-      wifi: brcmfmac: Advertise HE capabilities
-      wifi: brcmfmac: Add support for PNO version 3
-
- .../broadcom/brcm80211/brcmfmac/cfg80211.c         | 513 +++++++++++++++------
- .../broadcom/brcm80211/brcmfmac/cfg80211.h         |  14 +
- .../broadcom/brcm80211/brcmfmac/cyw/core.c         |   4 +-
- .../broadcom/brcm80211/brcmfmac/fwil_types.h       |  68 +++
- .../net/wireless/broadcom/brcm80211/brcmfmac/p2p.c |  14 +-
- .../net/wireless/broadcom/brcm80211/brcmfmac/pno.c | 153 +++++-
- .../net/wireless/broadcom/brcm80211/brcmfmac/pno.h |  45 +-
- .../net/wireless/broadcom/brcm80211/brcmutil/d11.c |   7 +-
- .../broadcom/brcm80211/include/brcmu_d11.h         |   3 +-
- .../broadcom/brcm80211/include/brcmu_wifi.h        |   1 +
- 10 files changed, 643 insertions(+), 179 deletions(-)
----
-base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
-change-id: 20261113-6ghz-a8d587ab3cce
-
-Best regards,
---  
-Michael Reeves <michael.reeves077@gmail.com>
+-- 
+2.56.0
 
 
