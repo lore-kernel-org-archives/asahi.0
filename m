@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678154;
-	b=vboMJ0OU374ilOb+GskuvF9LIp3ba/7GjEJMQUU1pmx+pWYRSR9EHFhx6Xy+dZ7gZybC
-	 psdZ592j7CVpqRzFXsDbj0kkE84gAGbKwOTzI9BabESrrF7aRbcf1gsmQXVfSeZEQy9Xw
-	 9q6whUZCGczJKi1SExh43VR5b3rPlq94wALyU1aG/KEIvHxjnKJa7/x1Qewmz7AKoZWMF
-	 NXP3UW7Ul599kT84uUl8/xc3XPaJWCQ3npKTJ0u8tobDn904QS+LtCCOWpSenI+j5gIzR
-	 3LhYKcbw1k6q5kx57B2aP0ZrKxek4pDigY7nWvD4c/2Rgqpj2oikY6f2DLW0HNAcIrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678154;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iJP2GyK/N7Bew0heU+/T/3CHMX0JVzw12H/Plj953yE=;
-	b=nW0UtSUluo48eT7VjohUnN5xz+iWsWltVBj7PCLAQrl6UAxbpT9sdCSCH2Nyyt09iRVp
-	 Jq0z+K7jLMke7QKxyBSYINMxfSqZJCASeCvgEgEMzmD+W5zgAshT6EA9RVYRuCkavOi7S
-	 eJJ7n9FfUCfeLzlNZ3f5jDrBhJ3cvw64HzpRJuRKz7m9Xz1KRSS8EAoyAUW1Pz+C/ZiAR
-	 ZVHkkGB4KYsEawz2rRoC7XbmgOb3tvXUwur8WxFEd8aSsPQ1gcq3iqqRpvHOBO1SSwuDX
-	 tftKg75VftkY5PoSWvUm22rgJsfqU5UNc3vGbu406ild7+yVqSfTkNQeO5wgh1Sg5Sw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZmIfbyc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796714659;
+	b=d5OgmW3/+4MxFqSGWDC7V2j+AUmC4Ex4f5HBHMEg+S5+zdgth9rau8TFmOfr7/vsfFdg
+	 ZQJaD7udIvMccg/RSj0gAwaWnqyxydZ12NDC7+kFXLGtPm4hozCk92twAEKRkU+ZvxIoe
+	 TDTIQ8XahiRKLTX7hdBZZrpDkqAiKGD2CJswymftRMsPHlPJwzJ/4lYlf6asN2gvZdNbr
+	 YQVDg7UPTmrXJFf/olNMN33PKRRTrtPqfeyyvGDQZD2ljtRnpwibKetuTgHTVwi9ZsozT
+	 CZiZO+Pg624q08QovY1RuBYN7NR9AYQOn4s/LFuj5j7iTYiUtEKdECFfPM6+L0dg4hQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+	b=Qdu6daPJpR0SDawZS2cFmeEz1d2E78BXA5dKpC0hmgTR1ERLiWgiCf6et/8CaneKEU96
+	 hI+HngXDT57IgIkfHdCa5CFjWBagTrhe9XRi+i59kjHpxqOFJ30uv1UbL1NgthIeTQpi3
+	 hXdR6gNcxqtmQVCcBDSQGoEwaEg8wnbc6D1lpe2LFaFJCkD2WzqwBNhR6lquQxxTa31EG
+	 kFrsGEBkKBBGZaHymxijhN3VKdqnCyTbnFHk4KVl1dmaRjGhLMt7UKOBlWM4NAgzGm+DB
+	 5A2XQqVtrY7rX/GMucj5jkGmQvCyM4Fu2jEnClcuRlaU5/zNPvpNb3ilrsfnvZCU4Yg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FxYIJair;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55108606A336;
-	Mon,  7 Dec 2026 21:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61826606A330
+	for <asahi@lists.linux.dev>; Tue,  8 Dec 2026 07:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61826606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZmIfbyc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA6C81F0093B;
-	Mon,  7 Dec 2026 21:15:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678154;
-	bh=iJP2GyK/N7Bew0heU+/T/3CHMX0JVzw12H/Plj953yE=;
-	h=From:To:Cc:Subject:Date;
-	b=eZmIfbycd3uxFO3QP6nP9OzrWhRDM0R+2d+RqzJIVAfcDFep3UNHQe7TLgNGzF0oS
-	 kzY5XcPa0hjxAhIpKA4kDX1YO97ikDqMJtS3ocEEHO5tqA9QrELINr+u2HXahnsar8
-	 rge0EHV2E44K1ICWHGXKvFbv+HDYXbpX3Dmz+hSatn6ze/0To1zO0vjKXZbbz9C88N
-	 NS4YlzPM7UcyETkcEW/51Di5OzpYTE48AyQBzPmW51KuhADXxpbdgAmvMnRBfrAc3q
-	 +fF18YqJRMGNC327ksAv6xhwZcyva+4MRHZHTK99b6PFSIIgIUygsB/agF+lU0lUM+
-	 AHKFpnarn6hZA==
-From: Sven Peter <sven@kernel.org>
-To: soc@lists.linux.dev
-Cc: asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Sven Peter <sven@kernel.org>
-Subject: [GIT PULL] Apple SoC driver changes for v7.5
-Date: Mon,  7 Dec 2026 22:15:36 +0100
-Message-ID: <20261207211537.42352-1-sven@kernel.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FxYIJair
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b6fc6923f7so33658017b3.3
+        for <asahi@lists.linux.dev>; Mon, 07 Dec 2026 23:24:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796714658; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kR2lHjF8yMXkcs0n8nje4Lr4JA5wJL66OpOv9V+II4Bq0f8e25jTqSuPwJ+T9eRHLC
+         5XaetMAmls+zbG/mBfesxvb6xbM1VMifbfh6/Ioba9ZC8lbnIp0WJeII18LhkFbEREvt
+         oRPo4sTgVvSUjUKU3fhueGFzDYPqGpbio9Icd/r7G26PPT6TNF7q5Ejs6GWwphNNGz4B
+         eSjZ0HiVo5t47bJmb4AWOgD6raP0Q6ZgMewIivFHRZJGsHJTy8w6jdT1nIStBd/dsDHD
+         kbPjHJ3PeEGM26pYjzmtrTvq67CtBNwtETg5gzufv3DsJwYDM/JCEBSbtxXUznFMLcl0
+         iMfg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        fh=h6YB3jGWzJHNkXEbvbtA1B2SULguMc78+RoHfvoe+UY=;
+        b=hvqsRkSRrVaWv2W9SuDwM0se2f0g3+3tyiiD0nx1hb3p2vuqn8UPSsYJGgIkzbPRa8
+         gquFqQd4/7Hiq8P5YQUTE53H6fz7J+Kb9zQAwqck0WxzxHTfnDQUzbg1AVL+/f08UmYU
+         MFMk1We/li+mf2xwrvS8WoGF29QCFKKJJNPS/ozbG+d42fWJPw0XuEkbwMEtI4hLo0hB
+         UoH/cUvmeRErymAwwaRewApBc38dbsWV3QVFwkNBjZYQtijXXKI3QOpPXmpIBpxqGvAV
+         QIdC92uOjtAf23iXPUs7Li364Fl7Of/BcDLfoOXbJa0KDYG7X6PGKsfXb4EKTN8JpgKS
+         uruw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796714658; x=1797319458; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=FxYIJairQEAbqZ8wRfMr9GCHxXaLMcQMZ7OpwVtQNduNUikjCHrxWxAqwYlOLHpUno
+         SZic5YdmUis4BD6t7Yko1QWzt6cfHVYVcoL7GA/7JQV0RORQcuavU94AI4TJ53GaBp6s
+         iKtc2wHGjpIYA3YJ8pWHMKfh2Lqgz+OxgDFIEnp2iiA1GgJU2tvaC9apiWglXyitwsyp
+         qETEW1LZ60Ka91TPvl3gER55cm4pJFY5ILASA+fA+X4yoqbgtM8R/H+VjMKpKB8nmdtm
+         WcsWvfjqvhrsDKKU0NpijG0uXDCWIV9N41F8iGJMJuzHAAIbxx3BPlI3syk4KC4bDDAb
+         iMQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796714658; x=1797319458;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=WOOoARNX/REaQpo10s51/8D6FMQgibiOKgGFzvtDrF7hocg1vyUeqnCO/13sjhEV6N
+         N7QrHQuz228/zCf+/EIu4dYOut8yh6mKvqgwy69Wk7GlTtj5fEF3gg5ZPZUyFyR3u+1G
+         rFGfhsMTIu2nuHO0gyUii8q3LUJORVhE6B3sb2HcxXMjVh4UfgLH9Ixbh5rUWGIlSIN7
+         gMtpsmENYSkrH7rHFX53KJft08FVs4Bgw5jiE+tvhs1OgNwl1YcYDJNk0jg3cO3QSqBG
+         9WHX3gFzgRw5mjU9aGRsbgf53PcXgKN5TbwI2H2DQGpl9VvwMSAY3dtb28dU1X2maw5K
+         Tiwg==
+X-Forwarded-Encrypted: i=1; AL+hErF0Xb/ShFeLqfMQ0shbNzalqvH72X0bWPnebInxb/Tf9B9fkTR2vrbJnPeWp8IBh2nqf33qBg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFnntrA8iSC3IXAjpxxmmTuHULClfXg0JZ9Vo2RLTrtMS1J+yD5
+	rBSYY1MMXp0nznxSTGwWiFhVQrAxX7Z31VbjbLxwVnI0NheYV4Q08Oek5blwsTsOPyPw2QwHZ7W
+	KgrnjHM+RnAAT09YSc2pG0bWbxWec/fs=
+X-Gm-Gg: AZFdTZfik/TaGUnkJmXjTy8asX/IdIhhnKTvRZr5LiHgOJnYXLP4SmQ8YCnoqp7GakI
+	NacmrzSxdE7y5/vWbLNmPxktqOUdUCk0LLQ+wU8Tbfx54CaE1RqmNgtopL38efHfHGyuIK9VXfg
+	wFm5WNnw843BVfx6jeknD8TMs9gxxfoLR495WnXG+ZHZLCZLtt83YguFkFE9c8RIWRiYt63VMJC
+	YuITzvXQ+66M6F68rDPfZ9AwsIIb78vf7GxbfWIf+SVQYXnHJmRFkn6qyc5eMbd1FEUXBcFLRGU
+	KZmtcTX0WL7HReTJU+zFGG8Yd4w9mShl7+jPFInJrH7NJ+Bx7d0zHDooBVgYgUcN8Gv0rFCzIy9
+	lXlmtr6EK9VuNpGLHwjfKfugCP14mkv/z3bW8FmWJCEX48lZNrK5vqDahUzQQUPapzzH4sc0+cV
+	tekkmkQg5SR39pLUactDVbYl4jdLztdfeUHtkHWI4OGAMxaRY=
+X-Received: by 2002:a05:690c:79c:b0:8b4:e2dc:3f18 with SMTP id
+ 00721157ae682-8b659db80c2mr67438557b3.3.1796714658190; Mon, 07 Dec 2026
+ 23:24:18 -0800 (PST)
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -58,45 +105,67 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com> <20261207-haven-arrive-8f07b1223590@spud>
+In-Reply-To: <20261207-haven-arrive-8f07b1223590@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Tue, 8 Dec 2026 18:24:07 +1100
+X-Gm-Features: Aa3M54rR0n5lgsnfDyARISqrTQN3UdKFnIgfo7JCxX3TwBw6WLy0WJdeoLNV5Jg
+Message-ID: <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties schema
+To: Conor Dooley <conor@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Hi Conor,
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> What does "non-localised" mean? That whatever the device reports is
+> accurate, and the populating this means the device does not report
+> accurately?
 
-are available in the Git repository at:
+No, the device here does not report anything at all. This property is
+filled by the bootloader.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/sven/linux.git tags/apple-soc-drivers-7.5
+0 is the default value to mean that the HID device has no specific
+localization ("Not Supported" in the spec [1]), i.e. that the specific
+localization is either unknown or irrelevant.
 
-for you to fetch changes up to 6a2cf965b53f24f37cc94c948eb6bcea1aa3461f:
+In the specific case of Apple hardware, it means that the bootloader
+hasn't been able to determine the localization of the specified
+device, or that the device is not localized.
 
-  soc: apple: rtkit: Add tracekit endpoint (2026-11-13 18:08:35 +0100)
+> I dunno enough about USB HID to know why this is needed, but it is odd
+> to me that something like this has only become required now.
 
-----------------------------------------------------------------
-Apple SoC driver updates for 7.5
+This isn't for USB HID (which can report it at runtime). It is just
+the HID country code according to the USB mapping table [1], which non
+USB HID transports (here Apple DockChannel) use but can't necessarily
+query from the hardware.
 
-- SARTv4 DMA address filter support for M5 SoCs
-- Fixed swapped address and size shifts in the SART driver (which had
-  not impact because they are the same for all currently supported
-  variants).
-- Start the tracekit system endpoint for RTKit-based firmware running on
-  co-processors which is required for e.g. MTP (touchpad/keyboard) or
-  AOP (always on processor, used for e.g. the microphone)
+It is needed now, because for Apple DockChannel HID devices, there's
+no way to find out the localization at runtime, and it must be filled
+in the DT by the bootloader (which Apple does for macOS, too).
 
-Signed-off-by: Sven Peter <sven@kernel.org>
+It's unprefixed in a common hid.yaml schema per Rob and Krzysztof's
+feedback on earlier versions. [2] [3] (in [3], Rob is referring to
+[4]).
 
-----------------------------------------------------------------
-Sasha Finkelstein (1):
-      soc: apple: rtkit: Add tracekit endpoint
+[1] Section 6.2.1 of
+https://www.usb.org/sites/default/files/documents/hid1_11.pdf
+[2] https://lore.kernel.org/all/3b5ac166-17aa-4418-bdb8-c7b9de22b991@kernel=
+.org/
+[3] https://lore.kernel.org/all/20261006160049.GA2406717-robh@kernel.org/
+[4] https://lore.kernel.org/all/20260925121638.9F4B51F000FF@smtp.kernel.org=
+/
 
-Sven Peter (1):
-      soc: apple: Fix swapped paddr and size shift
-
-Yureka Lilian (2):
-      dt-bindings: iommu: apple,sart: Add apple,t6050-sart compatible
-      soc: apple: sart: Add SART4 support
-
- .../devicetree/bindings/iommu/apple,sart.yaml      |  1 +
- drivers/soc/apple/rtkit.c                          |  2 +
- drivers/soc/apple/sart.c                           | 49 +++++++++++++++++++++-
- 3 files changed, 50 insertions(+), 2 deletions(-)
+Thanks,
+Michael
