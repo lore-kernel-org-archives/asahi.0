@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743297;
-	b=Cuvi88edE3TpkTES+G9Ai7GE5T5+Dct8zytHQhkhynXqHTL5j2YAI9eeaAK8JdBi2pRq
-	 sLRq1YILFbMPTxe1cvaOlBhr8mz7n6pir6Cq/nYM5gsClB/cTlYkFqkLqTctzIT4WeZ4N
-	 kD4Pax1csrRApd170ctZFxTwORGmPXdaP0bnzJEJrsiAQeATs3NWUjK1CKhjr9krPVQDM
-	 ShsHO8NBkmhT/JELfHxO2jRG9vIFHpEaVXfN3aKYPMe5wPfZ3PReNiYScpuhf5wxZl5Hi
-	 fSKDwGy53uoOCPzbRGtJBSDwrbnxQ2vTaWa2hutuR5gxyR9NIzw5ZJmaBjIBTtmcqDA==
+	t=1796746260;
+	b=JHusfetTypz5rIYtQCtXZyaXUFjuOa/uJimh7x5jR2sZRqs6IGyaZKUM7r8w9/icN9OL
+	 w6JAJjB8yOt+6nUtjd/J4mnSuf5yDK15SQ5MwriVDPeOlBg0QP/8jBgXnVgVJoESJLdr2
+	 VH3F77PGvO2JeG/1s/8+Qe96dyTkWbv0dYRuwIOt2QV94zlNGXz2xbo0LLt4i2nDvhVck
+	 UlFkhNpManzXAYNQ3gW67CRAQ4VvUMA5I+lshTFIKME+SswU+4kp6VOoahs8iA9GUIcIb
+	 ec1SULs0e4R65B2HywNZR1rCFnbrzsxPlJwWh2y1P9KxMzLtXBitl0Ie+kcp6SUzu/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-	b=WIpMkf7lt1y99oU/ta7bsCNekhplzOxtgjZMkkau+QqNx5qVSTxE+eu8U1ZYjLueMRD0
-	 7mlteUD9a8quVDlJ/R/r76wSMqg6IGsDryK8nj/cPiY5Y/VpEiM1bQVzfsEzW9IusGgb2
-	 B9HB9vSIIQrxjzmOAdvleoKb2KJf0JIigEO5ZqyTD7eppo2qbL6vowXF1qeZ+SpZDnrxD
-	 Ltu/e0+SgCiQsXa6Kxw+QvwQzEK7V/IpfgCFIrJMlbAvE1UIW4hprxcmM3IYcDDVgz0h4
-	 AdltPryAyIpXD8/ZrhHLQi/7A22X5mpoiyvmbzgt6sjQFn43JSrLLJXOOYUw3zDPm+Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Inox2cICgl0cX2Uv8iRAJJz1e7vNLHeUZGYMOIEVkbY=;
+	b=fKnjLfTU+COwUBi8ccYqmi2EHYu8eU91DzgKp5HxfJ0ID5cWLtRHkQW5h261bgd9CNWT
+	 sh3+cDtQU2unGlsgNOlTdBtXdQdg7pXp9MoUF+Epy92zZZp5zEfLjkz3sectQBfOzdJ0L
+	 +GrlLhx08GUI7aCyKrMPwy/Ptrc3lFKv2u3Q5jhj5sUlGgkZqE+ZBha202ZL/LE87sV3a
+	 Qr8OLvTFCz2YwiPLP6dM0rTViu/SCX0e92N9YCVM3SD12VpYYKMOY4kwOO2LKyWPBntTH
+	 1Y6OQdneVLUiAQ9gmwuvkcoF+8+pTnW54EgbslWSLHY0fN2Q5LeEKmtrkfCRe1zrc+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=In3nircg;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+wldqb3;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139A9606A333
-	for <asahi@lists.linux.dev>; Tue,  8 Dec 2026 15:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139A9606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998E1606A333
+	for <asahi@lists.linux.dev>; Tue,  8 Dec 2026 16:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998E1606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=In3nircg
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so2367198a91.2
-        for <asahi@lists.linux.dev>; Tue, 08 Dec 2026 07:21:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+wldqb3
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-385c497bf94so5212136eec.1
+        for <asahi@lists.linux.dev>; Tue, 08 Dec 2026 08:10:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743295; x=1797348095; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-        b=In3nircggA82GAExw1bp2l8yBJhztoGn/7qBYYn4Qc1KQObIIQKtSAWHrbh0ub9BRr
-         630j0FAJyMEuUTQoXJhzppg6MlMJ/YlUVNUSxi5fG0BwoO4MIY5zeWwFfDwVtj+DuUUA
-         uP4/S0/K5sDYO1McJlmcAT9tpgiOzwtB0cDKv4yxZZw5qQrjAGLJa0oJa5prww+k4sUp
-         tH3gzB3KBuMigATUvdkrlngbnGJF0ggUddECZBNH5hfs8nlDvTsBJj/k5TR179qBDjgW
-         8foN7cdgf5paeSOk4m37EnX+tNPe6yOhmXt6FM2Tx+OREIftx7J4Pa/TPozn3PzZ45WF
-         /b0w==
+        d=gmail.com; s=20260707; t=1796746259; x=1797351059; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Inox2cICgl0cX2Uv8iRAJJz1e7vNLHeUZGYMOIEVkbY=;
+        b=y+wldqb38AWq2MVHgvVCQ6+clKeZor6YRO+UNT6Gp/5fdelexZuaSHfyGnDl22K78/
+         DNI1f5V9d84wYd9s8luqhIwejqGSDrAuC8MKTX7Q3RVl56psNP8MN3xAb1SyHwhUxiuT
+         +Fs4YPBObSWPUsJKF1jgfsydQE2meil6EeigOHSJmCAGSS3G2UfnBjQQeYhCk9x1WpN9
+         TemtfbreqFmsVGSmPLIeyDvWJQ0CMCAowDMGkgVW4dAtkF/95uXGxcHMFgjhekBLDXGW
+         oJdb2OxjuoSDf1G3FwykIi9qthsIWR1tmJPXtWdxNn7XFz6EsCo1FfiTuDT4TRKpjTg4
+         R53w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743295; x=1797348095;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-        b=voVqA94qZRezKHdsFOZYPB//9ewnAmf1zgP/rGnd7PwvtjgDAAmt4MNTSYf5i6oENr
-         moj+tLFX42yEj18FS7kTT2O1Z6A6hhhqV2AtTaFu4psyP5Z6olVW2XkXh/g+rkN+DJnj
-         LCof+iP+zkZIx76TKmqZBotFr/L/bZ4ssFrCY+GRy5ZmZ0oDzMGsfrjUfcacwA7k7fuz
-         O/YjTBIk53Y049gKpCCBNa8Bk0/kF9KsULcrrOYYfSsX9sr+m8efwmmOpgEZtUAxhNFb
-         ID1F3m3ldGMDBf1zHxYWD5fIlZXQDbFx5Qwc14hkPhy204LlErBSBk8CHxr8Kf0K8dmm
-         44Kw==
-X-Forwarded-Encrypted: i=1; AL+hErGhdoR5ii/e9lwaKgPLkIwiRA51WOvILDVXlyBsKqVw/CYrOZ8xmI+JmVDgK0S93Q94Wb5RAw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHhEWc0TE/nokpV2Jks/8ZYbRm239m/LFCuJxPZ7Zh5B0heJY3S
-	i1na5/Y6/cDU0OWQGFtSPJHIbHpE+oR8nxVIuhWt5cVlfjGbHxlBN5U4
-X-Gm-Gg: AZFdTZdkut3nM7Mtt8B/AzbNYnThL6/wEDso80UYaWfYRg76tkfbfqRy0NcU1oykYSI
-	EMIcLejeLLQGeaa52gdBGXj9+lRzeHN0nntSTxr7Dql20CgqttwZobC0Y3keJAnCgrBp9F+d8/K
-	J9JAJGxEj5EF8VE63Xg3NI74JUZk1h/Zy8SFOAoSerFXsEFox0zZvnCx9eO7UJ0OMaUpnnQXgKu
-	LCmIQnOtwSzOzSB7zI2SmKQkts6n1G7+69Usuvbh2YORZVFR3q9B7s4K3k9kdBwe3JhbluE8UFk
-	8qKMe2gxdV/+jWhMCrC0Nj3QH1sUep1I1oF77FdmT+zL3TcBd6ctdNn5NMjZdIgEMaFGKlsxi+p
-	GFlVNJ/geCE2HAroPbEf6jVU7iWG0iKdNrym7XRT4QIQ28u3IQV/yF0XXbrdv08vkWcaKbpk4Jx
-	YAFvNZ1qFIaHy0YMKkWJheMurPZMOVbaktgtp0qjOMv2EciIjGEtScuaPvhNl4eJ70vvGSTBTYg
-	z8HvVIJMXr+q5XEterl5A9jRJnOkF+djpuSM6SzELcGP3rPcb4tXGfgLF04Vne9JG5zt2mbiEEc
-	nxm6WcK7hUXCY9FAeb3tWRn7sYU6AtE=
-X-Received: by 2002:a17:90b:2ec8:b0:3a4:9dd7:296f with SMTP id 98e67ed59e1d1-3b5e063977fmr10859053a91.40.1796743295246;
-        Tue, 08 Dec 2026 07:21:35 -0800 (PST)
-Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.21.34
+        d=1e100.net; s=20260707; t=1796746259; x=1797351059;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Inox2cICgl0cX2Uv8iRAJJz1e7vNLHeUZGYMOIEVkbY=;
+        b=wjIfu5JwhUPtgbaCHqeS4/Lrp5FxMsfr/2q1pH4vnt7NeJ9xobUKKTdf77HFwVRFoA
+         r0vE+agFhL81lnmZI1XwV0fRYlHlhT2Pw3bKVJdtNOZ1Q3djccLQ2W5sxnmd8+0t6j7G
+         GGKaX/CLwPi9ROQjDaYfRqyxAM9KFWnQE2AoklLvdz+taA7wjQ41amgscjZ6DsCsDGzl
+         WIFESdh6HmWgLtADWmWv847mgSyT71cnlB0274glf+ek/DAMZf/22uV2N36sCU0AzWno
+         tiWd4HiQEiwQoy8VBfWbW1/ninKCxxRmfYdjPXU2JwcUWtVrjzV/+cKIHExkIdrCortt
+         MxoA==
+X-Forwarded-Encrypted: i=1; AL+hErEeUr2GQuMkYIKvS8xBQRUYlaIRY1M/7QfqWdxuf3d2Jw97aT2EWPI+zphwKi5Lv4SezMpCXQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9bPYqTN03+M9AMGS5I/L4VrsVyeUfQ/+qVMAhZTsVzD0h6goiM
+	rmOsA919qUdvr+6mi8GR0cWNumw7X/b1ZNb+Nx2FjJGzVrt2ZsHYKfw=
+X-Gm-Gg: AZFdTZfRKbBZAXr1CMiyyMecB4iW4y+WidLm0qLJm46tozuWoeqSUNJeOO0TnxXxFbK
+	X0avBFYb8l5Nx33kTG7o6iXcDk42kSQ58MUJxOWNyclvLBMv1PRYJT+86AVL7qrVDoUdD8kQwAc
+	kCQNN1f1I5zFQ1TSt3iSJhTMZd57TR5bBCY1yfPujYd9Pq1CCc0Jf5MotTVMhYa83yhQ/ubH/HE
+	PTpSqnLS3ol+vO8vjGeMIloyKQOMVBPScDU1L2JbgG6dLh4LmfO3a/kCN05+O83D8fTpS/Fb3Wb
+	WbGG92G6NsWLmELzB8ionPtmiD6RhKexAZTjJCcyCG9t+9IOHDER4mjPMzwaDJBI2ZjcS1a3KhH
+	XYKnZPSFmI365s2LBB3M7Ut8dBZ2pIQehzfd0ksRCnslAUqIyw8X652QJpwZdrx96O2SK2I7OkH
+	mLGWeB2UoYieloPBPqlxRbVVXHz/IsGoY2H+MVsTBvWPCNQe0FLN/LgBWfVcHP/+ulAij9XwMYa
+	xOgjgUsV7Qqci1l35/wIufl67tgqV3cE898yoMTpWFENr/Gn2++XE5WodLzze2JVVFtfPg8+FMy
+	bp/lxOvXK9J0YhfgeonRsf0Q0bwiYGz7WmrwGOeGbBM1STA5gKj93i6K93k3nnY+tZxYS1Iv8Yb
+	IcBRjpa3rX2pg2B0pUpfK2yv3U4+YmYkRoyqDXMan
+X-Received: by 2002:a05:7301:279f:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-387521de23amr14873273eec.30.1796746258379;
+        Tue, 08 Dec 2026 08:10:58 -0800 (PST)
+Received: from localhost.localdomain ([186.158.238.108])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm56757916eec.4.2026.12.08.08.10.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:21:34 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Frank Li <Frank.Li@kernel.org>,
+        Tue, 08 Dec 2026 08:10:57 -0800 (PST)
+From: =?UTF-8?q?Nicol=C3=A1s=20Antinori?= <nico.antinori.7@gmail.com>
+To: Miguel Ojeda <ojeda@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: =?UTF-8?q?Nicol=C3=A1s=20Antinori?= <nico.antinori.7@gmail.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	k@chaosmail.tech,
 	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v5 04/30] dmaengine: apple-admac: use dmaengine BH callback
-Date: Tue,  8 Dec 2026 07:19:21 -0800
-Message-ID: <757440f127678a0434fcacc3fa35c590a34b3186.1796741956.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796741955.git.allen.lkml@gmail.com>
-References: <cover.1796741955.git.allen.lkml@gmail.com>
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org
+Subject: [RFC PATCH 0/2] add platform device registration abstractions
+Date: Tue,  8 Dec 2026 13:09:22 -0300
+Message-ID: <cover.1796745115.git.nico.antinori.7@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -106,81 +111,91 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the per-channel tasklet with the shared dmaengine BH helper.
-The handler continues to run in softirq context while dmaengine owns
-the common scheduling and teardown mechanism.
+Hello!
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
----
- drivers/dma/apple-admac.c | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+This patch series implements a safe abstraction for platform device
+registration (with `platform_device_register_full()`), following the
+`Registration` pattern used elsewhere where dropping the guard
+unregisters the device.
 
-diff --git a/drivers/dma/apple-admac.c b/drivers/dma/apple-admac.c
-index 9a1c79c12268c..4a4ba4a3e7fee 100644
---- a/drivers/dma/apple-admac.c
-+++ b/drivers/dma/apple-admac.c
-@@ -97,7 +97,6 @@ struct admac_chan {
- 	unsigned int no;
- 	struct admac_data *host;
- 	struct dma_chan chan;
--	struct tasklet_struct tasklet;
- 
- 	u32 carveout;
- 
-@@ -530,10 +529,7 @@ static int admac_terminate_all(struct dma_chan *chan)
- 		list_add_tail(&adchan->current_tx->node, &adchan->to_free);
- 		adchan->current_tx = NULL;
- 	}
--	/*
--	 * Descriptors can only be freed after the tasklet
--	 * has been killed (in admac_synchronize).
--	 */
-+	/* Descriptors are released once the BH is flushed in admac_synchronize */
- 	list_splice_tail_init(&adchan->submitted, &adchan->to_free);
- 	list_splice_tail_init(&adchan->issued, &adchan->to_free);
- 	spin_unlock_irqrestore(&adchan->lock, flags);
-@@ -552,7 +548,7 @@ static void admac_synchronize(struct dma_chan *chan)
- 	list_splice_tail_init(&adchan->to_free, &head);
- 	spin_unlock_irqrestore(&adchan->lock, flags);
- 
--	tasklet_kill(&adchan->tasklet);
-+	dmaengine_kill_bh(&adchan->chan);
- 
- 	list_for_each_entry_safe(adtx, _adtx, &head, node) {
- 		list_del(&adtx->node);
-@@ -671,7 +667,7 @@ static void admac_handle_status_desc_done(struct admac_data *ad, int channo)
- 		tx->reclaimed_pos %= 2 * tx->buf_len;
- 
- 		admac_cyclic_write_desc(ad, channo, tx);
--		tasklet_schedule(&adchan->tasklet);
-+		dmaengine_schedule_bh(&adchan->chan);
- 	}
- 	spin_unlock_irqrestore(&adchan->lock, flags);
- }
-@@ -721,9 +717,9 @@ static irqreturn_t admac_interrupt(int irq, void *devid)
- 	return IRQ_HANDLED;
- }
- 
--static void admac_chan_tasklet(struct tasklet_struct *t)
-+static void admac_chan_bh(struct dma_chan *chan)
- {
--	struct admac_chan *adchan = from_tasklet(adchan, t, tasklet);
-+	struct admac_chan *adchan = to_admac_chan(chan);
- 	struct admac_tx *adtx;
- 	struct dmaengine_desc_callback cb;
- 	struct dmaengine_result tx_result;
-@@ -909,7 +905,7 @@ static int admac_probe(struct platform_device *pdev)
- 		INIT_LIST_HEAD(&adchan->issued);
- 		INIT_LIST_HEAD(&adchan->to_free);
- 		list_add_tail(&adchan->chan.device_node, &dma->channels);
--		tasklet_setup(&adchan->tasklet, admac_chan_tasklet);
-+		dmaengine_init_bh(&adchan->chan, admac_chan_bh);
- 	}
- 
- 	err = reset_control_reset(ad->rstc);
--- 
-2.43.0
+This would be used by the Asahi Linux AOP (at the moment downstream)
+driver [1] to register subdevices. The series consists of two patches:
+
+1. Implementation of the registration interface.
+
+I tried to keep the interface as minimal as possible, implementing only
+the elements needed by the AOP driver. There are a few design choices
+that may need review:
+
+- `DeviceHierarchy` trait: Indicates via the type system whether the
+  device we are trying to register is a `Root` or `Child` device. I
+  believe doing things this way has some advantages:
+
+  - It is made explicit in the code whether the device we are
+    registering is a child or root.
+
+  - Requires a parent when registering a `Child` device via
+    `PlatformDeviceInfo::new()`, using the type system to avoid
+    registering a child device without declaring a parent.
+
+  - This would allow expanding the implementation to use `Devres` (as
+    done in pwm [2] and cpufreq [3]) along with manually handled
+    `Registration` structs if needed and using the type system to
+    require a `Bound` device. For example:
+
+    pub fn try_new_full_foreign_owned(
+        pdev_info: PlatformDeviceInfo<'_, Child<'_, device::Bound>>,
+    ) -> Result<()> {
+        let parent_dev = pdev_info.parent;
+        let registration = Self::try_new_full(pdev_info)?;
+        devres::register(parent_dev, registration, GFP_KERNEL)
+    }
+
+  - `Copy + 'static` bound on `PlatformDeviceInfo::set_data()`: Chosen
+    to keep the interface safe and because those bounds are sufficient
+    for AOP's current use case.
+    When creating a new device with `platform_device_register_full()`,
+    the C code makes a `kmemdup()` of the data passed to `set_data()`. I
+    ask for `Copy` to avoid structs that, for example contain a `KBox`,
+    and `'static` to avoid structs that contain borrowed data that may
+    outlive the platform device registration.
+
+That being said:
+
+- Is the `DeviceHierarchy` trait an overkill? would asking for a
+  `parent: Option<...>` be enough?
+- Are `Root` and `Child` the right names?
+
+2. `platform_data` accessor for `platform::Device`.
+
+Adds `platform::Device::platform_data::<T>()` to retrieve device data
+without using raw bindings directly. It is `unsafe` (the caller must
+guarantee that the data is `T` or is null) and is used by AOP subdevice
+drivers [3][4].
+
+The implementation was tested with a mock module and devices an in the
+Asahi tree as well with a M3 MBP. I will reply to this message with the
+code of the mock module and the logs to keep the cover letter concise.
+
+Regards,
+Nicolás
+
+[1] https://github.com/AsahiLinux/linux/blob/201be96df5654336bdcbe1da2103f193d7a0b940/drivers/soc/apple/aop.rs#L686-L700
+[2] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/rust/kernel/pwm.rs#n684
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/rust/kernel/cpufreq.rs#n1075
+[4] https://github.com/AsahiLinux/linux/blob/201be96df5654336bdcbe1da2103f193d7a0b940/drivers/iio/common/aop_sensors/aop_als.rs#L124
+[5] https://github.com/AsahiLinux/linux/blob/201be96df5654336bdcbe1da2103f193d7a0b940/drivers/iio/common/aop_sensors/aop_las.rs#L51
+
+Nicolás Antinori (2):
+  rust: platform: add device registration abstraction
+  rust: platform: add platform_data method to `Device`
+
+ rust/kernel/platform.rs | 215 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 213 insertions(+), 2 deletions(-)
+
+--
+2.47.3
 
