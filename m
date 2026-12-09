@@ -1,102 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796820627;
-	b=PDKcH2MNrEHZRA0SJUyEITNGnxgdVrO5Q1aBagwYmxzKDjiedW793k3NkOQuYfP9meS0
-	 euOuVyNU7fiuN2Na6bEGGw1acUILJgRcsDC/SGs87WX6a45a7lcIvZaYYnvfR4IdEBNYD
-	 91kN2Cn/dqFfstALt5lScIJ41KdO8b8I46wuNH9DDQukKlobOnVg92an2ss9GsMKkK2fL
-	 8GKaGDUsfcBaQW0X5vm6mwv1Nbl/9zODbdUYm62Je+Z64wvk4BwkvH1dCIIkwnWWKtDjP
-	 7FxCa6TqICgupd+a12BKS1VrJugxLYC03bmAAvkYLZ/IyAwDipZsiDguU1N21SSBgOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820627;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-	b=AAVQ9rAc23b95UPe12r0PeF+KhZu9CYxsW5lluJBb0BsYh+QkRxYCHC6BC4BFbUmu5vo
-	 Sb5daSxrwwhOH0rBtpuz2qyIIrbCpuw8r1n4Usns1BFnidHsN2SD0pJZmonHoFZ+Bt/ks
-	 DrU981uCThw0mXhLZ4j2JbsDr0woNb4ekFP7d7mZhgRbyK5REmclJPs7EtAjiEOI2ashM
-	 d2R7BHDAG58H4gl+Snsq4RxVluGPHwl4o8eekaNTQtrnWjkVaByXUb4bCgLSoTaOhTvYu
-	 E3QSEAaVY12rRrYdCoLNVCIKDDP/uQ6wy3OMmGcbcZuBjRyw7Id1vf7kiOb11NLlIGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCvN2siJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.81.229.115
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796831991;
+	b=Tw0OqAzNpEcDP2WwLkM7xOdWXUoYhHT8KdJvnllGg3t9GEnDl36qpOg1xuTf/LBEihYt
+	 +6phVibk5LAi9zx+iYPQVuDjcbgy16OkFr74Rt6osubD5ehPX9fAy6avQEc4TLczMR5M9
+	 0eGRpfkrL8zV+GhV8jUpL9+DpSkp5a7NbimjDjeypTsjJFghxqxUHd7wShG3NibcRNUBn
+	 UsirU2WkKl6xOXf97nEjbMIj+LF81H6+MnfxtzXFsnv37rM68r0d7RYLRZLfMM5dzp2ZD
+	 wXTrKnzkFfQdxR3CZ8pRiCQLu8+dkPnPzO0PT2KQBpOr9ivXaD9s+q2Dz0Fw7mmgq2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831991;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To;
+	bh=OyRtTWkeXv8NCvDV++tLZGF8BQ3N4h2lDuZ6JG7X8UM=;
+	b=A2gNxheHMevKnWkO38EnocOhdQbPHqsnNiZkjRMyeW+3GM9wC6efavfOWi7ZDFno7z5P
+	 knt5iF0ly57O2EwF/R+Lsq7nW5XItv0fbU1n+PPiphE+WsarZ+Nw8TzsqndeI59d7Uf6r
+	 I6V4C/gQ7nLFtujGUNMqIryrRahCsF8jWPMa9E5UlI6EnGJ8+2hFtyn8ouYRxq3azXvAK
+	 wJs83z5C5lESoZqEI7DArnozvSIeVox/AzpYSWY+ja852yE0RgejkwRyFG0csfYhkX1nb
+	 aDFbE9S++DpqLeELp39vv58mQ2AnQV7j0krImIk8STjlS/tSxbZAXeAvNxib572O+nw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chaosmail.tech;
+	spf=pass smtp.mailfrom=chaosmail.tech;
+	dkim=pass header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=dpNjQRzj;
+	arc=none smtp.remote-ip=77.81.229.115
+Received: from chaosmail.tech (chaosmail.tech [77.81.229.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BEF606A6A0
-	for <asahi@lists.linux.dev>; Wed,  9 Dec 2026 12:50:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BEF606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8EC606A32F
+	for <asahi@lists.linux.dev>; Wed,  9 Dec 2026 15:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8EC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chaosmail.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chaosmail.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCvN2siJ
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b724a664ebso8223757b3.2
-        for <asahi@lists.linux.dev>; Wed, 09 Dec 2026 04:50:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796820625; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EUZDLw0ata0coY/L8YQEOw6AHOK7IWnyKyF+DIC7WSMG1cOA0zNcypqZDKuCqiTzQX
-         DiYndk/YHyhi0Hpw0R34R4s3NnO1WAupAf6slCZHbBJDzcLmalOq1CC1iNbwMi3OTHQ+
-         2BDBajr7KNd3OVBTe/Y7Efz+QwC9nE1BRwSsUbb55NF1U3jFt8AJczNnGSq4XVmQl+NG
-         pwlHHPMERfDRknc4WfKx4QYZUajbxmeMde4GfHBFc1OmVk3u02y1e9E6TKoRKulNSjgY
-         zfzrvuDauB7YQkDcSuc78EtXmsrDLyvZRUhXh3DegwUHIE1Ll8Yny1WiF0F2+zvVWTTi
-         4oNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        fh=X18Uw3RxiI1ZHjXUAjjzOLuum04Y+bNhpqYliiIZXY8=;
-        b=EgmBNJw62s9nq50QnN8O/OrqLhykuH9jfZ82EPfCmb+cVxqoQKJkw1PQ1+Zl5/IngC
-         7N68up0AZh9lmNY8UqEYhLoxlpIXGxa3m719heDsr4o9+gWPC65YJukUIc4rgF1s0QzV
-         3/IQe6z1O/OhsqKFZw2koKdDtyZ6Bg0iqDrm5rUbO2eNSIjh7lEuQHchq3jSjgr6MKmb
-         wSgVwGNUytdu6itanfghufDxG4BTXgKnymmG3H+BMI+0NyuFMgatgPuO5lcct4k2yWIi
-         aJ7iJGcg2dqo5gIppgB2wd460M5ytGssYGweCy4+L9MDua1Pnir42jZTQkoDsFqah6rT
-         LmeA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820625; x=1797425425; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        b=QCvN2siJ6BQDZ4wGmOR78QZHOhVN8hTkq7DWVIErCAm/3wFmVTXYDmfQCugHC54Wfd
-         EZi4R9sgvJdIcbqAoHhwqDzz3s+ZIgjwcBQ8dPaAM8imumRtJReSy9Jo+rr4FhldrHmU
-         ioS40DCkzzP9AYyjQRllkLlWHjiJaWErelmR5F1DP6WFtwgszZ+PPTlZxnO6+IueTV/K
-         KXGwPUzXpNmHcg3YIcp+k53Qmqd46o6Mu1KoE541yoAqV2r8jdtgdwE6Nj6PNAUfAK5l
-         Uy/283jB94a42DhUTIwTskGgBFqBJFDpsT1HAXD8h78NCukzWoR9QU0Y7iKWX9GyRUUt
-         icfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820625; x=1797425425;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        b=04GgLR6mzixMWPEtLiEDAkXhOmF/mAEbitu+6BohNfp5zY3ZV6tFz/b4oNmo0YgrF7
-         tn0fY9xsBFPqs0vVmi8kvlC1aYvdyt/kKUWVTeu9g94xND2geR3utJdDsKo9uY5bl+T2
-         h5XEOoiOxDaEXemsO/5QzQljq5bG5UpmVmMIAl392IV0Wcbnz/egFQxHmHjUpQwlvRRX
-         a26JOG0IiGHeidECr8D84yUvNJASQ0ipHA3QjDxNCrmQuPKjJSw0uQFmrem13BQ+SrbE
-         SqDxHMSATgeSkXb61V5PnsLKSo3Yo+lRUmGe4pkB3WHaJ1Lq3zlRUx6coh4H2NMjxB8L
-         ttdA==
-X-Forwarded-Encrypted: i=1; AL+hErEGdLhVOSekAzdx8A+jHNPPn5auSC65qeaQhmAXbghRowo/BQJa/TK7rZ13qxKRc7CUZK2NAA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Jfv2et9LcIx08cuc5zrgKaQc8+Plghz82rXNItYk1zLYvRfbt
-	75Svab4YRKRysLMr60GnYC2eSNLMgAQa61pYtLJsvyKnhcfX2Je06I213A+vSg8/ZAQtxV2oSfn
-	14hZnuBOm9oUCprhhCN5HKiEUQLBiAvE=
-X-Gm-Gg: AZFdTZfzyOJPoT4/3cVgA8pz2gzR5kRd0xJy0vu4v5VY7s50c5yfY3HBj6hQq8br5y5
-	BpwVTnBTtHUrz4+c6wsHrYA61djhmKEQpR9MozXybgKtLbL1fOb1aLkkqISTproR5i/blpN5qZX
-	J3bH0gdR+9xN1ndUTmUR+Q/wAQz0WOin1XluMypajnNVoNSGvN0/yrTjVop3gMTF7V7vgLDWxQ2
-	uEOgsRkisuGVGRQpnlefWmg2SPpYiRuSSHLobox79w8ZMgAULqIGn0/5K9vMVGY/3/y7lvpfnF8
-	WTqhphgTL/mblLerXUBN4axzX4UctiUmYb5jiWQDUP/iXcdRgz961ELBZEmnBolKnyOknXXgQl7
-	GVZyerXhP5IcV44IG382/IsPbA/mZ6X0eCp8RWFYumkmeZl1C0jV9+rJYKAdu3MutgQcwjFyBma
-	vPHAR/IWUeUeA7xCiA3U4PuT/OjheY3qciX52/oEmEeiWAylrE9PB67mV9uS7UptGbpockZEWDd
-	eGFakveBxF0zO8=
-X-Received: by 2002:a05:690c:c50d:b0:8a9:e801:231c with SMTP id
- 00721157ae682-8b735a55821mr8169117b3.20.1796820625450; Wed, 09 Dec 2026
- 04:50:25 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=dpNjQRzj
+Received: by chaosmail.tech (Postfix) id E6E501C4CA3;
+	Wed, 09 Dec 2026 15:59:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
+	s=mail; t=1796831980;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OyRtTWkeXv8NCvDV++tLZGF8BQ3N4h2lDuZ6JG7X8UM=;
+	b=dpNjQRzjLRMxu82wSQmK+UPWDHrXF2TGMtQCdVOCCdmTLonbr9p8hgi+TD8E6XZnlmvqKi
+	7q1v2kR+TZfs4Usy/jzYyR6vqYPj5HLHZfz5W91/N6lKbzLZm8pgE1PFz/zoDfFJuGhOBn
+	Tew7N5duYqU+c71biJTZWU3ER3Yvh4E=
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -106,52 +56,55 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
- <20261207-untrimmed-justice-525cc8fe8bed@spud> <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
- <20261208-endorse-bazooka-046a83f79a0b@spud>
-In-Reply-To: <20261208-endorse-bazooka-046a83f79a0b@spud>
-From: Michael Reeves <michael.reeves077@gmail.com>
-Date: Wed, 9 Dec 2026 23:50:14 +1100
-X-Gm-Features: Aa3M54qm0yJiOdqSzbxrd4o7rZZ5MSXn1k442XBuY6On01KjREOYhSP34dLKQ_0
-Message-ID: <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
-Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
-To: Conor Dooley <conor@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
+From: Sasha Finkelstein <k@chaosmail.tech>
+In-Reply-To: <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
+Date: Wed, 9 Dec 2026 16:59:29 +0100
+Cc: =?utf-8?Q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>,
+ Miguel Ojeda <ojeda@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ Alice Ryhl <aliceryhl@google.com>,
+ Andreas Hindborg <a.hindborg@kernel.org>,
+ Benno Lossin <lossin@kernel.org>,
+ =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Boqun Feng <boqun@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Trevor Gross <tmgross@umich.edu>,
+ asahi@lists.linux.dev,
+ linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org
 Content-Transfer-Encoding: quoted-printable
+Message-Id: <4FB8EE79-0D4E-4760-9F8C-FEB6C7C869D7@chaosmail.tech>
+References: <cover.1796745115.git.nico.antinori.7@gmail.com>
+ <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
 
-Hi Conor, Krzysztof and Rob,
+On Dec 8, 2026, at 19:10, Danilo Krummrich <dakr@kernel.org> wrote:
+>=20
+> On Tue Dec 8, 2026 at 5:09 PM CET, Nicol=C3=A1s Antinori wrote:
+>> This patch series implements a safe abstraction for platform device
+>> registration (with `platform_device_register_full()`), following the
+>> `Registration` pattern used elsewhere where dropping the guard
+>> unregisters the device.
+>>=20
+>> This would be used by the Asahi Linux AOP (at the moment downstream)
+>> driver [1] to register subdevices. The series consists of two =
+patches:
+>=20
+> Is there an RFC of this driver? What does it do? Why does it need to =
+register
+> platform devices? Can't this use auxiliary or mfd?
 
-On Wed, Dec 9, 2026 at 7:28=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
-e:
-> > Their current lineup pairs less performant SoCs with the "cheap"
-> > (non-STM) trackpad and more performant SoCs with the haptic (STM)
-> > trackpad for business reasons, but this is just a heuristic and not
-> > reliable enough, as a discussed by me with Krzysztof [1] and Yureka
-> > with Rob [2].
->
-> Yeah, I figured it was going to be something like that.
->
-> This patch seems fine, but I would like the country code default moved
-> in here I think.
+In addition to what Janne said in a sibling message, the firmware on the
+device advertises or withdraws subdevice endpoints once it is running,
+making it a kind of one-off bus. The exact set of endpoints also differs
+between different machines with this ip block.
 
-In v5 and all previous versions, it used to be in here. It was then
-moved because a "HID country code" could apply to any device, not just
-this.
+As for the RFC, there are currently not enough abstractions, the drivers
+call raw bindings all over the place, and so I did not see a reason to
+send it. This series is a step on the path to getting it into an
+upstreamable shape.
 
-As I noted in my reply on Patch 1 [1], Rob and Krzysztof previously
-indicated to me that the country code may be better suited to a
-generic schema.  Could you please discuss amongst yourselves and let
-me know which is preferred for v7?
-
-[1] https://lore.kernel.org/asahi/20261207-b4-apple-mtp-keyboard-v6-0-5981a=
-5a9700d@gmail.com/T/#mb42ee4fc79beaa9aa176248407d4418929212402
-
-Thanks,
-Michael
