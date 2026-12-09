@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903794;
-	b=H2qjAD52nlkmSVRcCXdLDXvE1t9BzSjVG3bBmml+x2MFVK4yDMlqr8sBuq+hdo7G8mKz
-	 CwNM/E9lJLa2OvnNiT/1fMZ26I4gYe+kv7kkIWAK757zjNUKhZVy8zBz4lM44xsKmHJrv
-	 0Kmc7FUJCkOM0z0mkkcnlQxCWNYnRcnW/QZD8sXPyyX5O4wpLD6+S/95Ao1tER3nJj7g4
-	 FCGCxuUboK8zJlxC7kPt26E+RFLrT1RE1Xqogv+/tm/x/lmmPTDq9oQNOHJfTKPsmr0uv
-	 Cbl+6a1g0zmapc2AWpdW6zu5oOLy9zB7PHeLN3EAhIV+TKglw+l0iUTTvZxlInDkrgw==
+	t=1796907117;
+	b=QjsAApq3LWlJLsgCq0C51Qc+woYBJoxVLcqlG6XlodXq+YjYEwd+3SoLbokuFr2R835W
+	 m7QaYnHs7L2t8O3s5z5Sw1gR4Zf0X1qDFc8speu4zPt//rEJZZMvxFBVasQ/WD/Us1yK4
+	 TJuyPS0jqAF4lWL6QR+ZC1vmFoDmQS0hA7Wwjqzgh0kMsKCHqMSKsmqBaAL2kTV/yOX1G
+	 MBJ4b3a8CUtiaxpgOGh+WW33z9Uqq6mYa0+WksM6JKgjqlAWGi0tFzSw6I/IXxdFqUz8Q
+	 Hjc6yofTWaXc/kx695tmfWcBvM2Y8qcaMKfjh2ScWIksQ+bzLxNlP81eowMNH6nxo6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903794;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=TWtlvr4zDjoTBAf3EFdYAElBaIUumvPClnRxh8mCNaA=;
-	b=xkPXYjzdFPb2fzv6+Ztxa7GVQoiFPPGyYR5TuYOHoISC55BSqa8SZugeOoIuscTQ9arJ
-	 ++iOxXbQLR/OYAqqFaV2yfkymdFTM3cvoJYcEoBHLl1QODYKvB0Pn8OPIyliSEMyhlE+C
-	 DFw+jgOpfD+93VJJ8tpruvoKiOXQ8qW4zA7m4Q4nXEmDQ8THRYKs9E4+PGBx4yHSE7PKq
-	 RvnOQ7k0mEFfMn+pePSO9KaumeezqLu0WTNkIsu4pJFI5ozr5HjQv/K6Bs/vpaGYSpu/n
-	 KpbH515V80jA9mFFbi2B2Ody+/QgzYRToVz2eckBFK+GTaOFrAzGoVXY37Mv2gZ3Mpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907117;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=9mWstDsklxRUFoFvlziTVKfqZFbKOpV+tQpDp45RYTc=;
+	b=eV+XH41PPuv3/SQXYLDhr6hFzbrJs32tGlCC5yV4FHWt/iI2UfHGN8j7CO+5CWrEaele
+	 dfO0p669NE+n+bBETjw3WRs+gwIWrQSP9D7myJz1dcGXFzWt3gHqbD4iKAbbK1NVvoxyd
+	 EHgMO9jMNPhjYXZMDeo94IQ6OxfGn65hSwU1sGMda5Htf0odbEPMqLqSD2bm8X6smTnvX
+	 nKUsi1BCjJWs9gy/FAp1XXp1stVB1zAuPSg3EImmCBq+3dl/25jq+AS/ZAi2o4dipjgTt
+	 pIgag+qAb/25XUZrL0ddznmBSxGnpb3bzYQo25rQozJw3uj0+3AI7Ao7QrwL/jDRcaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=d+EtJiBP;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUA4SfRy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00417606A327
-	for <asahi@lists.linux.dev>; Thu, 10 Dec 2026 11:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00417606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53A9606A31D;
+	Thu, 10 Dec 2026 12:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=d+EtJiBP
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70758e825;
-	Thu, 10 Dec 2026 19:56:30 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: ulfh@kernel.org
-Cc: sven@kernel.org,
-	j@jannau.net,
-	neal@gompa.dev,
-	florian.fainelli@broadcom.com,
-	ray.jui@broadcom.com,
-	scott.branden@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	duje@dujemihanovic.xyz,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org
-Subject: [PATCH 3/3] pmdomain: marvell: Unregister the PXA1908 provider on removal
-Date: Thu, 10 Dec 2026 19:56:20 +0800
-Message-Id: <20261210115620.123676-4-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
-References: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUA4SfRy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8A71F00936;
+	Thu, 10 Dec 2026 12:51:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796907116;
+	bh=9mWstDsklxRUFoFvlziTVKfqZFbKOpV+tQpDp45RYTc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=FUA4SfRyuEK8RgRf/a/8iSD1jfGKSdpIQsqkaG+otVxCgIZ2KGw13eQeGEPf2J8QD
+	 HIaVZFU3HgZZY01nCy+Bb9rZWletJnFdOagFHGddrige/qyW8oadUWEaP6YWhKg1T+
+	 a2wg6E61l5gfX8d3CfGXOK834VDCWWW5X1Lcf81S5GubZFgq6iQOUYCF7zctt4FbJY
+	 WqcZM4d6LGYwDGIWoFZiUduhZQCOPWQUP8/1eO6a7Lei93A3a4UlypNNM4xQTJbLjv
+	 yrJXrns5L+4+aUntMKBlTLfdfP4a8mroG2OIWFEJwTu24nYAKnDBugZkPUWV71LqaZ
+	 FI2sBcqdcIxbA==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, David Lin <CTLIN0@nuvoton.com>, 
+ Lars-Peter Clausen <lars@metafoo.de>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Peter Rosin <peda@lysator.liu.se>, 
+ =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ patches@opensource.cirrus.com, asahi@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, mehmet.fide@screeningeagle.com
+In-Reply-To: <20261203124733.2101884-1-mehmet.fide@gmail.com>
+References: <20261203124733.2101884-1-mehmet.fide@gmail.com>
+Subject: Re: [PATCH 0/7] ASoC: nau8810: add MCLK support
+Message-Id: <179685795975.65207.16241233831612629975.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:12:39 +0000
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -65,76 +67,66 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fcfe8c303a2kunm8cd6c27a8084c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTk8dVkNNHkpKHUlNS00aSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=d+EtJiBP5Z3S3mHDtFPAj8zv3Co/rfmZtxwkut6mTk1aQt+/NehcTpjhphJCw/3gnOOX8jYIvCciYuA0jn5tRtO0sCVUCtXNj9lNhdEwPENsqHRrmO8KeCfvKpxs2YGryT2pl4MgWe0IMMRR/7wD8xjTWGAzLe9JYZYzvmqsvUM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=TWtlvr4zDjoTBAf3EFdYAElBaIUumvPClnRxh8mCNaA=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2037; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=9Y+/jxxAsiVT830cnp/hoAzEMx2swbU4Vw+DeX7W6+g=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlFqSbMJgIbwmLPeDVo6ntuS69J7F0yTzG01JLv64/+
+ dLpkvmvjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExE4yfD/7wprmdXK3TJZv11
+ 0vNK3BUYp2ZonSy6z/B95DyN9jsv6xgZtkv+jJxhJHyue1bA4og5+Vzrj2zdIHbTxajaac5Jtf8
+ RLAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The provider keeps a pointer into the auxiliary device's managed data
-and prevents pm_genpd_remove() from removing the domains. Delete the
-provider before tearing down the domains. Also unwind initialized
-domains when provider registration fails and clear their initialization
-flags after removal.
+On Thu, 03 Dec 2026 13:47:26 +0100, Mehmet Fide wrote:
+> ASoC: nau8810: add MCLK support
+> 
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> 
+> The NAU8810 needs an internal master clock of 256 * fs, which the driver
+> can only divide from MCLK. With 25 MHz from the AM62 AUDIO_EXT_REFCLK1,
+> 48 kHz and 44.1 kHz both play at 48.8 kHz.
+> 
+> [...]
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
+Applied to
 
-Fixes: 6f51a04551d1 ("pmdomain: marvell: Add PXA1908 power domains")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- .../pmdomain/marvell/pxa1908-power-controller.c  | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-diff --git a/drivers/pmdomain/marvell/pxa1908-power-controller.c b/drivers/pmdomain/marvell/pxa1908-power-controller.c
-index a156541803d8..d35e595f90c6 100644
---- a/drivers/pmdomain/marvell/pxa1908-power-controller.c
-+++ b/drivers/pmdomain/marvell/pxa1908-power-controller.c
-@@ -191,7 +191,7 @@ static struct pxa1908_pd domains[NR_DOMAINS] = {
- 	},
- };
- 
--static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
-+static void pxa1908_pd_remove_domains(struct auxiliary_device *auxdev)
- {
- 	struct pxa1908_pd *pd;
- 	int ret;
-@@ -209,9 +209,17 @@ static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
- 		if (ret)
- 			dev_err(&auxdev->dev, "failed to remove domain '%s': %d\n",
- 				pd->genpd.name, ret);
-+		else
-+			pd->initialized = false;
- 	}
- }
- 
-+static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
-+{
-+	of_genpd_del_provider(auxdev->dev.parent->of_node);
-+	pxa1908_pd_remove_domains(auxdev);
-+}
-+
- static int
- pxa1908_pd_init(struct pxa1908_pd_ctrl *ctrl, int id, struct device *dev)
- {
-@@ -279,10 +287,12 @@ pxa1908_pd_probe(struct auxiliary_device *auxdev, const struct auxiliary_device_
- 			goto err;
- 	}
- 
--	return of_genpd_add_provider_onecell(dev->parent->of_node, &ctrl->onecell_data);
-+	ret = of_genpd_add_provider_onecell(dev->parent->of_node, &ctrl->onecell_data);
-+	if (!ret)
-+		return 0;
- 
- err:
--	pxa1908_pd_remove(auxdev);
-+	pxa1908_pd_remove_domains(auxdev);
- 	return ret;
- }
- 
+Thanks!
+
+[1/7] ASoC: dt-bindings: nau8810: Add MCLK clock
+      https://git.kernel.org/broonie/sound/c/39fc148050c7
+[2/7] ASoC: nau8810: move nau8810_set_sysclk()
+      https://git.kernel.org/broonie/sound/c/76f1de02af57
+[3/7] ASoC: nau8810: set NAU8810_REFIMP_80K only once
+      https://git.kernel.org/broonie/sound/c/2e8f24a2cce8
+[4/7] ASoC: nau8810: Lower debug print priority
+      https://git.kernel.org/broonie/sound/c/0febc36bdb9f
+[5/7] ASoC: nau8810: Do not configure the PLL if freq_out is zero
+      https://git.kernel.org/broonie/sound/c/28f9d67a08a8
+[6/7] ASoC: nau8810: Don't reconfigure PLL to the same values
+      https://git.kernel.org/broonie/sound/c/2835f9b62e91
+[7/7] ASoC: nau8810: add MCLK support
+      https://git.kernel.org/broonie/sound/c/04618f0ed2b1
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
