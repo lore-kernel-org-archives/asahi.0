@@ -1,129 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767270;
-	b=vzbqLT/sVrwXu7Wvg59R5xh4J01RqKO5oHOfAQmmSayQJARbg5qhbHygMogoQeJyHV11
-	 arC3Aq8RnRp6wnPyra5+FQ7KUjxBaJJGZq5lmZiO7iagRfLQYOgjNNkNhDr4M4kEND9w2
-	 d1YzNIWxK0R5hFJqhOkvRF29wgFCDe6mUxHQ10sofd8Q+9Gx36Ht0gRRLCqkPgR++Osa9
-	 NyHtthg9ca0k9p2r0C4v5d1Qmu5YvaABRxhm4S9oMJ+zDMUFXJ1sbt1fkT9cwNCOqPPJ8
-	 /K7EH5E5yXkSm+A5pehnseyepGtn+B9sFWXZuS324rnPDwYtcqFTTk8i8IXIPOXaZ3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767270;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=;
-	b=2SWFYrV4Q8Z6iP6c7hpSW8aiWdaaD1AN6UUIvDkqKv3VwetXkc4Vfj0VcVaIPkKopzPv
-	 v9sUR3OpLmr5CL4ol5+CZkLbw/gMJ8b07K1/PP7WfbToDYd3wYOSjcSy6oaKFQoezNDNS
-	 CKp/m2VgWsjStreJDzp458MeKMJIgWKpK5Y3DKIspVUMXT97n+UG7wLBzO2Z7IY4b3vRi
-	 0R5Fn9of1IujAEAahlfGdy+oWMJFN/qnNLgwWQBIArBFRqG0iLWejhUwpnpTfnkShW5iF
-	 7oy8e5I6Dr6m+ywGoMvRytOK8S9SJzSn6huL1/Wy8uQVnw3HdjXTa95cdgnrmGFDJWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	arc=none smtp.remote-ip=103.168.172.151
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796788216;
+	b=nmyqnM3kpLuMTJ2SFaGuRSX1itVMV/st2Ij1A33oFivBV1ma9N0toRiO5JKVvQ7S3Vf1
+	 bAcyn9em7YxG1G9jt4ZJkv6WU0uEINe/Tj2UcfrtWsnBBH6cmmlnP6mfscHYfituUD/JG
+	 e4y/1r7BaOoF91Xgj1r24OIUQ+HPcVPOiaTNm5OcCHt781XWgiTOIF1C9B5xFDOFybYcM
+	 rG+q+dSg54nOtAFxgf/+ng2V9jpnCh+1F5NV92UM03aXcFXl2Sz/w/QBxHa0ZJJQfeLSw
+	 hSR6NqM2i6M5S3QEVOvqlStj/dxh0sm2j60sezkH5U9usXVfN7fUtI9cWXs5p9za7+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788216;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WdV8ibcOxDS2xRqqFqxqi5pJmR0bxstfycXiTwi461c=;
+	b=OtzcabhwX8H0qC2B+i3t5/m47/B0Vm6ktL2qN3H0di4MJAXsxXLR4hD0iwXPQAbaI7Mr
+	 Vj+RVDZ+RMQVHAIOE/8muthx8JB6QwxZo7XSWCTOGfVpJMrnIWm26WPfMulac8+kEUFx2
+	 ipxQ8MTKWmCWoWrbjb1xY4s83mlDroqXdqBV18mpFY7MvbdPG151EPEIwqKpUlOTNheP5
+	 wFq3jOl+PmbHY6DqtAjR8xEcm8KIbtD2Sg5sdMaN6a5fuWtA5zl8uChrlcUNtCim7KIbq
+	 hl30HfF1yQ/gtNtJFBLpENUdxAhyREhT6ChillVZo9e986uBK9Zl8uDKb9lMogVwByw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpAS077e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA76606A31D;
+	Wed,  9 Dec 2026 03:50:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpAS077e
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796788216;
+	b=pZAjxDMem9buCO8MR/VfCH70OiGJ4H80w7bSAmciqnzFh6wfLPUyNnQZdTYzD3UYMmWm
+	 YlOxdlgera1E9XrOS3oX3EiyBR8BzRCtLxzG2C5MuuGqzgEEY4Su3gh1yZqvm5ogBN22y
+	 /8/Bx6kkgTxGMUaJsE+03waGB9YIlCTH/HhNp0qropBKLe7igC20klSYsPuvSVzUcU5F8
+	 K3JZiJ4vCiGvQqqRLLefGbitexlSpGTi79zxNrMyX9tgZ3q9nfoGRx0oGoSDfV0cgMgLB
+	 QUOvLOCCs0Dam2pkD3Jc/2zb7ad+X2kE1FHgyNk7c/J9XEgFtOrqnB+Tc4IwPB23k5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796788216;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WdV8ibcOxDS2xRqqFqxqi5pJmR0bxstfycXiTwi461c=;
+	b=riK8UsHSNrmSMOga/yKOwjMh+SEtltCtWYnCpjxY7F+qlsB+Y8xBMQCT512cQ9LqqWDn
+	 iBL8upbh8NKwgIKNMjP6/lOMhgnhUObJ2i3bu/fZhl5WXUj0inZgwatVNes2F2Iss16hm
+	 2qEWi7cELQ2X2RK9KPkioeLz9/3LHskgjtlkHdOlac1HeSKwGvSonutXE7rxc+snba6JB
+	 qHAU7NdxwFkJZY244KzANTh6cEOG/eLAik0BGEIetUkrWZRlmNcsd2t/teAVSS/UR5Hs6
+	 z6ob15s0CTf8k+WPlp/J1R+/Zehko2twJPD3c+XWWbQu7ZTLW9D4b4Ay4/JhxzNG40Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D06606A31D
-	for <asahi@lists.linux.dev>; Tue,  8 Dec 2026 22:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D06606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3C35EEC0464
-	for <asahi@lists.linux.dev>; Tue,  8 Dec 2026 17:01:03 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 17:01:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796767263;
-	 x=1796853663; bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=; b=
-	rO/XJQ0HbQdM3yLj8zg0p4zktfAwIvgwzF4SzVlyPjwZ7dCyTe6wBcrkKO1C+A7Y
-	a9Any2wcZGwDInfYA3N2yw0Y4JQzg8fzFbyo6of4cqxVFpqtBXYmfTCB+Bvo31Fq
-	QjTJ9CfCLOUcM1IR6pEe6duIQCGLwCKW8uod8a1ihIp8viGSGTFChhpqjzARjnXT
-	yz3rYztcCJDjsDvqMFweJN5dmFB1RUtAQ+MawWSfzXggC0quQptqk81KemihrGjF
-	oq03UG+F6aVh8ccP9jVSkZAG4z3j3rUBIN8P1WHv/p4gTgErHVv9tCaPRVhi350O
-	FtB+6gLuvhPa5fAtuh0qEw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796767263; x=
-	1796853663; bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=; b=f
-	zn178b66bY1XxMRRk090FTkIWWKN4lDKXkpVV4ujzThzrNhUqhhFcb2DsLvW/wH1
-	kldtrE2IP0zhmQv2/AYpXWDNJ3ch0XIBzf+qAQzOSLTkAHtuiGzVdFoDz/PY29d6
-	MXaPUvt+luAN07HyRbkSob09YaDOms9ECMVV63QC/tH9Hp7uHWrr1uyaoVr3hiXC
-	iozYwQYYeef5FWGL9aBUHafNcU8FzjyP1nHp1W8vjFdoScSVKcXjHotQo0RYDwAW
-	jFTdDK0Ckziw3fFrO7vu/gSXJOjmbMG1f2AnDMpR2PI4HBQwQ83SllkQpWFXcrrZ
-	ccJ3f7SbXKujtxiTWBmSg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796767263; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PGFzYWhpQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm2:rsa-sha256:tidn/XZqBSZmqRMNEGk1qpUrLiwnEbuTw4yRw3EDqEQM/fC
-	M0gcxGTOsxqfoxUIPtMAoD9DDO+9NL129styB3YF4Dp+8WD/Bojgb+kIzvD34MVI
-	YygyQXg7Vz+tZIXojyuLOaYKRdxiBCxSkLa90TjOz8Y5YaJcBGXgiMbsGceI/wUE
-	VMPOYeoLqYKFjQuHklDcAeH58rz/dZUCMJuIYua+6x4xPGWLK+6Ngfa2MXa7ngA2
-	GuGWeMlzDiefRHPosFJGi9RbyNJ9YWinBpNaE6PdPqjnBA3RhhjZzUiDVDvTqZIq
-	P/UK/AqhGoG3Bl8PFrwwUpQpIkQZB0DxzseYgpg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:RrRWzlBJ7DjaiEKHzr1GSfVrOewrEM4C/QciwIKTtXg=:SUFXlGt7+FqDSLD6uYMW3zpobmsNPY6sQQqC+obn/t0=;
-X-ME-Sender: <xms:Hn4YazTCnLSapD2CB1lvZy_6gY7wznFXY0ynIWoXZUId2hYGz1_RQw>
-    <xme:Hn4Ya_dAz_8x-118HtFtuzvQotCSbzRAuxWgPjp2WmxwQU2W1IgmuCVlUtkexw4YD
-    AZQLexdVaTsisyLlOSxVPyxzypenCODoNEsofgInODmar1_3MTACSUm>
-X-ME-Received: <xmr:Hn4Ya_dFEEKQ__36b_NjDUNAvCmP0Myibye_z2v5I1gzD9CQw8mRG9eXFggggdwtIN1uwonFAj5enIsSHqiBNwekTr4HfT4wKg>
-X-ME-Proxy-Cause: dmFkZTGETxZGktXBvm/JCDB2tp7dtXDsPt9OfSeS2BHuRCEp3vJcohutHcH7kt4n4VnA2z
-    GK/83W7mBdhdYxvbwEOU/phYHI5vXwiQQVMU0QsnNLqMgUCKsVR1RLNMkHEXnMcMpu7S+C
-    6uYtQvjiVnP6/jomOmW1ijzPlpU6XyNh1Qdj/6Ux3vtgRhkgX1jbfp+4+JcvGLVrgyX1SS
-    ppcZGzRZ5MArNmTtkhUjUE30Nt8CfW25uM+tHmIbLneTlMOh+B7gaB/snJDTsfF25b3DBH
-    g3FHswB09GyBs9B804ePo+fVnqrhRUK4KoUJ7NXlCGY3LtGckszp2p0LqMDFRD8+FY4IFR
-    aIkAxz+UVY9bMVeuLGnUqBMr0Hx/Prd8ulCbevzVKQTwRqBY8aqqDBbuSknfL/UHfjKDIC
-    EPAWmkBcsUt96LhhsX5xNSkko+NQzFcQs6qVphcQZKcKbD4v9vmHj0ZV8zU5cYtRgVykBd
-    KDb/X5AVS9+tw4JIoVqb+I9xD+Zhgq2YbKhdP/xZOIuU0gyvYSZxIUcbqt2XQ1VHFoFwHa
-    hAI7hDeaSW+ZotqYeuWy0BXdBkZtysJubIXmWO2dSYPhpvbllQtrRj1qSot7bMgYSZpXy/
-    qLC+mReErPciNfyp3U1zq6UGRtdAKTWbqt38LCT0efpcNUIp3Et1GA1LE7DA
-X-ME-Proxy: <xmx:Hn4Ya99Ppg6Bs1NZOhuEFKsqs2PeicpP6XMAzDotgnfQQ9s7NWlfXw>
-    <xmx:Hn4Ya3N7xfYXTyx7nAUlwviv3eL9V0Lwwvd1WxOcTKY9AWwDKEjZlg>
-    <xmx:Hn4YazV5HWlNEzh7ihn3c9YhN0OnIHtbbDem9WfjM-cH42tSPMPL9Q>
-    <xmx:Hn4Ya_j4BIvrjvNXGSQ_tKcCC1VPfLxI9UPV5ACkTByVLoYAm8dHzQ>
-    <xmx:H34YaxBU4hXp9vDh2QT8NleMG13yeaJycStOD53dEK8W4SoqFuN3Birs>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 17:01:01 -0500 (EST)
-Date: Tue, 8 Dec 2026 23:00:59 +0100
-From: Janne Grunau <j@jannau.net>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Gary Guo <gary@garyguo.net>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>, k@chaosmail.tech,
-	asahi@lists.linux.dev, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
-Message-ID: <20261208220059.GC998229@robin.jannau.net>
-References: <cover.1796745115.git.nico.antinori.7@gmail.com>
- <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id A217E1F0092B;
+	Wed,  9 Dec 2026 03:50:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796788216;
+	bh=WdV8ibcOxDS2xRqqFqxqi5pJmR0bxstfycXiTwi461c=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YpAS077eOcraV8ZFqDrLwi3n7IZq/ztkFtjHKq+AOAvfzluEbFnBhxcGLxxEvdssJ
+	 a5xmMlEGbRl+g9ephH59m9m4qVcey+b3yCzGQfMlxDsrjeQMA0ZwLz7dOFtEQJTytb
+	 u61XI0sQI28q7bBe3UuqcqHTVskt0uDiViWPoEoxtmkvxy26XTCAvhzAavjHUXAn/h
+	 pRVgsdczrkmxld7LU+Rpuz1fBZoHpycjmeIKgruvGxOmjXCHNmyz5sbbbuZPSgJTZv
+	 LNj1jlh/0xTq2H77Rq8eOMkdQ/xmVNjYHhSRcpOE1m8w5UayNbRbgOJW5g/b0zkb1N
+	 yyuEcOzdHDB1A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 02C24516D9;
+	Wed,  9 Dec 2026 03:50:15 +0000 (UTC)
+From: Myria Sarvay via B4 Relay <devnull+myrialsarvay.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 14:50:13 +1100
+Subject: [PATCH] arm64: dts: apple: t8112-j473: Add wlan/bt PCIe device
+ nodes
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -133,47 +83,95 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-m2-mac-mini-wifi-v1-1-6a2e0c0e7783@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Nyw6CMBBFf4XM2hHa+ORXDIsyDDLGAnaKmhD+3
+ SouT3LuuTMoB2GFMpsh8FNUhj6B2WRAneuvjNIkBlvYg7HFCb1F7wi99IIvaQWNseddTeeCbAt
+ pNgZu5f1LXqqVdapvTPHb+RuBH1P6iqsGtVNGGryXWGZOXSe5G8c7ow6UNxGP2z1Uy/IBclRdt
+ K4AAAA=
+X-Change-ID: 20261208-m2-mac-mini-wifi-11294bc90c2f
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Myria Sarvay <myrialsarvay@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1590;
+ i=myrialsarvay@gmail.com; h=from:subject:message-id;
+ bh=O6nyZgs6d0LQYMlUARYenIDZI5mvogk0GTtflfa/KBU=;
+ b=owJ4nJvAy8zAJRbk4iixYu2/l4yn1ZIYsiXOf915Wz9woVlamfyFb1++3NzPca7yn0z7jz2Wl
+ Sb/4pM/ce/sKGVhEONikBVTZNE3TdOezNZwqXSZ6xaYOaxMIEMYuDgFYCJGixkZplZ5+TxY0BJr
+ 4pX7kevQjrw8g67SshmrDKylnXlY20+fY2S4Yp+1sqBpGcOa7s233DVfWv1XOiflIXEl7Iiv8B+
+ bW+0sACzaSko=
+X-Developer-Key: i=myrialsarvay@gmail.com; a=openpgp;
+ fpr=2F35662B930680D275A645B452444118A8ADFEE9
+X-Endpoint-Received: by B4 Relay for myrialsarvay@gmail.com/default with
+ auth_id=1027
+X-Original-From: Myria Sarvay <myrialsarvay@gmail.com>
+Reply-To: myrialsarvay@gmail.com
 
-On Tue, Dec 08, 2026 at 07:10:01PM +0100, Danilo Krummrich wrote:
-> On Tue Dec 8, 2026 at 5:09 PM CET, Nicolás Antinori wrote:
-> > This patch series implements a safe abstraction for platform device
-> > registration (with `platform_device_register_full()`), following the
-> > `Registration` pattern used elsewhere where dropping the guard
-> > unregisters the device.
-> >
-> > This would be used by the Asahi Linux AOP (at the moment downstream)
-> > driver [1] to register subdevices. The series consists of two patches:
-> 
-> Is there an RFC of this driver? What does it do? Why does it need to register
-> platform devices? Can't this use auxiliary or mfd?
+From: Janne Grunau <j@jannau.net>
 
-The driver hasn't been posted yet. It is co-processor with several
-attached sensors (lid angle, ambient light, gyro, accelerometer) and in
-control of the microphone array. It uses a mailbox and Apple's RtKit
-framework and communicates via mailbox registers and shared memory with
-the main processor (drivers/soc/apple/{mailbox,rtkit}.c).
+Add the PCIe WIFI and Bluetooth nodes to the M2 Mac Mini devicetree.
 
-The audio device for the microphones together with the complex protocol
-used to communicate with the co-processor makes this a bad fit for mfd.
-There is already a MFD driver for another co-processor on Apple silicon
-platforms (SMC). The MFD maintainer accepted that only reluctantly. The
-protocol and sub devices are simpler in this case.
+Signed-off-by: Janne Grunau <j@jannau.net>
+Co-developed-by: Myria Sarvay <myrialsarvay@gmail.com>
+Signed-off-by: Myria Sarvay <myrialsarvay@gmail.com>
+---
+This wasn't sent earlier, as it uses the BCM7388 wifi card, support for
+which was only added recently.
+---
+ arch/arm64/boot/dts/apple/t8112-j473.dts | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-The audio device is the primary reason why platform devices are
-convenient. Audio samples are transmitted via dma engine connected via
-the standard "dmas" devicetree property.
-The setup of the audio device is platform specific and the audio driver
-uses its compatible to differentiate.
+diff --git a/arch/arm64/boot/dts/apple/t8112-j473.dts b/arch/arm64/boot/dts/apple/t8112-j473.dts
+index 105a9d118980..3c18f686ea9c 100644
+--- a/arch/arm64/boot/dts/apple/t8112-j473.dts
++++ b/arch/arm64/boot/dts/apple/t8112-j473.dts
+@@ -18,7 +18,9 @@ / {
+ 	chassis-type = "desktop";
+ 
+ 	aliases {
++		bluetooth0 = &bluetooth0;
+ 		ethernet0 = &ethernet0;
++		wifi0 = &wifi0;
+ 	};
+ };
+ 
+@@ -48,6 +50,23 @@ &ps_disp0_fe {
+  */
+ &port00 {
+ 	bus-range = <1 1>;
++
++	wifi0: wifi@0,0 {
++		compatible = "pci14e4,4434";
++		reg = <0x10000 0x0 0x0 0x0 0x0>;
++		/* To be filled by the loader */
++		local-mac-address = [00 10 18 00 00 10];
++		apple,antenna-sku = "XX";
++		brcm,board-type = "apple,miyake";
++	};
++
++	bluetooth0: bluetooth@0,1 {
++		compatible = "pci14e4,5f72";
++		reg = <0x10100 0x0 0x0 0x0 0x0>;
++		/* To be filled by the loader */
++		local-bd-address = [00 00 00 00 00 00];
++		brcm,board-type = "apple,miyake";
++	};
+ };
+ 
+ &port01 {
 
-The ambient light sensor needs device specific calibration data which
-ideally is passed via a devicetree property (it currently isn't).
+---
+base-commit: ec881cf8b4bbf8b82d08cd8417e5657ed5bf8ee7
+change-id: 20261208-m2-mac-mini-wifi-11294bc90c2f
 
-The functionality certainly could be implemented via auxiliary but I
-think the devicetree bindings are easier handle if separate
-functionality gets their own device nodes.
+Best regards,
+--  
+Myria Sarvay <myrialsarvay@gmail.com>
 
-Janne
+
