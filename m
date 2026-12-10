@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903791;
-	b=3cqSDYg5+52rUnyJ+GbVxkECi0aw+f9IYzALYUvmvJOIH1VYuc42c3tWD0BRKk+Rejqh
-	 9h2iuvSuP3gUopzMIeIgYj3xjBEQddLYUP+9lIfDFDbJnlHIhLKKL9Libk/16tX0LUUfb
-	 MAfzZFpIjyvjYMiIemE+UY49a2HUV8W9XXDzs6+8EtJCL9kd2klYinlVBy641KPajBM2r
-	 URaMQ4fXOnMHUjH9eEOvWcYDc9gkH7Mmx7m8eR7DvF5/LiirsAB+2dHlDkqyRfrDXx7nH
-	 7GPGNbwYIm66FkmjatdX1JaEXv5gXQnK+vBAp/n59tvZy8HOPbdtnFj3P+5k1HSft3w==
+	t=1796903793;
+	b=yx98c2digP/YuhSs5lJVwrvYus7CF5DFSBDYiC19EEHaZjqWm9e7OevOEh9e5x2eDIsI
+	 MjI2FZ1nxjPVzl1IxBAV+sAb1iJLqA0johaF/m7FySbYy5plGr8uVC/I65IQmxd2KvqW8
+	 0tLZ4xlkEzhaJV9ddjCVdHhKVAXPl6HhZAb/2m4mpTRL1Ze3HG2FK6ias9ksB7mDFTjIp
+	 bF3IgkE6pEEvWsRMkbRFIeSCbvDSj/R4AU/Nd3h96H5/YwCNmLSH4nJ01u2J6W+rOrVxR
+	 KvcWxDeBVh5DsfPRpGfY1E90DLg3s/yvVFtcgfp4BrCrG3Zh/zHKM888OEDJg/2+o1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903793;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=GWlT0/5lT01QIro/vtrc8wwtJ41rrTArg8XI/otXfNY=;
-	b=Al5fjAeqyqXsXTxUCTcHqriOWOFUUGB8ugI+L0PoM7YRmJdxGyEpP/QOTjPut1sP73w4
-	 GqsEKMuZgWsyNq8iz548Bi5JbC9qSMiKvtqzk3Wl5YnaGfMoFxhtRAdHVYE0lcsEh+Cjo
-	 D56zt4yXywcNM4GRpqIrOuoUcTJBw2yMZZIDeWuCYGfxz0DrA8y/S4s4uIKH7NkmigV/n
-	 LLuGr+NwPLIQQBPLGs4+XGLYjlyaLFcN+itU1zCJ+b4/bT5kbIhb+Ah7h45d841hIVCiD
-	 HBb15fctCHFtqXEbR2CwHgbCy8CppX4C19Ctdgl+BKVEpL84fR/gbnmw/9xzG/6/bSw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=6fY//0wSzz2t9b5OYTQmuQoGmIveGdiIlo7RdoyXSMI=;
+	b=oLoJsI2A+NP/DdeoEFZcX/hN1LNVAcmT3MUq46gCG0H+fSy4lKF3AHHY6z+LWNbCtKEv
+	 jpXUNI7fIANzP2yuSsKru8MpExcIVdS0Vqplm5MCbLiT9Cfxzp2usJrYYW31yurikmwXG
+	 /Y1I8VJHUTgopzhJDaRx3kBGheH2SRzv+8/+DXzya4eh9YBhwgOcjw/pK3+tmECJfMVLl
+	 IdJW2sKVA7TG1UsbN3/OQ4Cn9JJ4zp4+mBSYCA29k1qTFk9M1Nn8ylG3TqLzcxRDT7oY7
+	 L8UepHtVG1pXE69Ed5u4rw1OHuE5vsSQRveeI2hV7BGSBt7G44TaJwYzeSrhTlXdZBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=IG8CcgCl;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GpBggr1N;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75415606A32E
-	for <asahi@lists.linux.dev>; Thu, 10 Dec 2026 11:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75415606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8381606A684
+	for <asahi@lists.linux.dev>; Thu, 10 Dec 2026 11:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8381606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=IG8CcgCl
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GpBggr1N
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70758dcf4;
-	Thu, 10 Dec 2026 19:56:26 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70758dd34;
+	Thu, 10 Dec 2026 19:56:28 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 To: ulfh@kernel.org
 Cc: sven@kernel.org,
@@ -50,10 +50,12 @@ Cc: sven@kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-pm@vger.kernel.org,
 	linux-rpi-kernel@lists.infradead.org
-Subject: [PATCH 1/3] pmdomain: apple: Unregister the PMGR power domain on unbind
-Date: Thu, 10 Dec 2026 19:56:18 +0800
-Message-Id: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH 2/3] pmdomain: bcm: Unregister BCM2835 power domains on removal
+Date: Thu, 10 Dec 2026 19:56:19 +0800
+Message-Id: <20261210115620.123676-3-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
+References: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -64,94 +66,93 @@ List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fcfd8ae03a2kunm8cd6c27a8083c
+X-HM-Tid: 0aa25fcfe16403a2kunm8cd6c27a80843
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR5NVhgaTUtNSUweQhlOS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH0oZVkxOShgfT01PHh8dTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=IG8CcgCl2i9b+cV6u7EeyZ6/aQgRIvhfFhqGzGMqEXRvTjKybz8AAajwCfxXzyJNxaBCq+MPrv6Qm8QZt4oSpr5sx1bGERII7tjXOmkGFSSC+xV5Xh5WDnt1Wev4d6dMgCO8CAFrxEehcCnX/jQKAjsNB2Ct+YkN8VN8qwYZp+0=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=GWlT0/5lT01QIro/vtrc8wwtJ41rrTArg8XI/otXfNY=;
+	b=GpBggr1Na9LxL4RcUVP8JUmTdGoWHBDKjXoLmemMnEeoiF8vmZlfQaPmPSC2IFgDS+T+MNIfcWsm+uaLgd9zKpRp0vq0doiELas16o2SjYpgblsmuuk5SMSLrfApcCDUyNfkhd6S+vXnlqHsVEa3ziqDuUp9O51GGTmv+5PZie0=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=6fY//0wSzz2t9b5OYTQmuQoGmIveGdiIlo7RdoyXSMI=;
 	h=date:mime-version:subject:message-id:from;
 
-The OF provider and its domain survive unbind even though the driver
-releases the storage backing both. Install a cleanup action after
-registering the provider so teardown follows the reset controller
-cleanup. Also undo domain initialization if provider registration fails.
+The OF provider refers to the power controller after its managed storage
+is released. Remove the provider on its parent node, then remove
+initialized domains in reverse order so children are detached before
+their parents. Use the same ordering when probe fails.
 
 We found this issue with a static analyzer we are developing to track
 memory objects that escape to kernel frameworks.
 
-Fixes: 6df9d38f9146 ("soc: apple: Add driver for Apple PMGR power state controls")
+Fixes: 670c672608a1 ("soc: bcm: bcm2835-pm: Add support for power domains under a new binding.")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- drivers/pmdomain/apple/pmgr-pwrstate.c | 27 +++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ drivers/pmdomain/bcm/bcm2835-power.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/pmdomain/apple/pmgr-pwrstate.c b/drivers/pmdomain/apple/pmgr-pwrstate.c
-index 1f6c88481152..abb03b3c0b8b 100644
---- a/drivers/pmdomain/apple/pmgr-pwrstate.c
-+++ b/drivers/pmdomain/apple/pmgr-pwrstate.c
-@@ -190,6 +190,14 @@ static int apple_pmgr_reset_xlate(struct reset_controller_dev *rcdev,
- 	return 0;
- }
- 
-+static void apple_pmgr_ps_remove_domain(void *data)
-+{
-+	struct apple_pmgr_ps *ps = data;
-+
-+	of_genpd_del_provider(ps->dev->of_node);
-+	pm_genpd_remove(&ps->genpd);
-+}
-+
- static int apple_pmgr_ps_probe(struct platform_device *pdev)
+diff --git a/drivers/pmdomain/bcm/bcm2835-power.c b/drivers/pmdomain/bcm/bcm2835-power.c
+index 6fd48e34a68d..1e121d1b63b2 100644
+--- a/drivers/pmdomain/bcm/bcm2835-power.c
++++ b/drivers/pmdomain/bcm/bcm2835-power.c
+@@ -501,6 +501,7 @@ bcm2835_init_power_domain(struct bcm2835_power *power,
  {
- 	struct device *dev = &pdev->dev;
-@@ -258,9 +266,14 @@ static int apple_pmgr_ps_probe(struct platform_device *pdev)
- 	ret = of_genpd_add_provider_simple(node, &ps->genpd);
- 	if (ret < 0) {
- 		dev_err(dev, "of_genpd_add_provider_simple failed\n");
-+		pm_genpd_remove(&ps->genpd);
- 		return ret;
- 	}
+ 	struct device *dev = power->dev;
+ 	struct bcm2835_power_domain *dom = &power->domains[pd_xlate_index];
++	int ret;
  
-+	ret = devm_add_action_or_reset(dev, apple_pmgr_ps_remove_domain, ps);
+ 	dom->clk = devm_clk_get_optional(dev->parent, name);
+ 	if (IS_ERR(dom->clk))
+@@ -516,7 +517,9 @@ bcm2835_init_power_domain(struct bcm2835_power *power,
+ 	dom->power = power;
+ 
+ 	/* XXX: on/off at boot? */
+-	pm_genpd_init(&dom->base, NULL, true);
++	ret = pm_genpd_init(&dom->base, NULL, true);
 +	if (ret)
 +		return ret;
+ 
+ 	power->pd_xlate.domains[pd_xlate_index] = &dom->base;
+ 
+@@ -602,6 +605,21 @@ static const char *const power_domain_names[] = {
+ 	[BCM2835_POWER_DOMAIN_HDMI] = "hdmi",
+ };
+ 
++static void bcm2835_power_remove_domains(struct bcm2835_power *power)
++{
++	int i;
 +
- 	of_for_each_phandle(&it, ret, node, "power-domains", "#power-domain-cells", -1) {
- 		struct of_phandle_args parent, child;
++	for (i = power->pd_xlate.num_domains - 1; i >= 0; i--)
++		if (power->pd_xlate.domains[i])
++			pm_genpd_remove(power->pd_xlate.domains[i]);
++}
++
++static void bcm2835_power_remove(struct platform_device *pdev)
++{
++	of_genpd_del_provider(pdev->dev.parent->of_node);
++	bcm2835_power_remove_domains(platform_get_drvdata(pdev));
++}
++
+ static int bcm2835_power_probe(struct platform_device *pdev)
+ {
+ 	struct bcm2835_pm *pm = dev_get_drvdata(pdev->dev.parent);
+@@ -687,17 +705,13 @@ static int bcm2835_power_probe(struct platform_device *pdev)
+ 	return 0;
  
-@@ -272,12 +285,12 @@ static int apple_pmgr_ps_probe(struct platform_device *pdev)
- 
- 		if (ret == -EPROBE_DEFER) {
- 			of_node_put(parent.np);
--			goto err_remove;
-+			return ret;
- 		} else if (ret < 0) {
- 			dev_err(dev, "failed to add to parent domain: %d (%s -> %s)\n",
- 				ret, it.node->name, node->name);
- 			of_node_put(parent.np);
--			goto err_remove;
-+			return ret;
- 		}
- 	}
- 
-@@ -294,15 +307,7 @@ static int apple_pmgr_ps_probe(struct platform_device *pdev)
- 	ps->rcdev.of_reset_n_cells = 0;
- 	ps->rcdev.of_xlate = apple_pmgr_reset_xlate;
- 
--	ret = devm_reset_controller_register(dev, &ps->rcdev);
--	if (ret < 0)
--		goto err_remove;
+ fail:
+-	for (i = 0; i < ARRAY_SIZE(power_domain_names); i++) {
+-		struct generic_pm_domain *dom = &power->domains[i].base;
 -
--	return 0;
--err_remove:
--	of_genpd_del_provider(node);
--	pm_genpd_remove(&ps->genpd);
--	return ret;
-+	return devm_reset_controller_register(dev, &ps->rcdev);
+-		if (dom->name)
+-			pm_genpd_remove(dom);
+-	}
++	bcm2835_power_remove_domains(power);
+ 	return ret;
  }
  
- static const struct of_device_id apple_pmgr_ps_of_match[] = {
+ static struct platform_driver bcm2835_power_driver = {
+ 	.probe		= bcm2835_power_probe,
++	.remove		= bcm2835_power_remove,
+ 	.driver = {
+ 		.name =	"bcm2835-power",
+ 	},
