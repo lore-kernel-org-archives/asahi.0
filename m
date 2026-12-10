@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903793;
-	b=yx98c2digP/YuhSs5lJVwrvYus7CF5DFSBDYiC19EEHaZjqWm9e7OevOEh9e5x2eDIsI
-	 MjI2FZ1nxjPVzl1IxBAV+sAb1iJLqA0johaF/m7FySbYy5plGr8uVC/I65IQmxd2KvqW8
-	 0tLZ4xlkEzhaJV9ddjCVdHhKVAXPl6HhZAb/2m4mpTRL1Ze3HG2FK6ias9ksB7mDFTjIp
-	 bF3IgkE6pEEvWsRMkbRFIeSCbvDSj/R4AU/Nd3h96H5/YwCNmLSH4nJ01u2J6W+rOrVxR
-	 KvcWxDeBVh5DsfPRpGfY1E90DLg3s/yvVFtcgfp4BrCrG3Zh/zHKM888OEDJg/2+o1w==
+	t=1796903794;
+	b=H2qjAD52nlkmSVRcCXdLDXvE1t9BzSjVG3bBmml+x2MFVK4yDMlqr8sBuq+hdo7G8mKz
+	 CwNM/E9lJLa2OvnNiT/1fMZ26I4gYe+kv7kkIWAK757zjNUKhZVy8zBz4lM44xsKmHJrv
+	 0Kmc7FUJCkOM0z0mkkcnlQxCWNYnRcnW/QZD8sXPyyX5O4wpLD6+S/95Ao1tER3nJj7g4
+	 FCGCxuUboK8zJlxC7kPt26E+RFLrT1RE1Xqogv+/tm/x/lmmPTDq9oQNOHJfTKPsmr0uv
+	 Cbl+6a1g0zmapc2AWpdW6zu5oOLy9zB7PHeLN3EAhIV+TKglw+l0iUTTvZxlInDkrgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903794;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=6fY//0wSzz2t9b5OYTQmuQoGmIveGdiIlo7RdoyXSMI=;
-	b=oLoJsI2A+NP/DdeoEFZcX/hN1LNVAcmT3MUq46gCG0H+fSy4lKF3AHHY6z+LWNbCtKEv
-	 jpXUNI7fIANzP2yuSsKru8MpExcIVdS0Vqplm5MCbLiT9Cfxzp2usJrYYW31yurikmwXG
-	 /Y1I8VJHUTgopzhJDaRx3kBGheH2SRzv+8/+DXzya4eh9YBhwgOcjw/pK3+tmECJfMVLl
-	 IdJW2sKVA7TG1UsbN3/OQ4Cn9JJ4zp4+mBSYCA29k1qTFk9M1Nn8ylG3TqLzcxRDT7oY7
-	 L8UepHtVG1pXE69Ed5u4rw1OHuE5vsSQRveeI2hV7BGSBt7G44TaJwYzeSrhTlXdZBA==
+	bh=TWtlvr4zDjoTBAf3EFdYAElBaIUumvPClnRxh8mCNaA=;
+	b=xkPXYjzdFPb2fzv6+Ztxa7GVQoiFPPGyYR5TuYOHoISC55BSqa8SZugeOoIuscTQ9arJ
+	 ++iOxXbQLR/OYAqqFaV2yfkymdFTM3cvoJYcEoBHLl1QODYKvB0Pn8OPIyliSEMyhlE+C
+	 DFw+jgOpfD+93VJJ8tpruvoKiOXQ8qW4zA7m4Q4nXEmDQ8THRYKs9E4+PGBx4yHSE7PKq
+	 RvnOQ7k0mEFfMn+pePSO9KaumeezqLu0WTNkIsu4pJFI5ozr5HjQv/K6Bs/vpaGYSpu/n
+	 KpbH515V80jA9mFFbi2B2Ody+/QgzYRToVz2eckBFK+GTaOFrAzGoVXY37Mv2gZ3Mpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GpBggr1N;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=d+EtJiBP;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8381606A684
-	for <asahi@lists.linux.dev>; Thu, 10 Dec 2026 11:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8381606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00417606A327
+	for <asahi@lists.linux.dev>; Thu, 10 Dec 2026 11:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00417606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GpBggr1N
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=d+EtJiBP
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70758dd34;
-	Thu, 10 Dec 2026 19:56:28 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70758e825;
+	Thu, 10 Dec 2026 19:56:30 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 To: ulfh@kernel.org
 Cc: sven@kernel.org,
@@ -50,9 +50,9 @@ Cc: sven@kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-pm@vger.kernel.org,
 	linux-rpi-kernel@lists.infradead.org
-Subject: [PATCH 2/3] pmdomain: bcm: Unregister BCM2835 power domains on removal
-Date: Thu, 10 Dec 2026 19:56:19 +0800
-Message-Id: <20261210115620.123676-3-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH 3/3] pmdomain: marvell: Unregister the PXA1908 provider on removal
+Date: Thu, 10 Dec 2026 19:56:20 +0800
+Message-Id: <20261210115620.123676-4-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
 References: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
@@ -66,93 +66,75 @@ List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fcfe16403a2kunm8cd6c27a80843
+X-HM-Tid: 0aa25fcfe8c303a2kunm8cd6c27a8084c
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH0oZVkxOShgfT01PHh8dTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTk8dVkNNHkpKHUlNS00aSVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=GpBggr1Na9LxL4RcUVP8JUmTdGoWHBDKjXoLmemMnEeoiF8vmZlfQaPmPSC2IFgDS+T+MNIfcWsm+uaLgd9zKpRp0vq0doiELas16o2SjYpgblsmuuk5SMSLrfApcCDUyNfkhd6S+vXnlqHsVEa3ziqDuUp9O51GGTmv+5PZie0=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=6fY//0wSzz2t9b5OYTQmuQoGmIveGdiIlo7RdoyXSMI=;
+	b=d+EtJiBP5Z3S3mHDtFPAj8zv3Co/rfmZtxwkut6mTk1aQt+/NehcTpjhphJCw/3gnOOX8jYIvCciYuA0jn5tRtO0sCVUCtXNj9lNhdEwPENsqHRrmO8KeCfvKpxs2YGryT2pl4MgWe0IMMRR/7wD8xjTWGAzLe9JYZYzvmqsvUM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=TWtlvr4zDjoTBAf3EFdYAElBaIUumvPClnRxh8mCNaA=;
 	h=date:mime-version:subject:message-id:from;
 
-The OF provider refers to the power controller after its managed storage
-is released. Remove the provider on its parent node, then remove
-initialized domains in reverse order so children are detached before
-their parents. Use the same ordering when probe fails.
+The provider keeps a pointer into the auxiliary device's managed data
+and prevents pm_genpd_remove() from removing the domains. Delete the
+provider before tearing down the domains. Also unwind initialized
+domains when provider registration fails and clear their initialization
+flags after removal.
 
 We found this issue with a static analyzer we are developing to track
 memory objects that escape to kernel frameworks.
 
-Fixes: 670c672608a1 ("soc: bcm: bcm2835-pm: Add support for power domains under a new binding.")
+Fixes: 6f51a04551d1 ("pmdomain: marvell: Add PXA1908 power domains")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- drivers/pmdomain/bcm/bcm2835-power.c | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ .../pmdomain/marvell/pxa1908-power-controller.c  | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pmdomain/bcm/bcm2835-power.c b/drivers/pmdomain/bcm/bcm2835-power.c
-index 6fd48e34a68d..1e121d1b63b2 100644
---- a/drivers/pmdomain/bcm/bcm2835-power.c
-+++ b/drivers/pmdomain/bcm/bcm2835-power.c
-@@ -501,6 +501,7 @@ bcm2835_init_power_domain(struct bcm2835_power *power,
- {
- 	struct device *dev = power->dev;
- 	struct bcm2835_power_domain *dom = &power->domains[pd_xlate_index];
-+	int ret;
- 
- 	dom->clk = devm_clk_get_optional(dev->parent, name);
- 	if (IS_ERR(dom->clk))
-@@ -516,7 +517,9 @@ bcm2835_init_power_domain(struct bcm2835_power *power,
- 	dom->power = power;
- 
- 	/* XXX: on/off at boot? */
--	pm_genpd_init(&dom->base, NULL, true);
-+	ret = pm_genpd_init(&dom->base, NULL, true);
-+	if (ret)
-+		return ret;
- 
- 	power->pd_xlate.domains[pd_xlate_index] = &dom->base;
- 
-@@ -602,6 +605,21 @@ static const char *const power_domain_names[] = {
- 	[BCM2835_POWER_DOMAIN_HDMI] = "hdmi",
+diff --git a/drivers/pmdomain/marvell/pxa1908-power-controller.c b/drivers/pmdomain/marvell/pxa1908-power-controller.c
+index a156541803d8..d35e595f90c6 100644
+--- a/drivers/pmdomain/marvell/pxa1908-power-controller.c
++++ b/drivers/pmdomain/marvell/pxa1908-power-controller.c
+@@ -191,7 +191,7 @@ static struct pxa1908_pd domains[NR_DOMAINS] = {
+ 	},
  };
  
-+static void bcm2835_power_remove_domains(struct bcm2835_power *power)
-+{
-+	int i;
-+
-+	for (i = power->pd_xlate.num_domains - 1; i >= 0; i--)
-+		if (power->pd_xlate.domains[i])
-+			pm_genpd_remove(power->pd_xlate.domains[i]);
-+}
-+
-+static void bcm2835_power_remove(struct platform_device *pdev)
-+{
-+	of_genpd_del_provider(pdev->dev.parent->of_node);
-+	bcm2835_power_remove_domains(platform_get_drvdata(pdev));
-+}
-+
- static int bcm2835_power_probe(struct platform_device *pdev)
+-static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
++static void pxa1908_pd_remove_domains(struct auxiliary_device *auxdev)
  {
- 	struct bcm2835_pm *pm = dev_get_drvdata(pdev->dev.parent);
-@@ -687,17 +705,13 @@ static int bcm2835_power_probe(struct platform_device *pdev)
- 	return 0;
+ 	struct pxa1908_pd *pd;
+ 	int ret;
+@@ -209,9 +209,17 @@ static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
+ 		if (ret)
+ 			dev_err(&auxdev->dev, "failed to remove domain '%s': %d\n",
+ 				pd->genpd.name, ret);
++		else
++			pd->initialized = false;
+ 	}
+ }
  
- fail:
--	for (i = 0; i < ARRAY_SIZE(power_domain_names); i++) {
--		struct generic_pm_domain *dom = &power->domains[i].base;
--
--		if (dom->name)
--			pm_genpd_remove(dom);
--	}
-+	bcm2835_power_remove_domains(power);
++static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
++{
++	of_genpd_del_provider(auxdev->dev.parent->of_node);
++	pxa1908_pd_remove_domains(auxdev);
++}
++
+ static int
+ pxa1908_pd_init(struct pxa1908_pd_ctrl *ctrl, int id, struct device *dev)
+ {
+@@ -279,10 +287,12 @@ pxa1908_pd_probe(struct auxiliary_device *auxdev, const struct auxiliary_device_
+ 			goto err;
+ 	}
+ 
+-	return of_genpd_add_provider_onecell(dev->parent->of_node, &ctrl->onecell_data);
++	ret = of_genpd_add_provider_onecell(dev->parent->of_node, &ctrl->onecell_data);
++	if (!ret)
++		return 0;
+ 
+ err:
+-	pxa1908_pd_remove(auxdev);
++	pxa1908_pd_remove_domains(auxdev);
  	return ret;
  }
  
- static struct platform_driver bcm2835_power_driver = {
- 	.probe		= bcm2835_power_probe,
-+	.remove		= bcm2835_power_remove,
- 	.driver = {
- 		.name =	"bcm2835-power",
- 	},
