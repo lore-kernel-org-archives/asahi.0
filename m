@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.70.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073236;
-	b=4K4u6P/LYx/ZWquqMNPuyJ6hmFbYlx4/JD2b9hWkBDcZ1FpNUut8CTwembcR6X6RcZyB
-	 qdf7OzxYbpZn/KyIbRJV5h7GbunN1bJ3hYcmI3vr1V0JT50EcYfHQMH240H3Ii1ZQVejJ
-	 eGzrwN6FyWFIURhox4pk3dvWJs6RzfGZQ3A4pikbbpX7wbBKDvz8m6uhAR8h85aPUccA/
-	 G5VxNKZzaelEK8SMWCj1Y/pRB6W0RV2SY8TANXpqFy3QadgSAAv9hoVuRNK9vJArrRGm1
-	 umEnf0+RTIURuI7BDDVVzrA0Mw1tcfGsFr1K/9O4s49Xaopo2f91B/BHwijuauCmKhQ==
+	t=1797075405;
+	b=AbUJ2qH5iCAZ7Vn9J64Y1up4PG2ZZO6PsZu9DYuTI0b3cX5WbkTrcOeySnac6NEs4PJy
+	 TKLCrthuTPM9iyXZK03W/XwRyploaLU9fa18W2TrqXpJHQWplhnG3+vq+82tZcsEnjQ3l
+	 0jsCUBEUG/+IHuyMYaaOgUVb0GNOsAaRePFyin/b4oq9bzX1tmSGQJJCahXFut5ToRNUW
+	 faiBk4Hh7ST24kosgUQzbW4FtKuIFear9Gjay1IKna3oXTKhJBKVcHE5cWxWBqnZuHd1h
+	 VP3mLgLeXNDHMCVTg11rXyywG1kpw3OD9hZWVSSehxfbvHaAtq3L2+9K3w5ItKug/Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073236;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=zZYlfQWQ0GI+kCeDX21jm3v63EQZzDDKN/kNltZ31QY=;
-	b=uUA+s/gAMFwxL9K0wc/eWbN6LWMTh1stOrqSag7P/Z7gI9pMr+OZl3xYT+qGAF0yY64K
-	 BI5eE0bfpdi+hEwmuLeXg8rW3kBlGE9SxeH5Vxw20JpmdZ34dxffOYfVxbxxRcMCR+hAM
-	 b070QUpya5tCLCKFcZAsLkllAC65IT9TvPIoM1i2QS1TyylOWnlAT2CYip7nV5qpM7fST
-	 oGcouJ/ReBlEgNaq2LSERjr+1IulKHeiq+FeuJEtPbHcqQ8vUAQ+Re0C9KLDyi0Hhi+aB
-	 D/pW7rbTQ4bNthX49pP08ZGPYyjQBoINvBGfhMfI1cc2G+TrQhEuzpyGSjt5hei7mtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075405;
+	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:Date:
+	 Message-Id:From:To:Cc:In-Reply-To:Subject:References;
+	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
+	b=MxPdX+Z1xqtZ+tW0ygKp/uxdTsEkJaTgHRspeKE83+TMBEe0/u3ioZEzfJ7fefuWgvXH
+	 r36Xft/N5uHSBQlDr9hhJd8dIpIyW/Nwzmcsa+nPqICynC5wC2ZUfov4DGCB+gj5F6Z2w
+	 ZxTogeO0s402xEyILMRSDBQaq0huF1FoxnIJvkTWSuyUjsoNztCPJMp9kaf0vIuyIY8Cp
+	 s8K1ywjxn0VgCCoC1K/Vc0zNWRV5ec2MkdSHYkr68VWHMVutnHs7UL+LeghIBJLSyzaFD
+	 W9IQaTgt3N/81Pzr8kt+LBCCFnugI79MNG2AwNtN4OGBjyXaed3NODyu182hrSWdDpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=aurorasilicon.org;
-	spf=pass smtp.mailfrom=aurorasilicon.org;
-	dkim=pass header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=dxCZLHry;
-	arc=none smtp.remote-ip=57.103.70.28
-Received: from outbound.mr.icloud.com (mr-2006e-snip4-5.eps.apple.com [57.103.70.28])
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE;
+	arc=none smtp.remote-ip=195.121.94.168
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF2A606A329
-	for <asahi@lists.linux.dev>; Sat, 12 Dec 2026 11:00:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDF2A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aurorasilicon.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aurorasilicon.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80678606A31A
+	for <asahi@lists.linux.dev>; Sat, 12 Dec 2026 11:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80678606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=dxCZLHry
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPS id 65B8718002A7;
-	Sat, 12 Dec 2026 11:00:31 +0000 (UTC)
-X-ICL-RepId: 01a269e9-5db3-731a-ab28-3281cfb22de2
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org; s=sig1; t=1797073235; x=1828609235; bh=zZYlfQWQ0GI+kCeDX21jm3v63EQZzDDKN/kNltZ31QY=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=dxCZLHryhb7f3oOMk4foqVQhs/rpr8QC/4i7bKZYlFG5A22c4Vodljmf1zTTW3ZxjUtRXCHqe+BZmhUYFGp6l9ThsyNPj/f9K+ZpLU2KvuPM7FlOppN0ltOt47EI+w02Kq9EQ6bwuVQhSDiSeG+Ao9LL78b4tM97+lJ+Ug6bMc8rJJ8j2R2yR4ByxzRURpmgXGRzHdw2VVM86b0zj06qZkVG8WMGDdOZk3IjCA9O68JCetoCPnwmX/SR8xFRwjhzXZh6yqD3U2EbWsxXT8ZnZPr6+nx7pL/85M4S5Hzf1L7yFQQDwazSOV7H3INPEHP8jXeIRlQIir9X1XuFwKA42g==
-mail-alias-created-date: 1786334582283
-Received: from [100.86.161.70] (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPSA id 7673118002AE;
-	Sat, 12 Dec 2026 11:00:28 +0000 (UTC)
-From: Ryan Murray <ryan@aurorasilicon.org>
-Date: Sat, 12 Dec 2026 22:00:12 +1100
-Subject: [PATCH 9/9] arm64: dts: apple: t8142: Add the CS42L84 headphone
- codec on M5 laptops
+	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE
+X-KPN-MessageId: 499ab7db-f620-11f1-b8d4-005056aba152
+Received: from smtp.kpnmail.nl (unknown [10.31.155.38])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 499ab7db-f620-11f1-b8d4-005056aba152;
+	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=subject:to:from:message-id:date;
+	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
+	b=fLlzwJnENB2ENYLjVFukoljGaKA7TB3zwSzDzR5wMjy0F/ODvIaLdwGPhVUGpQ6XcWULWGIG9p/av
+	 KqJKzBHaddt3Fvgc1dlsL2aGeB2EBDJrrWCsdQNgNWz/cMOxVheTc81ucyJHydlOT9/my4igO/MpIt
+	 1N7J0aCUPUUydDm+Yda3TZ3xdF62l78GB3Tq6laBTe5WWXvcsF411i1LiGh2gQJAZGQAUodD4SvL2P
+	 ZKNzJVuWCcn7BW/joM4m7tfS/GGSzii/BpjNB5A//bvBPJjz0o2uIvsf0RwxVADMLBlU68IjO7+kQQ
+	 fNzSgBSzjseZ+3G53ezH4dSCMimt34w==
+X-KPN-MID: 33|wOUkdA/gLX4AYGFk+KLh78erN7C5VL0RqcHSkUy91Ga+oNrhlW5Awg/9kbepu+A
+ GvKNuW+e/ungHeU8oEW/mukt1ZH72n78MdH82Ur/SIG0=
+X-KPN-VerifiedSender: Yes
+X-CMASSUN: 33|swCGSzsAKmxTT5FPrGcB0pHlWVVCBzHDJYQ1ldvpBiMaCZQgJr6Jk+yUIPUs7mp
+ 0AHDyvpnHzDlPWZQ21XHrzA==
+Received: from bloch.sibelius.xs4all.nl (80-61-163-207.fixed.kpn.net [80.61.163.207])
+	by smtp.xs4all.nl (Halon) with ESMTPSA
+	id 4921a289-f620-11f1-bf29-005056abf0db;
+	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
+Date: Sat, 12 Dec 2026 12:36:35 +0100
+Message-Id: <87v74yg27w.fsf@bloch.sibelius.xs4all.nl>
+From: Mark Kettenis <mark.kettenis@xs4all.nl>
+To: Ryan Murray <ryan@aurorasilicon.org>
+Cc: sven@kernel.org, j@jannau.net, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, neal@gompa.dev,
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dj@aurorasilicon.org, ryan@aurorasilicon.org
+In-Reply-To:
+	<20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
+	(message from Ryan Murray on Sat, 12 Dec 2026 22:00:07 +1100)
+Subject: Re: [PATCH 4/9] arm64: dts: apple: Describe the full UART0 window on
+ T8140 and T8142
+References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org> <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -57,98 +79,55 @@ List-Subscribe: <mailto:asahi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-9-54315d7a72ec@aurorasilicon.org>
-References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
-In-Reply-To: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Neal Gompa <neal@gompa.dev>, asahi@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dj@aurorasilicon.org, 
- Ryan Murray <ryan@aurorasilicon.org>
-X-Mailer: b4 0.16.0
-X-Proofpoint-ORIG-GUID: JjDoOyOaHKDVmrVaXTxxI-eKOqTE_sXq
-X-Proofpoint-GUID: JjDoOyOaHKDVmrVaXTxxI-eKOqTE_sXq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX/EOH+lC9StRt
- JXSGldFGruyTu8Og8unf4NEYxTtOaIt3Q37b29M95crsIazPNPE1pFOkycokRyAQlit07gwjFjd
- ez84Rr9M2sNSpYRpqRa2RBsigOzRfsVzwjyndgQoDWdGtjvrc/h7icc50HdYoz0ZL2R1uSCOgjm
- SFGT1c8PgZS2Sut4qluojwW2E1QWx1AiPTEQ4e9DA1H3JhVgKbNo7fa5trjG7Dhu3fZyhVa1KRk
- rPRzCGW1cvWmL//AlkztYtnueM8MLNHCSfyQuquUmN8MLNZr6/HQWZnSrWYZDmDbl6+WIG0qqcJ
- YSDD6lrcvvIzbamqRznWRIfJj1OhsSFroOK5RaJwFZbHC5pvtlW3pjAgTdZZjs=
-X-Authority-Info-Out: v=2.4 cv=U/UHnuru c=1 sm=1 tr=0 ts=6b1d2951
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22 a=umCF9qffkTw3Y9rqVfUS:22
- a=CKCxWeCRAAAA:8 a=_mVO27qx-jTKMx5EWMMA:9 a=QEXdDO2ut3YA:10
- a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX2CFG5fh9m3CP
- kICoG9qJAihrJ5FCRoKsiq+tbsmgKpBzKWKqGBH3t4Iqo3+cn7sVUSJE46EhCJbIiwrkRqUJ9RS
- g14ons8CC1hBDh1a6kE/W3/DiRLgP+0=
-X-JNJ: AAAAAAABy5W9r98ox54VEEYVP2tojaGOpBw2fIXGIAUN8aU9bDJh1u0o4przHKT+/0lK7c
- woYizsMdSKaT3a4UQBtt6R6VyuoQox4B6cpWLZK1nla/l5akIszvoJmS8OIcRGJGWWcSvU
- dcUgsIquhgXP74XeSdVtycFx4nR0Qqz30EdHQFzmnHgpe9ycARHoBWaL5yYrFgtkXmZseE
- paIcqEZmv+hf0pu+HURLYARX7cNkZ8incYi7ddtjXXFFJ+P5X7rlTJnq6j6NRmI0mTUgrA
- b3bqEFT15ZpYmbVx6YZFxOJ4cXXVTvKz2T4E2MoZJg9mlnl9sVpoNLN8/gGA07h02flO0E
- j5Onaor6IukhuDR1FHBi6bNEgPcAM6caTo7TQGNDJPctFgvfVRGehhYAMf1cy1RMSP8zL4
- aNmVglIauCaENx82Vk6AkHgqVYNCsVeHXggO5uVKp/NgWqKJSHLSDQ0vXRKGdhcBYY8qPT
- 96krCShbbD0YDwJC2QpbOKCZZ5Z4e7ay+1C2tAkOox4xIQEkD1BGbHbbOhlxpV/sIC/ID9
- mQULRaXaBu6AVIBIJ7xNvTw4K4mQQYyBuvu5p9CSU2/JSCkZeNS17BdtTywZd6YJX9m4Yo
- JQSPS8+n92IIbOGU2I8eZ1TP75btfP8t4zK8M9RtsdBnF2GwFrDCfUDcfTJwHw3SBmKH4Q
- jiQ2IIht8wjmnBeREpbCqZUl+N4mg4R+h4WTkaSb20jypmpyKs6/vU22KDR6lhsL4QIqtg
- /qhSsqB/oB9Aen7Xc+1o6viwDR6RmHIRcYTSdKjna92PTnaXbkJOZ+ceM6Tr7P7IQolNrE
- Xsr2XwTtleQy7gaO0xiGF1lQvmNCbazxhEB82SUlptmPowQrpW/Tavokdvpea22f8Ss7KB
- 4i9njZFKDbUyW6oXRG6A==
 
-J704, J813 and J815 all have a CS42L84 at address 0x4b on I2C1.
-The reset line is on the NUB GPIO controller while the interrupt
-goes to the main GPIO controller. Describe that wiring once in the
-common board include and enable I2C1 at the highest supported rate
-below the 400 kHz limit of the devices on the bus.
+> From: Ryan Murray <ryan@aurorasilicon.org>
+> Date: Sat, 12 Dec 2026 22:00:07 +1100
+> 
+> The Apple device trees give UART0 a 16 KiB register range on both
+> SoCs. Describe the whole resource so that the last three quarters of
+> the window are accounted for as well.
 
-Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
----
- arch/arm64/boot/dts/apple/t8142-jxxx.dtsi | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Why?  Is there anything there?
 
-diff --git a/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi b/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
-index a5a01ec23..54a901b42 100644
---- a/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
-+++ b/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
-@@ -9,6 +9,8 @@
-  * Copyright The Asahi Linux Contributors
-  */
- 
-+#include <dt-bindings/gpio/gpio.h>
-+
- / {
- 	aliases {
- 		serial0 = &serial0;
-@@ -45,6 +47,20 @@ reserved-memory {
- 	};
- };
- 
-+&i2c1 {
-+	clock-frequency = <375000>;
-+
-+	status = "okay";
-+
-+	jack_codec: codec@4b {
-+		compatible = "cirrus,cs42l84";
-+		reg = <0x4b>;
-+		interrupts-extended = <&pinctrl_ap 100 IRQ_TYPE_LEVEL_LOW>;
-+		reset-gpios = <&pinctrl_nub 18 GPIO_ACTIVE_HIGH>;
-+		#sound-dai-cells = <0>;
-+	};
-+};
-+
- &serial0 {
- 	status = "okay";
- };
+This would potentially just waste page table entries to map what's
+just a hole in the address space.
 
--- 
-2.56.1
-
+> 
+> Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
+> ---
+>  arch/arm64/boot/dts/apple/t8140.dtsi | 2 +-
+>  arch/arm64/boot/dts/apple/t8142.dtsi | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/apple/t8140.dtsi b/arch/arm64/boot/dts/apple/t8140.dtsi
+> index 8d79c9f8a..091b65df6 100644
+> --- a/arch/arm64/boot/dts/apple/t8140.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8140.dtsi
+> @@ -341,7 +341,7 @@ i2c2: i2c@385018000 {
+>  
+>  		serial0: serial@385200000 {
+>  			compatible = "apple,s5l-uart";
+> -			reg = <0x3 0x85200000 0x0 0x1000>;
+> +			reg = <0x3 0x85200000 0x0 0x4000>;
+>  			clocks = <&clkref>, <&clkref>;
+>  			clock-names = "uart", "clk_uart_baud0";
+>  			interrupt-parent = <&aic>;
+> diff --git a/arch/arm64/boot/dts/apple/t8142.dtsi b/arch/arm64/boot/dts/apple/t8142.dtsi
+> index eb0ffc6ea..b331865a6 100644
+> --- a/arch/arm64/boot/dts/apple/t8142.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8142.dtsi
+> @@ -477,7 +477,7 @@ fpwm0: pwm@3a5040000 {
+>  
+>  		serial0: serial@3a5200000 {
+>  			compatible = "apple,s5l-uart";
+> -			reg = <0x3 0xa5200000 0x0 0x1000>;
+> +			reg = <0x3 0xa5200000 0x0 0x4000>;
+>  
+>  			clocks = <&clkref>, <&clkref>;
+>  			clock-names = "uart", "clk_uart_baud0";
+> 
+> -- 
+> 2.56.1
+> 
+> 
+> 
