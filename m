@@ -1,95 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227271;
-	b=zRT9UgL7bwO8wWAeP2IxucbLIwwsjktPXZ1PIORKsYexRWyl+72Sd4ZwAcLroPHctKYg
-	 5uBOdVzUNGgDlNEjAk7eQJ7C7ZWYgRUSmA/woviuhXV/jesRpYXKtCgquWfTXxV7ct8QN
-	 1m9YI1pIieeo5UNJGIDO4XOh1JERAuZeW0Yeuoe6/WH3/dIo7X2FK0mTWYV7sX0RFcOuP
-	 hE/bDLsucVx7xQfuGz2DHmPPd3rQWxu1iMJVC/bl22VXdJO/An0zgNayYnhlVgYpdHZsF
-	 /qmDRTrQaoNE/7F7vG9mu/v0VUPlWHj1L7GywVlkBAuJxnZ6eKXQLawM67sE/xRrSAQ==
+	t=1797257480;
+	b=oF0Afk7AKARZ9nMt/MCg6mP6g4r7a06QUx+PyUnMtyn0zN+81BM90MaUCNjSQkTsRJ2k
+	 5Qk2CydW96XiVnWdis9CIFADzjUPaSDD6n98smFBFM53ajtS62K6Fsaf/6pY9nicdTHjY
+	 BwYMtkqzyTNcYnXnxJv5jUNwkKDbIVv5UdmhusRJeAJs75Sodba9PPhj1L0pvQ5NzXvR7
+	 SMfC5NKXC4AYMeeyxh8SAugEjdT9/6T2oNUvv0v1MGRk5MfNkV0pMKDqar3kVZ8Ta9MS0
+	 KED4BKFtR5Ma6kXwT5x50Ust0fQWe4CmkU0r7nHNA7XdFvw9gVSjJlAidsOpMz1FGgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227271;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
-	b=CrT5RoOX/3NT9TKsdOjSLsMI+Nwc5Zh+P7rrEUXn4+2xfuoPeVxh/EVXEmvaJL6fOa/l
-	 zYtnCaDu7QfdmDLk6VQVmSJ96aVCR4noaU+7G08M8NYGlE+n3QN/BbLchL0CPkFfUvZ9/
-	 Ugqv3eeQXdR5lDXTTnAN81eBaCZHuie1yNChf8wahMOHI4kOjhSXvs8BJzz79rhkFKwD9
-	 1FgSqCHHzDtAhcsVq/t16lyovDBruiUKaX0gnSoRl/uoW6iNAqNGHbRZPuwhZQtDa3DhN
-	 KCRIkKqB9OeGZZPqPgKTkUy+viB2AlCleL94aGukhFAuLBRc3LQOTqySjFwTZBueIBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257480;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
+	b=VXqnorFMkpyglXIgOt4xFuIAi9JZC0241zonMlpRLrdSq0sIFlLCAgdHRWDbFylCiUVI
+	 sSK8klQtoRXz2TJup06dM73XkT0qIGmx4W3MNQKoytd2tPeC1TKG6Wzj/5h8OLMM7QXWb
+	 0dCZbE7WO3tNvnuHET3F94Rw0pag1vxSvrR0VOEtZ6AZnF6VgM8b+Wz5DWgAwj+5mMjEc
+	 oiSMoySqBm9rmSLZrdMgGRM4Ko3z+wpnvx5yQ9r0lpWdW02OqVInUeqMXezmtd0nAg39d
+	 HiWA9MwFkM9lmdntYggt69RBnjDxhcgCA3hpAN28K3P0Hl50pu2D6JVa85DJxQ3sytQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=P6nONniE;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F5B606A31D
-	for <asahi@lists.linux.dev>; Mon, 14 Dec 2026 05:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5F5B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20961606A327;
+	Mon, 14 Dec 2026 14:11:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=P6nONniE
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1615689a91.0
-        for <asahi@lists.linux.dev>; Sun, 13 Dec 2026 21:47:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797227270; x=1797832070; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
-        b=P6nONniE/wk7JZFY+L8S3535eoaDIYzQ7XRteKXJOW/XSsWRLS8b78Z1OxPZPnIOxA
-         l7bcWlpMfToz0SyEN/C3OFHKzNvQcN6/GkhUiZ9YAK3GpsidHg8xqkGdJvuNZe6x1yZL
-         XRVtUHY0NHgtp6yqP2XfeAA2ZxmUGVjp13/o0yKRBKP7FYncSINjSrhxTpIz7iZ7od+u
-         DyrBzxB3l4cFZWT4zT897DlxvXObNOetrmeJ4WVKIyD66YhQ3umYXTfJaRH17TmQ9tLn
-         Q7NvAK9ZSibLij0DRt2sy4Km/RpYUM6WTWRGCYLDeqfi9PNjA/IXD3vYFbF0KU9ZTiKI
-         QUWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797227270; x=1797832070;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
-        b=1Auy9KpRgl2swTWG/ntCXtc53xRV6c6e8ExQUSlbK3LD3jXDkAzZyxde4CgMqGeLev
-         gevpVXQdXEav42pNmzSLUAwO/MdvARgfjOBhqo6RKZATnz+o3DZqVcRcUL5L6Gc6kpc7
-         ZUMh9Vn8+lpmNJIjXHuOVQYcUygWDxwo61PgLonlJgL72v9XSzrKPLxgSUiDpbdx+uaQ
-         cV+D0I+/3tQHXMqicReiqFsXX9XRTKN7YjlfZcWyrK15CESyjQx4SthDxyNUCVNlvzk1
-         TE0VlFi+Baxb6Rb7MqWQ3FXlishQ0pDv9rh07CZ6+7a8jUwuIq5Q6MHQNLqy1Qq4+GvP
-         MA8A==
-X-Forwarded-Encrypted: i=1; AL+hErGBsF74RIZcpwE3ZKfTBn/AD32lLqyRM9Ys8BoRRpYzIIQc8WyrmNNMEw7Tte96yTa5Aiqk4g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEf7J3TgIsV0+eUu7/OAYXiEbQ6yDTeOnr7pUnK0Kit8CwITv1m
-	9uYw4/upJ6sLQ63PyqTHmIlBckOHAHgEBjYrP4kV9qhjRuTtaQFR8F1Xh/rqRagjOt4=
-X-Gm-Gg: AZFdTZcp/ao34ONakZhal1sAd/3+EROQ0XvhPVaeBFIhmLRazgrVw88QJAYgC/Vmrx/
-	JXs4KN58zF9hiYlI7au9k9KStXwev4sYPo4HgREd0WrCVzzGBdMs6eCBLmNGlrzXI+3+MDMYFLt
-	vc/QP8dYUEi5ynLHWvipglsjMJU+GV04icjqnyhLF8LgJGnkjdL5JW/d6uxpoSYm5B6eM8s2zdr
-	R7oylwjBN9tmljkX3f965L1gcGhAbur8SHTCJCcN/4jsaP2PNJtpkWmoFNHsggXOGfR6rLuEI3p
-	mwdS8UROSI0ueytJ9Ti9HOk0dUt23JPsXr852Sf5FKejJp9UUmu6ivRTrQWEBXL/Q94wS3IlEDA
-	MoVAgkhb9s0648ZKFPItSebz9mz459AT4DvWD78oz0i4X2aZ5MlSwiskpn/QiMtHSjm0iDSWmRc
-	+/3lsjfzBg5qrmbhHh3ujuSZwB0/W/gmaQRucTakuMoW9EV+5EPIkiJBA294r+OdByCLh3G1FOI
-	ms1+RfHj0aYn+xl7U9xV0Ytp8i8820ZC1G80bUzxKdEapMo+Y2mmjHPNeB635cWIzwftleb7m8n
-	BC6MYhqXCVxudaHIFyJP14qP33oaecZVjwlZy3gqWaLY7Fq+CqA=
-X-Received: by 2002:a17:90b:314e:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b8e06a150emr4493359a91.31.1797227270237;
-        Sun, 13 Dec 2026 21:47:50 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm11321152a91.11.2026.12.13.21.47.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:47:49 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:17:47 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Junlin Li <junlin_0118@163.com>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	"Rafael J . Wysocki" <rafael@kernel.org>, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] cpufreq: apple-soc: release args.np after of_iomap()
-Message-ID: <ax-DA-jZkpQHTfIw@vireshk-B250M-D3H>
-References: <20261212105501.82997-1-junlin_0118@163.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52BA1F01564;
+	Mon, 14 Dec 2026 14:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797257479;
+	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=rsAT9O2YIdrTkmj8b4C0eC0lI6k9E+t0eZTDXLrkhSVAfaNOXp8Ya6RglIBWamm25
+	 85T0xtJCEBo3S5fKK5HPSmDfQpBVAuTRXj8iP9WzKgiLbYlBG18k4iDnbx2S0iW1ye
+	 EOXuzADtawPzL5lqR/B23ZKlxgs0Fs4CP7K8JbKk=
+Date: Mon, 14 Dec 2026 15:04:32 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>,
+	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	Fabio Estevam <festevam@gmail.com>
+Subject: Re: [PATCH v3] usb: dwc3: Allow glue drivers to override all
+ dwc3_properties
+Message-ID: <2026121416-glazing-reprint-87d0@gregkh>
+References: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -99,29 +73,42 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212105501.82997-1-junlin_0118@163.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
 
-On 12-12-26, 18:55, Junlin Li wrote:
-> apple_soc_cpufreq_find_cluster() drops its reference to args.np via
-> of_node_put() right after of_match_node(), then passes the same node
-> pointer to of_iomap(args.np, 0).
+On Sat, Dec 12, 2026 at 02:10:36AM +0000, Thinh Nguyen wrote:
+> struct dwc3_properties holds all glue-overridable properties, but glue
+> drivers can only set needs_full_reinit and gsbuscfg0_reqinfo.
 > 
-> Keep the reference until after of_iomap() returns, releasing it on both
-> the !match error path and after mapping.
+> Replace the properties value in struct dwc3_probe_data with a
+> fixup_properties() hook. The core calls it after reading the DT
+> properties, so glue drivers can set properties that DT does not
+> provide, or override DT values, including clearing them, to correct
+> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
 > 
-> LLM assistance was used for code review.
-> Runtime testing was not performed due to lack of the required hardware.
-> 
-> Fixes: 6286bbb40576 ("cpufreq: apple-soc: Add new driver to control Apple SoC CPU P-states")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Junlin Li <junlin_0118@163.com>
+> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Acked-by: Sven Peter <sven@kernel.org>
+> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> Reviewed-by: André Draszik <andre.draszik@linaro.org>
 > ---
->  drivers/cpufreq/apple-soc-cpufreq.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
+>  Changes in v3:
+>  - Rebase on Greg's usb-testing branch, which has patches 1-2 of v2
+>  - Remove DWC3_DEFAULT_PROPERTIES from the new dwc3-rockchip glue
+>  - Link to v2: https://lore.kernel.org/linux-usb/cover.1796406074.git.Thinh.Nguyen@synopsys.com/
 
-Applied. Thanks.
+I get the following build error with this applied:
 
--- 
-viresh
+  CC [M]  drivers/usb/dwc3/dwc3-generic-plat.o
+drivers/usb/dwc3/dwc3-generic-plat.c:280:10: error: ‘const struct dwc3_generic_config’ has no member named ‘properties’; did you mean ‘fixup_properties’?
+  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
+      |          ^~~~~~~~~~
+      |          fixup_properties
+drivers/usb/dwc3/dwc3-generic-plat.c:280:23: error: ‘DWC3_DEFAULT_PROPERTIES’ undeclared here (not in a function)
+  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~
+
+
