@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.116.240.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.201.172.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436501;
-	b=YDE4MP9hwcIwg7iEdBLav/W2W6w8ohaLBf3Vr9eG43PLoRKtC63hT0PADV+bKaewmaS6
-	 Zp9AnEvCdOR/20cZKKbyEsPMsEYk5EgVEqfC1JCGBnbdvzkO1kAZ+v4Z6EfQSGO5MxFyB
-	 VUav/gjPG1zylsB792NF2Se+sGjf5PowTY1TFUbgxlCJVH24A6r/x6d96VGXYItH8zNHu
-	 7GCLI+3IisbBWYDUZauhSzAqoj8KCtXqQ+QQp+ZfIZezYElA5kzLKlcG0GlDSdlo6mCO7
-	 DdA8dkYqOrYQgvBjjCWY4B7rbDbZ4t+8uhWUvtz4h7HTuF9Q9MR1FDgCkVKmMZn/WGA==
+	t=1797554598;
+	b=XMMDcrTsP3245DpMDBru8YTAPWnBXlS2g9EESP1QLJTqonUa8cF1Ip/FQlne1CicWlMM
+	 7o2wXjLzqH8xdVftIBGvxUOxWreViszuoiaqnCPTClbXe6y0g7lMWfE+IHQs2J/0Mxzmv
+	 5H/bBj8FVUjYvpeCrLXfO1LsqxuPiiKW4O2UIHcj94UM05RpykhYyz30AB9OvTkJ99Iz+
+	 Ei83RTtFeCjFzebivcxW9tYKRmV8yLAaWGpRzBOOzYYUj5AvvPTC3ky1y2P+VNJ5Y4Q0p
+	 miHvweGVXS9ipl+K8GcYPR8cfNecxjdaND4Sv5AuKcccbe6mKjz+f4yt/hIlSfIZkSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436501;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=X+J5mfUczNwdyRSl+iarTyuXKdU41pQDTktGFst08jM=;
-	b=S8aFUqjynotFIPMd9uVP9QZrk3hNbcNJ0oT8rRYvM62gBrtE8oslB9fc5sM2E6rQ2MIC
-	 2DUgsV4041jXnnj9mkkumZ/SMSv5yLp6xRRwEhHp6BfOoVF2Y34V3/SuQU00XXrJUg7Np
-	 2Qssg+U4aGKtAXvk/PXCQ0lU9xnYL85o0wPzVfIjkCBvgtLzhTo30J1++KiVyG2Hsf9P3
-	 xnfCdcWBeyh+XxOMoW5OSOqSdVRZ/HO7fGOXCVXa/rKuZMtjZ4kYNMVJa+n3SAtgI2uvk
-	 if4a1XF8RlDaRANK6yg1k6g6E5Y4u8ys2l2vr+T3GBau1WvGQdZf3VLxhQ3C/A9+ppg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554598;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-purgate:X-purgate:X-purgate-type:
+	 X-purgate-Ad:X-purgate:X-purgate:X-purgate-size:X-purgate-ID;
+	bh=+Znntm2P4ga47Vp/B40KxHvE+vp01XbeCpph45K71SU=;
+	b=PQNe+XBEvgvkfGR6dftUL1PmGH4xGYz3ds6AAjFu3ilgbNnt0ge9s/GFq8maSHqjqwJG
+	 8V0tNyALjdHR05mQnO5/p45brf+BNUPUQzPj0I1CkUP7WAgxG5JkBKcaiQOEjKQ8gD64x
+	 dnHHwx0z1/9gxVDxaQ4ICXs4KwKHOhtEb3fP5Dvo1Sk8pKETW1tfAT8dizYTDG/30vV+U
+	 BVaVibd22uanqSEqs8A3A3wVVX3h0WCKC4ly1ja5+9CRAHBNJvufp+JMT3yesUpGQPS8d
+	 OkTKN1VLmkT0lDQlaZr+yXAhz2l37Rpf8vMOj6RQj1qRDj1SiF7x+Z0G8akF/sZAEug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arkamax.eu;
-	spf=pass smtp.mailfrom=arkamax.eu;
-	dkim=pass header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=UsGyi6pW;
-	arc=none smtp.remote-ip=128.116.240.228
-Received: from arkamax.eu (128-116-240-228.dyn.eolo.it [128.116.240.228])
+	dmarc=pass header.from=mail.de;
+	spf=pass smtp.mailfrom=mail.de;
+	dkim=pass header.d=mail.de header.i=@mail.de header.a=rsa-sha256 header.s=mailde202009 header.b=1fdrj53r;
+	arc=none smtp.remote-ip=62.201.172.57
+Received: from shout11.mail.de (shout11.mail.de [62.201.172.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69948606A321
-	for <asahi@lists.linux.dev>; Wed, 16 Dec 2026 15:54:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69948606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arkamax.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arkamax.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ABF606A32D;
+	Fri, 18 Dec 2026 00:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ABF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=UsGyi6pW
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; s=mail1; bh=kTCUvEczrrKzv1
-	wGGV9EmY6Lirw4NS56xy/X1zJEXBA=; h=in-reply-to:references:from:subject:
-	cc:to:date; d=arkamax.eu; b=UsGyi6pWWjeUK4AV8T7lKGKkhzbwaTls/ImFj4RFdh
-	eH0a8zRBIQKTpoT4A4JGFKQ/Oax/1y6YwnS+OypA0MOr3XPgtupRAgFJxOKjcrIr5bftCd
-	fTOs5DqGQ4W/QuvBZXHlM6ebgssCPsIoqtrJO6g5CI3aznxo347im4fzt0kkgSredGTlWb
-	IXbe2u8inAqpORy9vAVpa/yydtirhXzDJcM9GaWQQPWW8Zt2SIAmVO37dwGeSnbnCOTNYj
-	ilOM4L9ErjkzNW/xbWosNueRXxQVmsVzBcp2Kmg5H/9hhi38lyVgVvu6vdLZF4NT/57cx0
-	rKrNaM5yK1HEDHvqgkOA==
-Received: from localhost (128-116-240-228.dyn.eolo.it [128.116.240.228])
-	by arkamax.eu (OpenSMTPD) with ESMTPSA id 2779b10a (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Wed, 16 Dec 2026 16:54:52 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=mail.de header.i=@mail.de header.a=rsa-sha256 header.s=mailde202009 header.b=1fdrj53r
+Received: from shout02.mail.de (unknown [10.0.120.222])
+	by shout11.mail.de (Postfix) with ESMTPS id 8483524072F;
+	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
+Received: from postfix02.mail.de (postfix02.bt.mail.de [10.0.121.126])
+	by shout02.mail.de (Postfix) with ESMTP id 6383A2415AC;
+	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mail.de;
+	s=mailde202009; t=1797554590;
+	bh=FKkFjSOhbWlpK43HNjOZQCF2g5vY95r44wxFe1Jv2ag=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:CC:Subject:Reply-To;
+	b=1fdrj53r/pCcSuJ+FwMFAoNE5BpLme5aUpDSkQb02h+lW+Mem3/AUKklbbnWQ3Qvk
+	 Lw4HASAVyGSjECaQz5UxM0c1f2X3lR4op+epN3x+gEJnBjI9vZ/DdECCeMLLuXx/2j
+	 l8yJ3NLkIPsN8VIRf6ax4XFf1BG6KV6fklAbZfHpSGajMGYA+0LrL6tNZC5a/nG7ET
+	 2NQ2bvQHgboQCF3QHLV4Rs1ZgU42tp74aaK0KCPnMmJapQk2+xC9fBOO3sPGUth0Gu
+	 jSXVc+jOGQF2nE7WUZiC589GSVUqSkWiAZifBD7x3YkbwTdd0ij/6OWQY1du1SvxYV
+	 u1JhJ0TkgY66w==
+Received: from smtp01.mail.de (smtp01.bt.mail.de [10.0.121.211])
+	by postfix02.mail.de (Postfix) with ESMTP id 3EC992405B5;
+	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp01.mail.de (Postfix) with ESMTPSA id 718A12406ED;
+	Fri, 18 Dec 2026 01:43:05 +0100 (CET)
+From: Thies Jahn <thiesjhv2@mail.de>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
+Cc: Neal Gompa <neal@gompa.dev>, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH] iommu/apple-dart: Reject stream IDs beyond the DART's stream count
+Date: Fri, 18 Dec 2026 01:42:55 +0100
+Message-ID: <179755457550.600.6748837817657374460@mail.de>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -52,321 +73,70 @@ List-Subscribe: <mailto:asahi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 16:54:51 +0100
-Message-Id: <DNMA24ZL4L1W.3V00E2FYM0P2S@arkamax.eu>
-To: "Yureka Lilian" <yureka@cyberchaos.dev>, "Maurizio Lombardi"
- <mlombard@arkamax.eu>, "Maurizio Lombardi" <mlombard@redhat.com>,
- <kbusch@kernel.org>
-Cc: <linux-nvme@lists.infradead.org>, <hch@lst.de>, <hare@suse.de>,
- <dwagner@suse.de>, <asahi@lists.linux.dev>, "Sven Peter" <sven@kernel.org>
-Subject: Re: [PATCH] nvme: do not reset controllers in NVME_CTRL_NEW state
-From: "Maurizio Lombardi" <mlombard@arkamax.eu>
-X-Mailer: aerc 0.22.1
-References: <20260915095827.698928-1-mlombard@redhat.com>
- <94912d46-381d-4988-800a-6ef3b595233f@cyberchaos.dev>
- <DLV7F9W5HSFS.1D5WQW59ZEHEL@arkamax.eu>
- <DLV87HMYWE6U.BG10862VYDK@arkamax.eu>
- <a8975c9a-b0c8-41cf-90e4-a770666e975a@cyberchaos.dev>
-In-Reply-To: <a8975c9a-b0c8-41cf-90e4-a770666e975a@cyberchaos.dev>
+Content-Transfer-Encoding: 8bit
+X-purgate: clean
+X-purgate: This mail is considered clean (visit http://www.eleven.de for further information)
+X-purgate-type: clean
+X-purgate-Ad: Categorized by eleven eXpurgate (R) https://www.eleven.de
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-purgate-size: 2214
+X-purgate-ID: 154282::1797554590-86D848A6-238B0F71/0/0
 
-On Sat Oct 3, 2026 at 4:22 PM CEST, Yureka Lilian wrote:
-> On 10/3/26 15:09, Maurizio Lombardi wrote:
->> On Sat Oct 3, 2026 at 2:33 PM CEST, Maurizio Lombardi wrote:
->>> Thanks for reporting this,
->>> it seems that nvme-apple is the only driver that still initializes the
->>> controller by performing a reset directly from a NEW state.
->>>
->>> This should be easy to fix by moving the state to CONNECTING in
->>> apple_nvme_probe, just before nvme_reset_ctrl() is called.
->> Ops, this won't work, as we can enter the resetting state only when the
->> controller is live.
->>
->> Keith, I think we have no other option but revert this patch to unbreak
->> apple-nvme until I find a proper fix.
->>
->> Maurizio
->
->
-> When you eventually propose a new variant of this, I can certainly test=
-=20
-> it with nvme-apple.
+From: Thies Jahn <thiesjhv1@gmail.com>
 
-Hello,
+apple_dart_of_xlate() takes the stream ID from the first "iommus"
+argument and sets it in the per-DART sidmap without checking it against
+dart->num_streams. sidmap holds DART_MAX_STREAMS (256) bits.
 
-would you be able to test this patch?
-It must be applied on top of the "nvme: do not reset controllers in
-NVME_CTRL_NEW state" patch.
+A stream ID between num_streams and 255 is set in sidmap, but the stream
+is never configured because the loops that program TCR and TTBR stop at
+num_streams, so the error goes unnoticed. A stream ID of 256 or more
+makes set_bit() write past sidmap: into the next stream_maps[] entry,
+where it corrupts the dart pointer that for_each_stream_map() later
+dereferences, or past the end of the kzalloc'ed apple_dart_master_cfg
+for the last entry.
 
+Only a broken device tree can trigger this, but it should fail cleanly.
+Return -EINVAL for stream IDs that the DART does not have.
 
+Tested with a userspace harness that compiles apple_dart_of_xlate()
+unchanged from the tree under AddressSanitizer: stream ID 16 on a
+16-stream DART was accepted and ignored, 256 left stream_maps[1].dart
+set to 0x1, and on the third DART set_bit() overflowed the heap
+allocation. With this change all three return -EINVAL and valid IDs
+are unaffected. Not tested on hardware.
 
-nvme-apple: align initial probe state machine with nvme-pci
+The bug was found, and the fix and this message were written, by an AI
+coding agent (Claude) that I run; I reviewed the result and take
+responsibility for it.
 
-Currently, the nvme-apple driver relies on nvme_reset_ctrl() for its
-initial probe, using a NEW -> RESETTING -> CONNECTING -> LIVE state
-transition.
-
-Refactor the initial probe to initialize the controller to match the
-standard NVMe host pattern established by nvme-pci, so it directly
-uses the correct NEW -> CONNECTING -> LIVE sequence.
-
-- Extract the controller bring-up from apple_nvme_reset_work() into the
-  reusable apple_nvme_boot(), apple_nvme_setup_io_queues() and
-  apple_nvme_setup_ctrl() helpers, so that the initial probe and the
-  reset path run the exact same sequence and only the parts that are
-  specific to them are left in the two callers.
-
-- Execute the controller bring-up synchronously in apple_nvme_probe().
-
-- Drop the legacy async probe machinery, which only existed to wait for
-  reset_work to complete, and set .probe_type =3D
-  PROBE_PREFER_ASYNCHRONOUS like nvme-pci.
-
-The controller becomes visible in sysfs as soon as nvme_add_ctrl()
-returns, but a reset can no longer be started in the NEW state, and
-reset requests are rejected while a controller is CONNECTING as well,
-so reset_work() cannot run concurrently with the bring-up in probe()
-up to the point where the controller is marked LIVE.
-
-Since probe() now reports the failure to the driver core instead of
-letting reset_work() tear the controller down asynchronously,
-apple_nvme_remove() is no longer called on that path and probe() has
-to do the full teardown itself:
-
-As a result, apple_nvme_reset_work() is now exclusively invoked for
-real resets, mirroring the behavior of nvme-pci.
-
-Signed-off-by: Maurizio Lombardi <mlombard@redhat.com>
+Fixes: 46d1fb072e76 ("iommu/dart: Add DART iommu driver")
+Signed-off-by: Thies Jahn <thiesjhv1@gmail.com>
 ---
- drivers/nvme/host/apple.c | 134 ++++++++++++++++++++++++++------------
- 1 file changed, 94 insertions(+), 40 deletions(-)
+ drivers/iommu/apple-dart.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/nvme/host/apple.c b/drivers/nvme/host/apple.c
-index 7e104f43ecc9..4dd74b96c95c 100644
---- a/drivers/nvme/host/apple.c
-+++ b/drivers/nvme/host/apple.c
-@@ -9,7 +9,6 @@
-  * Copyright (c) 2015-2016 HGST, a Western Digital Company.
-  */
-=20
--#include <linux/async.h>
- #include <linux/blkdev.h>
- #include <linux/blk-mq.h>
- #include <linux/device.h>
-@@ -1040,20 +1039,10 @@ static void apple_nvme_init_queue(struct apple_nvme=
-_queue *q)
- 	apple_nvme_enable_queue(q);
- }
-=20
--static void apple_nvme_reset_work(struct work_struct *work)
-+static int apple_nvme_boot(struct apple_nvme *anv)
- {
--	unsigned int nr_io_queues =3D 1;
--	int ret;
- 	u32 boot_status, aqa;
--	struct apple_nvme *anv =3D
--		container_of(work, struct apple_nvme, ctrl.reset_work);
--	enum nvme_ctrl_state state =3D nvme_ctrl_state(&anv->ctrl);
--
--	if (state !=3D NVME_CTRL_RESETTING) {
--		dev_warn(anv->dev, "ctrl state %d is not RESETTING\n", state);
--		ret =3D -ENODEV;
--		goto out;
--	}
-+	int ret;
-=20
- 	/* there's unfortunately no known way to recover if RTKit crashed :( */
- 	if (apple_rtkit_is_crashed(anv->rtk)) {
-@@ -1181,22 +1170,19 @@ static void apple_nvme_reset_work(struct work_struc=
-t *work)
- 	dev_dbg(anv->dev, "Starting admin queue");
- 	apple_nvme_init_queue(&anv->adminq);
- 	nvme_unquiesce_admin_queue(&anv->ctrl);
-+out:
-+	return ret;
-+}
-=20
--	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_CONNECTING)) {
--		dev_warn(anv->ctrl.device,
--			 "failed to mark controller CONNECTING\n");
--		ret =3D -ENODEV;
--		goto out;
--	}
--
--	ret =3D nvme_init_ctrl_finish(&anv->ctrl, false);
--	if (ret)
--		goto out;
-+static int apple_nvme_setup_io_queues(struct apple_nvme *anv)
-+{
-+	unsigned int nr_io_queues;
-+	int ret;
-=20
- 	dev_dbg(anv->dev, "Creating IOCQ");
- 	ret =3D apple_nvme_create_cq(anv);
- 	if (ret)
--		goto out;
-+		return ret;
- 	dev_dbg(anv->dev, "Creating IOSQ");
- 	ret =3D apple_nvme_create_sq(anv);
- 	if (ret)
-@@ -1229,11 +1215,65 @@ static void apple_nvme_reset_work(struct work_struc=
-t *work)
- 	blk_mq_update_nr_hw_queues(&anv->tagset, 1);
- 	nvme_unfreeze(&anv->ctrl);
-=20
-+	return 0;
-+
-+out_remove_sq:
-+	apple_nvme_remove_sq(anv);
-+out_remove_cq:
-+	apple_nvme_remove_cq(anv);
-+	return ret;
-+}
-+
-+/*
-+ * Bring the controller up to the point where it is ready to be marked LIV=
-E:
-+ * boot the ANS firmware, mark the controller CONNECTING and run the NVMe
-+ * initialization until the I/O queue is usable.
-+ *
-+ * Shared by the initial probe and by apple_nvme_reset_work().
-+ */
-+static int apple_nvme_setup_ctrl(struct apple_nvme *anv)
-+{
-+	int ret;
-+
-+	ret =3D apple_nvme_boot(anv);
-+	if (ret)
-+		return ret;
-+
-+	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_CONNECTING)) {
-+		dev_warn(anv->ctrl.device,
-+			 "failed to mark controller CONNECTING\n");
-+		return -ENODEV;
+diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
+index d8302128b465..fa095d8ab399 100644
+--- a/drivers/iommu/apple-dart.c
++++ b/drivers/iommu/apple-dart.c
+@@ -824,6 +824,11 @@ static int apple_dart_of_xlate(struct device *dev,
+ 		return -EINVAL;
+ 
+ 	sid = args->args[0];
++	if (sid >= dart->num_streams) {
++		dev_err(dev, "Invalid stream ID %u (DART has %u streams)\n",
++			args->args[0], dart->num_streams);
++		return -EINVAL;
 +	}
-+
-+	ret =3D nvme_init_ctrl_finish(&anv->ctrl, false);
-+	if (ret)
-+		return ret;
-+
-+	return apple_nvme_setup_io_queues(anv);
-+}
-+
-+static void apple_nvme_reset_work(struct work_struct *work)
-+{
-+	struct apple_nvme *anv =3D
-+		container_of(work, struct apple_nvme, ctrl.reset_work);
-+	enum nvme_ctrl_state state =3D nvme_ctrl_state(&anv->ctrl);
-+	int ret;
-+
-+	if (state !=3D NVME_CTRL_RESETTING) {
-+		dev_warn(anv->dev, "ctrl state %d is not RESETTING\n", state);
-+		ret =3D -ENODEV;
-+		goto out;
-+	}
-+
-+	ret =3D apple_nvme_setup_ctrl(anv);
-+	if (ret)
-+		goto out;
-+
- 	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_LIVE)) {
- 		dev_warn(anv->ctrl.device,
- 			 "failed to mark controller live state\n");
- 		ret =3D -ENODEV;
--		goto out_remove_sq;
-+		goto out;
- 	}
-=20
- 	nvme_start_ctrl(&anv->ctrl);
-@@ -1241,10 +1281,6 @@ static void apple_nvme_reset_work(struct work_struct=
- *work)
- 	dev_dbg(anv->dev, "ANS boot and NVMe init completed.");
- 	return;
-=20
--out_remove_sq:
--	apple_nvme_remove_sq(anv);
--out_remove_cq:
--	apple_nvme_remove_cq(anv);
- out:
- 	dev_warn(anv->ctrl.device, "Reset failure status: %d\n", ret);
- 	nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_DELETING);
-@@ -1306,15 +1342,6 @@ static const struct nvme_ctrl_ops nvme_ctrl_ops =3D =
-{
- 	.get_virt_boundary =3D nvme_get_virt_boundary,
- };
-=20
--static void apple_nvme_async_probe(void *data, async_cookie_t cookie)
--{
--	struct apple_nvme *anv =3D data;
--
--	flush_work(&anv->ctrl.reset_work);
--	flush_work(&anv->ctrl.scan_work);
--	nvme_put_ctrl(&anv->ctrl);
--}
--
- static void devm_apple_nvme_put_tag_set(void *data)
- {
- 	blk_mq_free_tag_set(data);
-@@ -1637,16 +1664,42 @@ static int apple_nvme_probe(struct platform_device =
-*pdev)
- 		goto out_uninit_ctrl;
- 	}
-=20
--	nvme_reset_ctrl(&anv->ctrl);
--	async_schedule(apple_nvme_async_probe, anv);
-+	ret =3D apple_nvme_setup_ctrl(anv);
-+	if (ret)
-+		goto out_disable;
-+
-+	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_LIVE)) {
-+		dev_warn(anv->ctrl.device,
-+			 "failed to mark controller live state\n");
-+		ret =3D -ENODEV;
-+		goto out_disable;
-+	}
-+
-+	nvme_start_ctrl(&anv->ctrl);
-+
-+	flush_work(&anv->ctrl.scan_work);
-+	nvme_put_ctrl(&anv->ctrl);
-=20
- 	return 0;
-=20
-+out_disable:
-+	nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_DELETING);
-+	apple_nvme_disable(anv, true);
-+	if (anv->ctrl.admin_q && !blk_queue_dying(anv->ctrl.admin_q)) {
-+		nvme_unquiesce_admin_queue(&anv->ctrl);
-+		blk_mq_destroy_queue(anv->ctrl.admin_q);
-+	}
- out_uninit_ctrl:
- 	nvme_uninit_ctrl(&anv->ctrl);
-+
-+	if (apple_rtkit_is_running(anv->rtk)) {
-+		apple_rtkit_shutdown(anv->rtk);
-+		writel(0, anv->mmio_coproc + APPLE_ANS_COPROC_CPU_CONTROL);
-+	}
- out_put_ctrl:
- 	nvme_put_ctrl(&anv->ctrl);
- 	apple_nvme_detach_genpd(anv);
-+	dev_err_probe(&pdev->dev, ret, "probe failed");
- 	return ret;
- }
-=20
-@@ -1749,6 +1802,7 @@ static struct platform_driver apple_nvme_driver =3D {
- 		.name =3D "nvme-apple",
- 		.of_match_table =3D apple_nvme_of_match,
- 		.pm =3D pm_sleep_ptr(&apple_nvme_pm_ops),
-+		.probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
- 	},
- 	.probe =3D apple_nvme_probe,
- 	.remove =3D apple_nvme_remove,
---=20
-2.56.1
+ 
+ 	if (args->args_count == 5) {
+ 		dma_addr_t length = ((dma_addr_t)args->args[3] << 32) | args->args[4];
 
-
-Thanks,
-Maurizio
+base-commit: 426c963dc35117b206c5e74993efa201c8e8db85
+-- 
+2.47.3
 
