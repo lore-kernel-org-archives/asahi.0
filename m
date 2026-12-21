@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877399;
-	b=a/2ZrR/BH9TmUzYlftaRD45HqOV6i18Pc8dcGvNFub0n09phn5eoAmueovDvZke0onPB
-	 ppfU2PE0iJURuyqBS4VwLSUSHDQ2VEmtGAWdmlytTJEF31ZlCQKIY6Hik5k7H8ItBI2b8
-	 L4Q/J2GLHkkb+dXAkK39jhjv7N8YUPlnvd58QV71LeNZKagyP0DgvMq4Eo1wJCW5EtztL
-	 Zikl5KsJ1NOO6EOMTk+C2dffsTaNzhe4wlKKKwgs/JZGsTYCzAED0yS4E+/JFUa3QyNrg
-	 eJjZNCGkvQJj8aTP5Cj3RIsm+BuzMNY7emwf/zJMvVlYWEYLsxRCn7ia3MgIxz3FHaw==
+	t=1797877405;
+	b=RrSWiyDW4Pq9zncARhqVEfWVrOPCi9BnBB/YbYKNEJktU5k4+DZ3gr5TPGEf2xKjKruS
+	 ck3RHwGrQCLNcimtmXg4c7AaYTZkTU4oCrOxMO6CkH60b6BLK8iBgem1olDLthjbQzHaB
+	 qvsZuxjXzoE76/0qglU/cEM6/eaKZuojLZ6WKNECFVCgKmvKHv7cnJegbInFvWNPlEEAo
+	 gZZ32x3g1TIz2TaWYGccpCBWxeQvIUFibgmvsD+zGR4RrXJAcPG+KdhzBqZVj8i6NGClg
+	 g1FntBh2fkTYnDXmKfKb1EH4XfqGegv4tX80P73mkM3GGpWw02vDxOD2BFwswZX4lUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877405;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=QzJFdCxajhTRJ/MqlZ4Z2xo7mZjB1lMNUNCuTU3W+2U=;
-	b=MKdxtey5lC/L69JexUcGDUbqQKp52runxdE1+GrjyNHlif/89zIDc1I3JHkZG/5grwzi
-	 DW14Tr33go9bsQOOJEYcvn8iQsVLS8zN9kpPOHE0FTDbqLlh8CDVbhvC2d/92o7zzqAr2
-	 AjC8YvBK5QN0oEx3DqMCj4f+SJ+4P+0j1hl97uY5CG47D0ZLuFNOPCmGD4o6+nEuz3UXp
-	 AwxJR5vHdqpl4m/WDboN94mCiq3Pya9Rpu9zULTOP7OCUIVSwd4FA3lusm688P4kNdlSo
-	 HrqRvZ2EeguGHMYSwM00N0/0Lz8phjhBGnUVCapZVPvUuJy/nswGU4IuUu0l9Gp0OTA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=V1hrBlzHuTo0Ij1Sr56i1IrLaNwmjXEQ0oJFNf7zYIc=;
+	b=NDSLcRWqdPo4GI+l06u9bcIDdShGrzgsM3O94f8TJFhiMHw9UzZ+9nOdzgNH3UBtY8mq
+	 PtwlyVux/QglC/STcmgHM0rU/4gSjCjUHUvJolv4WDmcNpn3Sg2H2Nfob4zYcy1CLviJH
+	 CnWKfOpuywudi6JFxYPLM4ejSSRWyVC42ScfRA3neqLFRayefFw/KHlKQ8tpA4ojKfq6b
+	 6wd3bL19rf1MJ7sNTE4uIxlk8tnV2yz+taiBaNgFFALJiNJm+XDIBTBMEXZO8amoVCQOt
+	 DD9Hr/wMR7WdKi5JhFNJS9dvD9cGjsVDr0RdLQTSn23/NPSahgI1C+H84LMCQtlWf0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RCyZ3XAP;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jYoXxiqZ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872FE606F646
-	for <asahi@lists.linux.dev>; Mon, 21 Dec 2026 18:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 872FE606F646
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65881606F651
+	for <asahi@lists.linux.dev>; Mon, 21 Dec 2026 18:23:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65881606F651
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RCyZ3XAP
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so3534715e9.1
-        for <asahi@lists.linux.dev>; Mon, 21 Dec 2026 10:23:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jYoXxiqZ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so303195e9.2
+        for <asahi@lists.linux.dev>; Mon, 21 Dec 2026 10:23:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797877397; x=1798482197; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QzJFdCxajhTRJ/MqlZ4Z2xo7mZjB1lMNUNCuTU3W+2U=;
-        b=RCyZ3XAP5liJClulc4Jm7CNyplclVhYgqX9v9+oKP996wG59lokeiC5HBWF1OhpMs6
-         yokYQQXdZaNmJiqq+8RGLM+gmjbA0pjtcf6pYssYt4Y2M6g2Gpj6GM+G64yXjI8wsj8u
-         zlKowXdJ7B64NmhcRWC7ZIQShmWUBjH9p/JT7aLfmFXVvy70woWTgTBACF8sE4Uax5yF
-         +7Cj9OB9EVf5H48UCx+ZWlISEacCjYwdLooKt4NLjeJpQ4oWc5Al/IbyPXblOaHEEaPb
-         Dd2+IbEfgsLJnY6hjCm1d+r8LCV8DbxGPssw6LDVFJxafwhIDFzwzEayMQowjLj1wqbS
-         4DBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877397; x=1798482197;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=baylibre.com; s=google; t=1797877403; x=1798482203; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QzJFdCxajhTRJ/MqlZ4Z2xo7mZjB1lMNUNCuTU3W+2U=;
-        b=Heh5IeUiojtPR/hhBZNjDav3GIAz/ciknfiaeIEMBsv2sAOxtlKgrphZF6R+Let05g
-         efv3okKk0kWDoCUR6BKJRUsH+5Wt8ueGQrkzC01fP9SeWnpy4LrYo+1KcJowSisKDmjV
-         BszHfRmBnvrsatakTIXoLCnzqF0RvYLMkqCUzNGwwoMwDFLaGL1K1yZirthXHi5nD1IS
-         o0Bpc/Bn7DyB5rfn8fw73n9XSNkf9Gjo/lXUe6rYW1/g3MWS2W7JFveHuEzvqlyrlR91
-         thJTZw06RJplr+Mpjt0VGAN0sDl9H+/WEU3WyHSED52HzfUVWLikiUNn/R3QxZ2ijXSA
-         Tkow==
-X-Forwarded-Encrypted: i=1; AL+hErHkv2u3rjnTp8ju/vIHKHgFk/hiSAJVaLBIxpCoMFZCsZlnT/Dhy41Q0Uf/7bQRZRJh/9HBxQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEvZUDbL2VGFA/ujbl3jvDbmkM1e7jdHR0w9cLlKjzjIwJmxSg0
-	zqrJ1uRF0GazJvC6A7LaGRSLjbhReJAz82pnqnASF8wKkzzkXN2LZirP5rYGOohbzFs=
-X-Gm-Gg: AZFdTZeh2WKDkTgoLGQOkwLb6piCfA5KSZ75wq3m/AnX/wVoaIZRd2NvnFSdpSY/0l6
-	RaClI9PiGCvLPCh3D7kEosCkMVsEUHuQhvStBIwatjNyD1sdDcnZ5kdbUNfMzfLe4Utl33C2uJm
-	iAp8DF6w3gGuFgL2VaNB+qh4AXklr7l/+Wvoy1NKbm5RqRDkXO8Nl1+fnuXy52lrUEmeR19T/vH
-	gpPKi+t1zWrIQsQ2iXXjxckXwPBq8mQLVd2do4CqBl+tLvAjQmdWu0FIaEEXdiH5eXe0hjb/8mp
-	aw/WlD0NL80n/qBj8kqwMG7f2+jwzSllnu2KRhQ6ELfxUuxe1HjoIR+Pq7/NF/eL+61Xt3i0w3u
-	5LXfgTCO7blsMuSWSj5po6lb/beHWOj92RAM5lig/bXbeGhSV+R9yFDCAuyMPSRpNe4WvFRqdoK
-	KRek3A7BUj6Rr9SSPkgx45Xj17JJsbD9pkuIdjCioguuxKPUrx4FmpKkqpRLH14D6WhAfxAAdDW
-	Y8sWG3bq1VeSRuRBtdZrEGN8c479AfJlX4+AL7YbVwubTCUk/rgvRmhm2FXkRwfiNNSDZgNel1C
-	gp3kEOwKTlvwJcjHslUbaIG5FAw/NV3KRtw8DPvMzCI7QtkSI8zE1CdVXJvCpBlcxvQLiji6CVO
-	M7I/BLr8OwuH7LDD77UplcSIEE5CFgdNokh37Ew==
-X-Received: by 2002:a05:600c:3501:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bdccf635a4mr17100965e9.15.1797877395986;
-        Mon, 21 Dec 2026 10:23:15 -0800 (PST)
+        bh=V1hrBlzHuTo0Ij1Sr56i1IrLaNwmjXEQ0oJFNf7zYIc=;
+        b=jYoXxiqZ5p5V0Aw4eFnKQ97NGEte+J5wzEwAL3AiILLxfSLLrXk5XyhQHJpHsoVmqZ
+         i9z2q9BIE0g7Jx8UEREIwg4hg1mU2zayPjp4PFtUzifR2pYH+e87kWQXa/hClmhKb+/K
+         oL1spvyQL57uZL2Hl6l3CijbNUFo6tj5bmTR2/otnaAOaLmxyzSRAE0Fom2zX0RGgTBe
+         E6i459RVndXqPLe6Cjw400CcX5Yua4CazTIWc8MRCT/J5PEnHggYN5pn7wIh3q4SKaeK
+         s8WWWbiXGMxmPgdQftUVWhS3lI+6kP+EtlPsJCyfHQsq9Qlz0ipP2ziC4NwlB85RzBQ3
+         XnnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797877403; x=1798482203;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V1hrBlzHuTo0Ij1Sr56i1IrLaNwmjXEQ0oJFNf7zYIc=;
+        b=NaHqA8YPORbdkMpHColunMOPNCtUhlVbd6AgnJsB0+c0u5PsHsPOEg8pWgpyuhj3NA
+         6BM5FTTM63zF3sxg5FmivDILg7gjfusc0K8cUQvAI/z+Vnplg7NYmfZ0QHA+i7kVnpsZ
+         vOH0c/SK37dAlmX+XDVQXslAd74cGOIRo2Gax3ShUXdbG01PHU/+ukP0lo8MVkC0iOmu
+         mK+is8c/dqZipNRLgdbM0MecDttk5RQItbnNMgzWqubeeN9wICs6pFNbQRQ14rRSW9Qi
+         g2ChNPjABiJue7/A1SptiKC2F5KkvbWPiyNEm3B/i4JwIBecFP0MYzr1CFAXj81xKvgR
+         5TLA==
+X-Forwarded-Encrypted: i=1; AL+hErGBDQxgWMTF4fpu1zqZjm9Rvu07Y5vo0/JdQMk/YUhCrnQ66I7hQ9bY7GGSyNweQfnF3Dc8Eg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHL44mm2wHsaYDBGXsigCZ+tBcx3IAMU4QvBoA/m7TijsnMpzhR
+	LZTGTnDQY59m7EHHRNz+1+ZlLnRufMdJWTmc5ZzuVF9kNxBZiV26qq7K/C0irzi6jvM=
+X-Gm-Gg: AZFdTZdNd/0oNQ+pKL9J8qFpuO0PGDuFkcbcef/eHuZR//2GOU8Od6vdZX835AZHsE8
+	CEBKe3shcV1aXRshQDJAyA0VTDeos2EEWm6BiQ54bBvD2MkKQnYA8UnOOEW4g23KGe1H+8C09ps
+	n03FZxOpGjL/ihX0eSCW0lUW1LZDiK2gH+NyUNtSB3Fk73/FPRFYv8mY5DSXL5i31+zKN0C4kM5
+	GznS46dRCu4gqrlsWjKnsI88B9GKC/O13oQTrrwDVlMgu02X5PSs5mIrqp/KpwzzX7mGMG9Uc02
+	00QGmy8UBlmeVFVX/1hMhU8NuBQtBPgYH9KNxuF8VoSEIxQx/VMQfm9+oV/R1iwEup2mGCznt5k
+	IFgIWE++Haz9NeLJM+z7Tfcywf8hcUyogsM7OLr1uXooh8QfAonaA/HserpcoqPh/2H23rzDKlD
+	jx68RiXQPQ4lmMKEo6q7lmSPC16jgOPPW90XDdUz7jeYDLCsOShzsgzZPXQdFUeqzRkuzfelVsy
+	xUXqh/EImF30MHNZR5kUDLZJRbrfVYUo3gb+SxiiRcZWWtcwrlpCzIiVr0uNcxgW+Xtqpusv//9
+	o3pcR6x841TEMSuvDskgsL9o42RujyVL+42W4zo8qAFjxOLPt/1tzeF9Y92C7uL6TaUH0y6p+Zb
+	4PHOXfPan+B1jw23kurGaX0myM3tMJ6if5mowzQ==
+X-Received: by 2002:a05:600c:6208:b0:4bd:cc46:8669 with SMTP id 5b1f17b1804b1-4bdcc4686dcmr30724725e9.22.1797877402767;
+        Mon, 21 Dec 2026 10:23:22 -0800 (PST)
 Received: from localhost (p200300f65f125a08a1e0613b61f67ce7.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:a1e0:613b:61f6:7ce7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm384229f8f.47.2026.12.21.10.23.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm138279085e9.1.2026.12.21.10.23.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:23:15 -0800 (PST)
+        Mon, 21 Dec 2026 10:23:22 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>
-Cc: Shenghao Ding <shenghao-ding@ti.com>,
-	Kevin Lu <kevin-lu@ti.com>,
-	Baojun Xu <baojun.xu@ti.com>,
-	Sen Wang <sen@ti.com>,
-	Jaroslav Kysela <perex@perex.cz>,
+Cc: Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	Oder Chiou <oder_chiou@realtek.com>,
 	David Rhodes <david.rhodes@cirrus.com>,
 	Richard Fitzgerald <rf@opensource.cirrus.com>,
 	=?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Shenghao Ding <shenghao-ding@ti.com>,
+	Kevin Lu <kevin-lu@ti.com>,
+	Baojun Xu <baojun.xu@ti.com>,
+	Sen Wang <sen@ti.com>,
 	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Oder Chiou <oder_chiou@realtek.com>,
 	Kevin Cernekee <cernekee@chromium.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -105,6 +106,7 @@ Cc: Shenghao Ding <shenghao-ding@ti.com>,
 	Heiko Stuebner <heiko@sntech.de>,
 	Kunihiko Hayashi <hayashi.kunihiko@socionext.com>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
+	linux-sound@vger.kernel.org,
 	patches@opensource.cirrus.com,
 	asahi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
@@ -112,44 +114,13 @@ Cc: Shenghao Ding <shenghao-ding@ti.com>,
 	linux-mediatek@lists.infradead.org,
 	linux-amlogic@lists.infradead.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Lars-Peter Clausen <lars@metafoo.de>,
-	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
-	Cheng-Yi Chiang <cychiang@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Benson Leung <bleung@chromium.org>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Kiseok Jo <kiseok.jo@irondevice.com>,
-	Hyunuk Son <hyunuk.son@irondevice.com>,
-	chrome-platform@lists.linux.dev,
-	Support Opensource <support.opensource@diasemi.com>,
-	Karl Asseily <karl@asseily.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	sound-open-firmware@alsa-project.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	imx@lists.linux.dev,
-	linux-renesas-soc@vger.kernel.org,
-	sophgo@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-sunxi@lists.linux.dev,
-	linux-tegra@vger.kernel.org,
-	linux-omap@vger.kernel.org
-Subject: [PATCH 0/6] ASoC: Various improvements around *_device_id arrays
-Date: Mon, 21 Dec 2026 19:22:53 +0100
-Message-ID: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH 3/6] ASoC: Drop __maybe_unused for various *_device_id
+Date: Mon, 21 Dec 2026 19:22:56 +0100
+Message-ID:  <c9b9478eb6e1fe82cfb701b7030f07214d1f2435.1797875522.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
+References: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -160,540 +131,690 @@ List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=29227; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=Aof8TXbJvsAWcXSOpQkp61vXqkOMD24ZB5+TtKXy8Ec=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrKW59J0q9e4oHsN0AAYfcKyfvZ8lZuYYgLb+oq njrvplhpGSJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaylufQAKCRCPgPtYfRL+ To/RB/9O7yCux4mbPrm4xu6yBw9Jk981UthGxC+Ul3ZxNiLpKBd3/MZotL9v8NIuQEB+JxDMxqA U//Po4RT8SCZ0RuNc65ZXgaE408xrcjcPD71aEwuuNv2bhwmXdKNO9ihweQBMfzBI3xWeJ5zk1w fYyLLpQqWl/k1tJhgoJnOvLNH+SuPyla9ZnCvxm2wrA8oUwx0oniJ7WkwQhl2Z9UNgRkTSZtIa9 lA7izLAmbRiCgygETXPxJvE+eqmxZnC7ur/Wn7I1RenSVS3RiEqwRTvYvpcvltfhqerptXjls/9 I7B4P+4K/yoFozO8SFlXiabDvc39wgD2N2wy7h4Cmknl2n8g
+X-Developer-Signature: v=1; a=openpgp-sha256; l=26714; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=1hXh2hTEpUhLQxf6Si4Q9KYotkQfoH1QnKlXam3JdkE=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrKW6FYlxzH/zbfIODv3F72mSPaJSTcUVCQj50k BlnDZLrqfiJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayluhQAKCRCPgPtYfRL+ TphNB/91Nl+mLcYgLvpWSj7A6yNJwIzyvmN0VnIOFTgcJf1WOEJlvdk/7skNhV5f2iPaI2jzUie 1yqw1JL1l/aBq0LcyN2HezkwfvhBJLJjP2eT9cBSeSrayKRUGwDxvNdKiVk7QVPaTnsymaaTRLg sEsZbGT0RodhIm1P+TRVWY4dJKISit5xq/smqYoL/Yzn51EyLxazVx9QdPxD4jiNmWd3gCgdNmZ ZLRqgUev8LW+/4QvMdoaLDB4j7RrwV6wgTYmEr6kMl/BhRrWkkm3PaQD/faWpPyOzKtAJZjPAjX Jax/PHpJrHbRxRU0QnRTTx525fovHCkpwdllDECFQS5DbErG
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Since commit 5ab23c7923a1 ("modpost: Create modalias for builtin
+modules") MODULE_DEVICE_TABLE() is enough to reference a device id array
+even if the driver is built-in. So the structs are always referenced and
+the __maybe_unused never needs to suppress the respective build warning.
 
-I want to make .driver_data for various *_device_id structs an anonymous
-union. See
-https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre.com/
-for a more verbose description of the quest. The overall goal is to
-improve on type-safety and handle platforms with
-sizeof(void*) > sizeof(long) [1].
+With these structs being around, it also makes no sense to not reference
+them from the driver struct, so make the respective assignments
+non-conditional.
 
-To be able to do that, all the structs must use designated
-initializers---this is only a small downside because designated
-initializers are generally better readable for humans.
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+---
+ sound/soc/codecs/ak5558.c          | 4 ++--
+ sound/soc/codecs/bd28623.c         | 4 ++--
+ sound/soc/codecs/cs42l42-i2c.c     | 8 ++++----
+ sound/soc/codecs/cs42l83-i2c.c     | 4 ++--
+ sound/soc/codecs/cs4341.c          | 6 +++---
+ sound/soc/codecs/gtm601.c          | 4 ++--
+ sound/soc/codecs/inno_rk3036.c     | 4 ++--
+ sound/soc/codecs/mt6660.c          | 4 ++--
+ sound/soc/codecs/pcm179x-spi.c     | 4 ++--
+ sound/soc/codecs/rk3308_codec.c    | 2 +-
+ sound/soc/codecs/rk3328_codec.c    | 4 ++--
+ sound/soc/codecs/rt1019.c          | 4 ++--
+ sound/soc/codecs/rt9120.c          | 2 +-
+ sound/soc/codecs/src4xxx-i2c.c     | 4 ++--
+ sound/soc/codecs/tas571x.c         | 4 ++--
+ sound/soc/codecs/wm8961.c          | 4 ++--
+ sound/soc/codecs/zl38060.c         | 4 ++--
+ sound/soc/kirkwood/armada-370-db.c | 4 ++--
+ sound/soc/meson/t9015.c            | 4 ++--
+ sound/soc/qcom/apq8016_sbc.c       | 4 ++--
+ sound/soc/qcom/lpass-apq8016.c     | 4 ++--
+ sound/soc/qcom/lpass-ipq806x.c     | 4 ++--
+ sound/soc/qcom/lpass-sc7180.c      | 4 ++--
+ sound/soc/rockchip/rockchip_i2s.c  | 4 ++--
+ sound/soc/rockchip/rockchip_pdm.c  | 4 ++--
+ sound/soc/ti/davinci-i2s.c         | 4 ++--
+ sound/soc/uniphier/aio-ld11.c      | 4 ++--
+ sound/soc/uniphier/aio-pxs2.c      | 4 ++--
+ sound/soc/uniphier/evea.c          | 4 ++--
+ 29 files changed, 59 insertions(+), 59 deletions(-)
 
-This series converts the drivers below sound/soc to these designated
-initializers, with a few changes left and right of that.
-
-The last patch is only about unifying how the various *_device_id are
-written. If you consider that churn, just drop it. It's not important
-for my quest.
-
-There are a few false-positive checkpatch errors due to missing context.
-A few more warnings about un-documented (sic) DT compatible strings are
-already preexisting. Only one warning is justified: One line length is
-increased to 101 chars (patch #5, sound/soc/intel/atom/sst/sst_acpi.c).
-Once we have .driver_data_ptr in the respective struct, this can be
-fixed. I think having this slightly too long line is ok in the meantime.
-
-The get_maintainers.pl output for the sixth patch was immense, I cut
-that down to just the sound maintainers and the lists. Also for the other
-patches I removed the suggested recipents that just authored some changes there
-without a further role.
-
-Best regards
-Uwe
-
-[1] This is about CHERI[2]. These machines are not yet supported by Linux
-    but this is being worked on. This series is nice because it has
-    benefit for mainline and paves the way for CHERI at the same time.
-[2] https://lwn.net/Articles/1037974/
-
-Uwe Kleine-König (6):
-  ASoC: pcm179x-spi: Explicitly use PCM1792A instead of 0 in device-id
-    array
-  ASoC: rt5677: Drop duplicate ACPI device id
-  ASoC: Drop __maybe_unused for various *_device_id
-  ASoC: Drop unused assignment of *_device_id driver_data
-  ASoC: Use designated initializers for *_device_id arrays
-  ASoC: Unify style of various *_device_id arrays
-
- sound/soc/adi/axi-i2s.c                       |  4 +-
- sound/soc/adi/axi-spdif.c                     |  4 +-
- sound/soc/amd/acp-da7219-max98357a.c          |  6 +-
- sound/soc/amd/acp-es8336.c                    |  4 +-
- sound/soc/amd/acp-rt5645.c                    |  4 +-
- sound/soc/amd/acp3x-rt5682-max9836.c          |  8 +--
- sound/soc/apple/mca.c                         |  6 +-
- sound/soc/atmel/atmel-classd.c                |  7 +--
- sound/soc/atmel/atmel-i2s.c                   |  1 -
- sound/soc/atmel/atmel-pdmic.c                 |  7 +--
- sound/soc/atmel/atmel_wm8904.c                |  2 +-
- sound/soc/atmel/mchp-pdmc.c                   |  7 +--
- sound/soc/atmel/mikroe-proto.c                |  4 +-
- sound/soc/atmel/sam9g20_wm8731.c              |  2 +-
- sound/soc/atmel/sam9x5_wm8731.c               |  4 +-
- sound/soc/atmel/tse850-pcm5142.c              |  2 +-
- sound/soc/au1x/db1200.c                       | 24 ++++----
- sound/soc/bcm/bcm2835-i2s.c                   |  5 +-
- sound/soc/bcm/bcm63xx-i2s-whistler.c          |  2 +-
- sound/soc/bcm/cygnus-ssp.c                    |  2 +-
- sound/soc/cirrus/ep93xx-i2s.c                 |  2 +-
- sound/soc/codecs/ac97.c                       |  2 +-
- sound/soc/codecs/ad1836.c                     | 12 ++--
- sound/soc/codecs/ad193x-spi.c                 | 12 ++--
- sound/soc/codecs/adau1372-spi.c               |  2 +-
- sound/soc/codecs/adau1373.c                   |  2 +-
- sound/soc/codecs/adau1701.c                   |  2 +-
- sound/soc/codecs/adau1761-i2c.c               | 10 ++--
- sound/soc/codecs/adau1761-spi.c               | 18 +++---
- sound/soc/codecs/adau1781-i2c.c               |  6 +-
- sound/soc/codecs/adau1781-spi.c               | 10 ++--
- sound/soc/codecs/adau1977-i2c.c               |  2 +-
- sound/soc/codecs/adau1977-spi.c               |  8 +--
- sound/soc/codecs/adau7002.c                   |  6 +-
- sound/soc/codecs/adau7118-hw.c                |  2 +-
- sound/soc/codecs/adau7118-i2c.c               |  2 +-
- sound/soc/codecs/adav801.c                    |  2 +-
- sound/soc/codecs/ads117x.c                    |  2 +-
- sound/soc/codecs/ak4104.c                     |  4 +-
- sound/soc/codecs/ak4118.c                     |  4 +-
- sound/soc/codecs/ak4375.c                     |  2 +-
- sound/soc/codecs/ak4458.c                     |  6 +-
- sound/soc/codecs/ak4554.c                     |  2 +-
- sound/soc/codecs/ak4613.c                     |  4 +-
- sound/soc/codecs/ak4619.c                     |  4 +-
- sound/soc/codecs/ak4642.c                     |  8 +--
- sound/soc/codecs/ak5386.c                     |  2 +-
- sound/soc/codecs/ak5558.c                     |  4 +-
- sound/soc/codecs/alc5623.c                    |  2 +-
- sound/soc/codecs/alc5632.c                    |  2 +-
- sound/soc/codecs/aw87390.c                    |  2 +-
- sound/soc/codecs/aw88399.c                    |  4 +-
- sound/soc/codecs/bd28623.c                    |  8 +--
- sound/soc/codecs/bt-sco.c                     |  6 +-
- sound/soc/codecs/chv3-codec.c                 |  2 +-
- sound/soc/codecs/cros_ec_codec.c              |  4 +-
- sound/soc/codecs/cs35l32.c                    |  5 +-
- sound/soc/codecs/cs35l33.c                    |  5 +-
- sound/soc/codecs/cs35l34.c                    |  4 +-
- sound/soc/codecs/cs35l35.c                    |  5 +-
- sound/soc/codecs/cs35l36.c                    |  5 +-
- sound/soc/codecs/cs35l41-i2c.c                |  7 +--
- sound/soc/codecs/cs35l41-spi.c                | 19 +++----
- sound/soc/codecs/cs35l45-i2c.c                |  2 +-
- sound/soc/codecs/cs35l45-spi.c                |  6 +-
- sound/soc/codecs/cs35l56-i2c.c                |  6 +-
- sound/soc/codecs/cs35l56-spi.c                |  8 +--
- sound/soc/codecs/cs4234.c                     |  2 +-
- sound/soc/codecs/cs4265.c                     |  2 +-
- sound/soc/codecs/cs4270.c                     |  2 +-
- sound/soc/codecs/cs4271.c                     |  2 +-
- sound/soc/codecs/cs42l42-i2c.c                | 17 +++---
- sound/soc/codecs/cs42l51-i2c.c                |  2 +-
- sound/soc/codecs/cs42l52.c                    |  4 +-
- sound/soc/codecs/cs42l56.c                    |  2 +-
- sound/soc/codecs/cs42l73.c                    |  5 +-
- sound/soc/codecs/cs42l83-i2c.c                |  8 +--
- sound/soc/codecs/cs42l84.c                    |  4 +-
- sound/soc/codecs/cs42xx8-i2c.c                |  4 +-
- sound/soc/codecs/cs42xx8-spi.c                |  4 +-
- sound/soc/codecs/cs43130.c                    | 15 +++--
- sound/soc/codecs/cs4341.c                     | 10 ++--
- sound/soc/codecs/cs4349.c                     |  5 +-
- sound/soc/codecs/cs48l32.c                    |  8 +--
- sound/soc/codecs/cs530x-i2c.c                 |  2 +-
- sound/soc/codecs/cs530x-spi.c                 | 16 +++---
- sound/soc/codecs/cs53l30.c                    |  5 +-
- sound/soc/codecs/cx2072x.c                    |  4 +-
- sound/soc/codecs/da7213.c                     |  6 +-
- sound/soc/codecs/da7219.c                     |  4 +-
- sound/soc/codecs/da9055.c                     |  2 +-
- sound/soc/codecs/dmic.c                       |  4 +-
- sound/soc/codecs/es7202.c                     |  2 +-
- sound/soc/codecs/es8311.c                     |  2 +-
- sound/soc/codecs/es8316.c                     | 10 ++--
- sound/soc/codecs/es8323.c                     |  2 +-
- sound/soc/codecs/es8326.c                     |  8 +--
- sound/soc/codecs/es8375.c                     |  9 ++-
- sound/soc/codecs/es8389.c                     |  2 +-
- sound/soc/codecs/es9039q2m.c                  |  2 +-
- sound/soc/codecs/fs210x.c                     |  4 +-
- sound/soc/codecs/gtm601.c                     |  6 +-
- sound/soc/codecs/hdac_hdmi.c                  |  3 +-
- sound/soc/codecs/ics43432.c                   |  4 +-
- sound/soc/codecs/idt821034.c                  |  4 +-
- sound/soc/codecs/inno_rk3036.c                |  8 +--
- sound/soc/codecs/jz4725b.c                    |  2 +-
- sound/soc/codecs/jz4740.c                     |  2 +-
- sound/soc/codecs/jz4760.c                     |  2 +-
- sound/soc/codecs/jz4770.c                     |  2 +-
- sound/soc/codecs/lochnagar-sc.c               |  2 +-
- sound/soc/codecs/lpass-rx-macro.c             |  1 -
- sound/soc/codecs/lpass-va-macro.c             |  2 +-
- sound/soc/codecs/lpass-wsa-macro.c            |  2 +-
- sound/soc/codecs/ma5311.c                     |  3 +-
- sound/soc/codecs/max9759.c                    |  2 +-
- sound/soc/codecs/max98088.c                   |  6 +-
- sound/soc/codecs/max98090.c                   |  6 +-
- sound/soc/codecs/max98095.c                   |  2 +-
- sound/soc/codecs/max98357a.c                  |  8 +--
- sound/soc/codecs/max98371.c                   |  3 +-
- sound/soc/codecs/max98373-i2c.c               |  7 +--
- sound/soc/codecs/max98373-sdw.c               |  8 +--
- sound/soc/codecs/max98388.c                   |  7 +--
- sound/soc/codecs/max98390.c                   |  9 ++-
- sound/soc/codecs/max98396.c                   | 11 ++--
- sound/soc/codecs/max98504.c                   |  2 +-
- sound/soc/codecs/max98520.c                   |  3 +-
- sound/soc/codecs/max9860.c                    |  2 +-
- sound/soc/codecs/max9867.c                    |  2 +-
- sound/soc/codecs/max98925.c                   |  2 +-
- sound/soc/codecs/max98926.c                   |  2 +-
- sound/soc/codecs/max98927.c                   |  7 +--
- sound/soc/codecs/msm8916-wcd-analog.c         |  1 -
- sound/soc/codecs/msm8916-wcd-digital.c        |  1 -
- sound/soc/codecs/mt6351.c                     |  4 +-
- sound/soc/codecs/mt6358.c                     |  6 +-
- sound/soc/codecs/mt6660.c                     |  8 +--
- sound/soc/codecs/nau8310.c                    |  6 +-
- sound/soc/codecs/nau8315.c                    |  8 +--
- sound/soc/codecs/nau8325.c                    |  4 +-
- sound/soc/codecs/nau8360.c                    |  6 +-
- sound/soc/codecs/nau8540.c                    |  4 +-
- sound/soc/codecs/nau8810.c                    |  6 +-
- sound/soc/codecs/nau8821.c                    |  8 +--
- sound/soc/codecs/nau8822.c                    |  2 +-
- sound/soc/codecs/nau8824.c                    |  8 +--
- sound/soc/codecs/nau8825.c                    |  8 +--
- sound/soc/codecs/ntp8835.c                    |  4 +-
- sound/soc/codecs/ntp8918.c                    |  4 +-
- sound/soc/codecs/pcm1681.c                    |  2 +-
- sound/soc/codecs/pcm1789-i2c.c                |  2 +-
- sound/soc/codecs/pcm179x-i2c.c                |  6 +-
- sound/soc/codecs/pcm179x-spi.c                | 20 +++----
- sound/soc/codecs/pcm186x-spi.c                |  8 +--
- sound/soc/codecs/pcm3060-i2c.c                |  4 +-
- sound/soc/codecs/pcm3060-spi.c                |  4 +-
- sound/soc/codecs/pcm3168a-i2c.c               |  8 +--
- sound/soc/codecs/pcm3168a-spi.c               |  6 +-
- sound/soc/codecs/pcm5102a.c                   |  2 +-
- sound/soc/codecs/pcm512x-i2c.c                | 24 ++++----
- sound/soc/codecs/pcm512x-spi.c                | 22 ++++----
- sound/soc/codecs/pcm6240.c                    | 38 ++++++-------
- sound/soc/codecs/peb2466.c                    |  4 +-
- sound/soc/codecs/rk3308_codec.c               |  6 +-
- sound/soc/codecs/rk3328_codec.c               |  8 +--
- sound/soc/codecs/rt1011.c                     |  4 +-
- sound/soc/codecs/rt1015.c                     |  4 +-
- sound/soc/codecs/rt1015p.c                    |  8 +--
- sound/soc/codecs/rt1016.c                     |  4 +-
- sound/soc/codecs/rt1019.c                     |  8 +--
- sound/soc/codecs/rt1305.c                     |  8 +--
- sound/soc/codecs/rt1308.c                     |  4 +-
- sound/soc/codecs/rt1318.c                     |  4 +-
- sound/soc/codecs/rt274.c                      |  6 +-
- sound/soc/codecs/rt286.c                      |  4 +-
- sound/soc/codecs/rt298.c                      |  4 +-
- sound/soc/codecs/rt5514-spi.c                 |  4 +-
- sound/soc/codecs/rt5514.c                     |  4 +-
- sound/soc/codecs/rt5616.c                     |  4 +-
- sound/soc/codecs/rt5631.c                     |  4 +-
- sound/soc/codecs/rt5640.c                     | 14 ++---
- sound/soc/codecs/rt5645.c                     | 14 ++---
- sound/soc/codecs/rt5651.c                     |  6 +-
- sound/soc/codecs/rt5659.c                     |  8 +--
- sound/soc/codecs/rt5660.c                     |  6 +-
- sound/soc/codecs/rt5663.c                     |  4 +-
- sound/soc/codecs/rt5665.c                     |  8 +--
- sound/soc/codecs/rt5668.c                     |  4 +-
- sound/soc/codecs/rt5670.c                     |  6 +-
- sound/soc/codecs/rt5677-spi.c                 |  8 +--
- sound/soc/codecs/rt5677.c                     |  5 +-
- sound/soc/codecs/rt5682-i2c.c                 |  4 +-
- sound/soc/codecs/rt5682s.c                    |  8 +--
- sound/soc/codecs/rt9120.c                     |  4 +-
- sound/soc/codecs/rt9123.c                     |  6 +-
- sound/soc/codecs/rt9123p.c                    |  6 +-
- sound/soc/codecs/rtq9124.c                    |  2 +-
- sound/soc/codecs/rtq9128.c                    |  2 +-
- sound/soc/codecs/sgtl5000.c                   |  3 +-
- sound/soc/codecs/simple-amplifier.c           |  8 +--
- sound/soc/codecs/simple-mux.c                 |  2 +-
- sound/soc/codecs/sma1303.c                    |  2 +-
- sound/soc/codecs/sma1307.c                    |  1 -
- sound/soc/codecs/spdif_receiver.c             |  2 +-
- sound/soc/codecs/spdif_transmitter.c          |  2 +-
- sound/soc/codecs/src4xxx-i2c.c                |  6 +-
- sound/soc/codecs/ssm2305.c                    |  2 +-
- sound/soc/codecs/ssm2518.c                    |  2 +-
- sound/soc/codecs/ssm2602-i2c.c                |  6 +-
- sound/soc/codecs/ssm2602-spi.c                |  2 +-
- sound/soc/codecs/ssm3515.c                    |  2 +-
- sound/soc/codecs/ssm4567.c                    |  6 +-
- sound/soc/codecs/sta32x.c                     |  2 +-
- sound/soc/codecs/sta350.c                     |  2 +-
- sound/soc/codecs/sta529.c                     |  2 +-
- sound/soc/codecs/sti-sas.c                    |  2 +-
- sound/soc/codecs/tas2552.c                    |  4 +-
- sound/soc/codecs/tas2562.c                    |  8 +--
- sound/soc/codecs/tas2764.c                    |  2 +-
- sound/soc/codecs/tas2770.c                    |  2 +-
- sound/soc/codecs/tas2780.c                    |  2 +-
- sound/soc/codecs/tas2781-i2c.c                | 47 ++++++++--------
- sound/soc/codecs/tas5086.c                    |  2 +-
- sound/soc/codecs/tas571x.c                    | 18 +++---
- sound/soc/codecs/tas5720.c                    |  8 +--
- sound/soc/codecs/tas5805m.c                   |  2 +-
- sound/soc/codecs/tas6424.c                    |  4 +-
- sound/soc/codecs/tas675x.c                    |  2 +-
- sound/soc/codecs/tda7419.c                    |  2 +-
- sound/soc/codecs/tfa9879.c                    |  2 +-
- sound/soc/codecs/tlv320adc3xxx.c              |  6 +-
- sound/soc/codecs/tlv320adcx140.c              |  8 +--
- sound/soc/codecs/tlv320aic23-i2c.c            |  3 +-
- sound/soc/codecs/tlv320aic31xx.c              |  4 +-
- sound/soc/codecs/tlv320aic32x4-spi.c          |  4 +-
- sound/soc/codecs/tlv320aic3x-i2c.c            |  4 +-
- sound/soc/codecs/tlv320aic3x-spi.c            | 14 ++---
- sound/soc/codecs/tlv320dac33.c                |  7 +--
- sound/soc/codecs/tpa6130a2.c                  |  4 +-
- sound/soc/codecs/ts3a227e.c                   |  6 +-
- sound/soc/codecs/tscs42xx.c                   |  4 +-
- sound/soc/codecs/tscs454.c                    |  2 +-
- sound/soc/codecs/uda1380.c                    |  2 +-
- sound/soc/codecs/wcd938x.c                    |  2 +-
- sound/soc/codecs/wcd939x.c                    |  2 +-
- sound/soc/codecs/wm8510.c                     |  2 +-
- sound/soc/codecs/wm8523.c                     |  2 +-
- sound/soc/codecs/wm8711.c                     |  2 +-
- sound/soc/codecs/wm8728.c                     |  2 +-
- sound/soc/codecs/wm8731-i2c.c                 |  2 +-
- sound/soc/codecs/wm8731-spi.c                 |  2 +-
- sound/soc/codecs/wm8737.c                     |  3 +-
- sound/soc/codecs/wm8741.c                     |  2 +-
- sound/soc/codecs/wm8750.c                     | 10 ++--
- sound/soc/codecs/wm8753.c                     |  2 +-
- sound/soc/codecs/wm8770.c                     |  2 +-
- sound/soc/codecs/wm8776.c                     |  2 +-
- sound/soc/codecs/wm8782.c                     |  2 +-
- sound/soc/codecs/wm8804-i2c.c                 |  8 +--
- sound/soc/codecs/wm8804-spi.c                 |  2 +-
- sound/soc/codecs/wm8903.c                     |  4 +-
- sound/soc/codecs/wm8904.c                     |  5 +-
- sound/soc/codecs/wm8940.c                     |  2 +-
- sound/soc/codecs/wm8960.c                     | 10 ++--
- sound/soc/codecs/wm8961.c                     |  6 +-
- sound/soc/codecs/wm8962.c                     |  2 +-
- sound/soc/codecs/wm8974.c                     |  4 +-
- sound/soc/codecs/wm8978.c                     |  2 +-
- sound/soc/codecs/wm8995.c                     |  1 -
- sound/soc/codecs/wsa883x.c                    |  1 -
- sound/soc/codecs/wsa885x.c                    |  9 +--
- sound/soc/codecs/zl38060.c                    |  8 +--
- sound/soc/dwc/dwc-i2s.c                       | 11 ++--
- sound/soc/fsl/eukrea-tlv320.c                 |  2 +-
- sound/soc/fsl/fsl-asoc-card.c                 | 34 +++++------
- sound/soc/fsl/fsl_asrc.c                      |  2 +-
- sound/soc/fsl/fsl_aud2htx.c                   |  4 +-
- sound/soc/fsl/fsl_dma.c                       |  4 +-
- sound/soc/fsl/fsl_easrc.c                     |  4 +-
- sound/soc/fsl/fsl_esai.c                      |  2 +-
- sound/soc/fsl/fsl_micfil.c                    |  2 +-
- sound/soc/fsl/fsl_mqs.c                       |  2 +-
- sound/soc/fsl/fsl_rpmsg.c                     | 14 ++---
- sound/soc/fsl/fsl_spdif.c                     | 14 ++---
- sound/soc/fsl/fsl_ssi.c                       |  2 +-
- sound/soc/fsl/fsl_xcvr.c                      |  4 +-
- sound/soc/fsl/imx-audmux.c                    |  4 +-
- sound/soc/fsl/imx-card.c                      |  4 +-
- sound/soc/fsl/imx-es8328.c                    |  2 +-
- sound/soc/fsl/imx-hdmi.c                      |  4 +-
- sound/soc/fsl/imx-sgtl5000.c                  |  2 +-
- sound/soc/fsl/lpc3xxx-i2s.c                   |  2 +-
- sound/soc/fsl/mpc5200_psc_ac97.c              |  6 +-
- sound/soc/fsl/mpc5200_psc_i2s.c               |  6 +-
- sound/soc/fsl/pcm030-audio-fabric.c           |  4 +-
- sound/soc/generic/audio-graph-card.c          | 10 ++--
- .../generic/audio-graph-card2-custom-sample.c |  4 +-
- sound/soc/generic/audio-graph-card2.c         |  4 +-
- sound/soc/generic/simple-card.c               | 10 ++--
- sound/soc/generic/test-component.c            | 18 +++---
- sound/soc/google/chv3-i2s.c                   |  2 +-
- sound/soc/hisilicon/hi6210-i2s.c              |  1 -
- sound/soc/img/img-i2s-in.c                    |  2 +-
- sound/soc/img/img-i2s-out.c                   |  2 +-
- sound/soc/img/img-parallel-out.c              |  2 +-
- sound/soc/img/img-spdif-in.c                  |  2 +-
- sound/soc/img/img-spdif-out.c                 |  2 +-
- sound/soc/img/pistachio-internal-dac.c        |  2 +-
- sound/soc/intel/atom/sst/sst_acpi.c           |  9 ++-
- sound/soc/intel/catpt/device.c                |  4 +-
- sound/soc/intel/keembay/kmb_platform.c        |  8 +--
- sound/soc/kirkwood/armada-370-db.c            |  6 +-
- sound/soc/loongson/loongson_card.c            |  8 +--
- sound/soc/loongson/loongson_i2s_plat.c        |  2 +-
- sound/soc/mediatek/common/mtk-btcvsd.c        |  4 +-
- sound/soc/mediatek/mt2701/mt2701-afe-pcm.c    |  2 +-
- sound/soc/mediatek/mt2701/mt2701-cs42448.c    |  4 +-
- sound/soc/mediatek/mt2701/mt2701-hdmi.c       |  2 +-
- sound/soc/mediatek/mt2701/mt2701-wm8960.c     |  4 +-
- sound/soc/mediatek/mt6797/mt6797-afe-pcm.c    |  4 +-
- sound/soc/mediatek/mt6797/mt6797-mt6351.c     |  4 +-
- sound/soc/mediatek/mt7986/mt7986-wm8960.c     |  2 +-
- sound/soc/mediatek/mt8173/mt8173-afe-pcm.c    |  2 +-
- sound/soc/mediatek/mt8173/mt8173-max98090.c   |  2 +-
- .../mediatek/mt8173/mt8173-rt5650-rt5514.c    |  2 +-
- .../mediatek/mt8173/mt8173-rt5650-rt5676.c    |  2 +-
- sound/soc/mediatek/mt8173/mt8173-rt5650.c     |  2 +-
- sound/soc/mediatek/mt8183/mt8183-afe-pcm.c    |  4 +-
- .../mediatek/mt8183/mt8183-da7219-max98357.c  |  2 +-
- .../mt8183/mt8183-mt6358-ts3a227-max98357.c   |  2 +-
- sound/soc/mediatek/mt8186/mt8186-afe-pcm.c    |  4 +-
- sound/soc/mediatek/mt8188/mt8188-afe-pcm.c    |  4 +-
- sound/soc/mediatek/mt8188/mt8188-mt6359.c     | 10 ++--
- sound/soc/mediatek/mt8189/mt8189-afe-pcm.c    |  4 +-
- sound/soc/mediatek/mt8189/mt8189-nau8825.c    | 12 ++--
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    |  4 +-
- .../mt8192/mt8192-mt6359-rt1015-rt5682.c      |  2 +-
- sound/soc/mediatek/mt8195/mt8195-afe-pcm.c    |  4 +-
- sound/soc/mediatek/mt8195/mt8195-mt6359.c     |  2 +-
- sound/soc/mediatek/mt8196/mt8196-afe-pcm.c    |  4 +-
- sound/soc/mediatek/mt8196/mt8196-nau8825.c    |  8 +--
- sound/soc/mediatek/mt8365/mt8365-afe-pcm.c    |  2 +-
- sound/soc/mediatek/mt8901/mt8901-afe-pcm.c    |  2 +-
- .../mediatek/mt8901/mt8901-sdw-legacy-mach.c  |  4 +-
- sound/soc/meson/aiu.c                         |  2 +-
- sound/soc/meson/axg-card.c                    |  3 +-
- sound/soc/meson/axg-frddr.c                   |  3 +-
- sound/soc/meson/axg-pdm.c                     |  3 +-
- sound/soc/meson/axg-spdifin.c                 |  3 +-
- sound/soc/meson/axg-spdifout.c                |  4 +-
- sound/soc/meson/axg-tdm-interface.c           |  4 +-
- sound/soc/meson/axg-tdmin.c                   |  3 +-
- sound/soc/meson/axg-tdmout.c                  |  3 +-
- sound/soc/meson/axg-toddr.c                   |  3 +-
- sound/soc/meson/g12a-toacodec.c               |  2 +-
- sound/soc/meson/g12a-tohdmitx.c               |  4 +-
- sound/soc/meson/gx-card.c                     |  3 +-
- sound/soc/meson/t9015.c                       |  6 +-
- sound/soc/mxs/mxs-saif.c                      |  2 +-
- sound/soc/mxs/mxs-sgtl5000.c                  |  2 +-
- sound/soc/pxa/mmp-sspa.c                      |  3 +-
- sound/soc/pxa/pxa-ssp.c                       |  2 +-
- sound/soc/pxa/pxa2xx-ac97.c                   |  6 +-
- sound/soc/qcom/apq8016_sbc.c                  |  6 +-
- sound/soc/qcom/apq8096.c                      |  5 +-
- sound/soc/qcom/lpass-apq8016.c                |  6 +-
- sound/soc/qcom/lpass-ipq806x.c                |  6 +-
- sound/soc/qcom/lpass-sc7180.c                 |  8 +--
- sound/soc/qcom/lpass-sc7280.c                 |  4 +-
- sound/soc/qcom/lpass-sm8650.c                 |  4 +-
- sound/soc/qcom/qaif-shikra.c                  |  2 +-
- sound/soc/qcom/qdsp6/q6adm.c                  |  2 +-
- sound/soc/qcom/qdsp6/q6afe-clocks.c           |  2 +-
- sound/soc/qcom/qdsp6/q6afe-dai.c              |  2 +-
- sound/soc/qcom/qdsp6/q6afe.c                  |  2 +-
- sound/soc/qcom/qdsp6/q6apm-dai.c              |  2 +-
- sound/soc/qcom/qdsp6/q6apm-lpass-dais.c       |  2 +-
- sound/soc/qcom/qdsp6/q6apm.c                  |  2 +-
- sound/soc/qcom/qdsp6/q6asm-dai.c              |  2 +-
- sound/soc/qcom/qdsp6/q6asm.c                  |  2 +-
- sound/soc/qcom/qdsp6/q6core.c                 |  2 +-
- sound/soc/qcom/qdsp6/q6prm-clocks.c           |  2 +-
- sound/soc/qcom/qdsp6/q6prm.c                  |  2 +-
- sound/soc/qcom/qdsp6/q6routing.c              |  2 +-
- sound/soc/qcom/qdsp6/q6usb.c                  |  2 +-
- sound/soc/qcom/sc7180.c                       |  8 +--
- sound/soc/qcom/sc7280.c                       |  2 +-
- sound/soc/qcom/sc8280xp.c                     |  3 +-
- sound/soc/qcom/sdm845.c                       |  2 +-
- sound/soc/qcom/sm8250.c                       |  3 +-
- sound/soc/qcom/storm.c                        |  2 +-
- sound/soc/qcom/x1e80100.c                     |  2 +-
- sound/soc/renesas/fsi.c                       |  6 +-
- sound/soc/renesas/rcar/core.c                 |  2 +-
- sound/soc/renesas/rcar/msiof.c                |  4 +-
- sound/soc/renesas/rz-ssi.c                    |  2 +-
- sound/soc/rockchip/rk3288_hdmi_analog.c       |  5 +-
- sound/soc/rockchip/rk3399_gru_sound.c         |  4 +-
- sound/soc/rockchip/rockchip_i2s.c             | 34 +++++------
- sound/soc/rockchip/rockchip_i2s_tdm.c         |  2 +-
- sound/soc/rockchip/rockchip_max98090.c        |  5 +-
- sound/soc/rockchip/rockchip_pdm.c             | 42 +++++++++-----
- sound/soc/rockchip/rockchip_rt5645.c          |  5 +-
- sound/soc/rockchip/rockchip_sai.c             |  4 +-
- sound/soc/rockchip/rockchip_spdif.c           | 56 ++++++++++++-------
- sound/soc/samsung/aries_wm8994.c              |  2 +-
- sound/soc/samsung/arndale.c                   |  6 +-
- sound/soc/samsung/i2s.c                       |  2 +-
- sound/soc/samsung/midas_wm1811.c              |  2 +-
- sound/soc/samsung/odroid.c                    | 10 ++--
- sound/soc/samsung/smdk_wm8994.c               |  2 +-
- sound/soc/samsung/snow.c                      |  8 +--
- sound/soc/samsung/tm2_wm5110.c                |  2 +-
- sound/soc/sdca/sdca_class_function.c          |  2 +-
- sound/soc/sof/imx/imx9.c                      |  3 +-
- sound/soc/sof/intel/bdw.c                     |  2 +-
- sound/soc/sof/intel/byt.c                     |  4 +-
- sound/soc/sof/mediatek/mt8186/mt8186.c        |  4 +-
- sound/soc/sof/mediatek/mt8195/mt8195.c        |  2 +-
- sound/soc/sof/sof-client-ipc-flood-test.c     |  2 +-
- .../soc/sof/sof-client-ipc-kernel-injector.c  |  2 +-
- sound/soc/sof/sof-client-ipc-msg-injector.c   |  2 +-
- sound/soc/sof/sof-client-probes.c             |  6 +-
- sound/soc/sophgo/cv1800b-sound-adc.c          |  1 -
- sound/soc/sophgo/cv1800b-tdm.c                |  1 -
- sound/soc/spacemit/k1_i2s.c                   |  4 +-
- sound/soc/sprd/sprd-mcdt.c                    |  2 +-
- sound/soc/sprd/sprd-pcm-dma.c                 |  4 +-
- sound/soc/starfive/jh7110_tdm.c               |  5 +-
- sound/soc/sti/sti_uniperif.c                  | 32 ++++++-----
- sound/soc/stm/stm32_adfsdm.c                  |  4 +-
- sound/soc/stm/stm32_i2s.c                     |  3 +-
- sound/soc/stm/stm32_sai.c                     |  3 +-
- sound/soc/stm/stm32_sai_sub.c                 | 13 +++--
- sound/soc/stm/stm32_spdifrx.c                 |  7 +--
- sound/soc/sunxi/sun4i-codec.c                 |  2 +-
- sound/soc/sunxi/sun4i-i2s.c                   |  2 +-
- sound/soc/sunxi/sun50i-codec-analog.c         |  2 +-
- sound/soc/sunxi/sun8i-codec-analog.c          |  2 +-
- sound/soc/sunxi/sun8i-codec.c                 |  2 +-
- sound/soc/tegra/tegra186_asrc.c               |  2 +-
- sound/soc/tegra/tegra186_dspk.c               |  2 +-
- sound/soc/tegra/tegra20_ac97.c                |  4 +-
- sound/soc/tegra/tegra20_das.c                 |  4 +-
- sound/soc/tegra/tegra20_i2s.c                 |  4 +-
- sound/soc/tegra/tegra20_spdif.c               |  4 +-
- sound/soc/tegra/tegra210_admaif.c             |  2 +-
- sound/soc/tegra/tegra210_adx.c                |  2 +-
- sound/soc/tegra/tegra210_ahub.c               |  2 +-
- sound/soc/tegra/tegra210_amx.c                |  2 +-
- sound/soc/tegra/tegra210_dmic.c               |  2 +-
- sound/soc/tegra/tegra210_i2s.c                |  2 +-
- sound/soc/tegra/tegra210_mixer.c              |  2 +-
- sound/soc/tegra/tegra210_mvc.c                |  2 +-
- sound/soc/tegra/tegra210_ope.c                |  2 +-
- sound/soc/tegra/tegra210_sfc.c                |  2 +-
- sound/soc/tegra/tegra30_ahub.c                |  2 +-
- sound/soc/tegra/tegra30_i2s.c                 |  2 +-
- sound/soc/tegra/tegra_asoc_machine.c          |  2 +-
- sound/soc/tegra/tegra_audio_graph_card.c      | 26 ++++++---
- sound/soc/ti/davinci-i2s.c                    |  6 +-
- sound/soc/ti/j721e-evm.c                      |  2 +-
- sound/soc/ti/omap-abe-twl6040.c               |  4 +-
- sound/soc/ti/omap-dmic.c                      |  2 +-
- sound/soc/ti/omap-mcbsp.c                     |  2 +-
- sound/soc/ti/omap-mcpdm.c                     |  2 +-
- sound/soc/ti/omap-twl4030.c                   |  4 +-
- sound/soc/ti/rx51.c                           |  4 +-
- sound/soc/uniphier/aio-ld11.c                 |  6 +-
- sound/soc/uniphier/aio-pxs2.c                 |  6 +-
- sound/soc/uniphier/evea.c                     |  8 +--
- sound/soc/ux500/ux500_msp_dai.c               |  4 +-
- sound/soc/xilinx/xlnx_formatter_pcm.c         |  4 +-
- sound/soc/xilinx/xlnx_i2s.c                   |  6 +-
- sound/soc/xilinx/xlnx_spdif.c                 |  4 +-
- sound/soc/xtensa/xtfpga-i2s.c                 |  4 +-
- 477 files changed, 1191 insertions(+), 1199 deletions(-)
-
-
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+diff --git a/sound/soc/codecs/ak5558.c b/sound/soc/codecs/ak5558.c
+index 9cebcaf8b74c..8e800ae1d34a 100644
+--- a/sound/soc/codecs/ak5558.c
++++ b/sound/soc/codecs/ak5558.c
+@@ -494,7 +494,7 @@ static int ak5558_i2c_probe(struct i2c_client *i2c)
+ 	return 0;
+ }
+ 
+-static const struct of_device_id ak5558_i2c_dt_ids[] __maybe_unused = {
++static const struct of_device_id ak5558_i2c_dt_ids[] = {
+ 	{ .compatible = "asahi-kasei,ak5558", .data = (void *) AK5558 },
+ 	{ .compatible = "asahi-kasei,ak5552", .data = (void *) AK5552 },
+ 	{ }
+@@ -504,7 +504,7 @@ MODULE_DEVICE_TABLE(of, ak5558_i2c_dt_ids);
+ static struct i2c_driver ak5558_i2c_driver = {
+ 	.driver = {
+ 		.name = "ak5558",
+-		.of_match_table = of_match_ptr(ak5558_i2c_dt_ids),
++		.of_match_table = ak5558_i2c_dt_ids,
+ 		.pm = pm_ptr(&ak5558_pm),
+ 	},
+ 	.probe = ak5558_i2c_probe,
+diff --git a/sound/soc/codecs/bd28623.c b/sound/soc/codecs/bd28623.c
+index 2c454de1bfda..ab26bdd98e2a 100644
+--- a/sound/soc/codecs/bd28623.c
++++ b/sound/soc/codecs/bd28623.c
+@@ -219,7 +219,7 @@ static int bd28623_probe(struct platform_device *pdev)
+ 					       &soc_dai_bd, 1);
+ }
+ 
+-static const struct of_device_id bd28623_of_match[] __maybe_unused = {
++static const struct of_device_id bd28623_of_match[] = {
+ 	{ .compatible = "rohm,bd28623", },
+ 	{}
+ };
+@@ -228,7 +228,7 @@ MODULE_DEVICE_TABLE(of, bd28623_of_match);
+ static struct platform_driver bd28623_codec_driver = {
+ 	.driver = {
+ 		.name = "bd28623",
+-		.of_match_table = of_match_ptr(bd28623_of_match),
++		.of_match_table = bd28623_of_match,
+ 	},
+ 	.probe  = bd28623_probe,
+ };
+diff --git a/sound/soc/codecs/cs42l42-i2c.c b/sound/soc/codecs/cs42l42-i2c.c
+index 6210fa0f3e4b..89fed8c5acf6 100644
+--- a/sound/soc/codecs/cs42l42-i2c.c
++++ b/sound/soc/codecs/cs42l42-i2c.c
+@@ -65,13 +65,13 @@ static const struct dev_pm_ops cs42l42_i2c_pm_ops = {
+ 	SYSTEM_SLEEP_PM_OPS(cs42l42_suspend, cs42l42_i2c_resume)
+ };
+ 
+-static const struct of_device_id __maybe_unused cs42l42_of_match[] = {
++static const struct of_device_id cs42l42_of_match[] = {
+ 	{ .compatible = "cirrus,cs42l42", },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, cs42l42_of_match);
+ 
+-static const struct acpi_device_id __maybe_unused cs42l42_acpi_match[] = {
++static const struct acpi_device_id cs42l42_acpi_match[] = {
+ 	{"10134242", 0,},
+ 	{}
+ };
+@@ -88,8 +88,8 @@ static struct i2c_driver cs42l42_i2c_driver = {
+ 	.driver = {
+ 		.name = "cs42l42",
+ 		.pm = pm_ptr(&cs42l42_i2c_pm_ops),
+-		.of_match_table = of_match_ptr(cs42l42_of_match),
+-		.acpi_match_table = ACPI_PTR(cs42l42_acpi_match),
++		.of_match_table = cs42l42_of_match,
++		.acpi_match_table = cs42l42_acpi_match,
+ 		},
+ 	.id_table = cs42l42_id,
+ 	.probe = cs42l42_i2c_probe,
+diff --git a/sound/soc/codecs/cs42l83-i2c.c b/sound/soc/codecs/cs42l83-i2c.c
+index 3d52f42bf991..e632e97a0fa2 100644
+--- a/sound/soc/codecs/cs42l83-i2c.c
++++ b/sound/soc/codecs/cs42l83-i2c.c
+@@ -216,7 +216,7 @@ static const struct dev_pm_ops cs42l83_i2c_pm_ops = {
+ 	SYSTEM_SLEEP_PM_OPS(cs42l42_suspend, cs42l83_i2c_resume)
+ };
+ 
+-static const struct of_device_id __maybe_unused cs42l83_of_match[] = {
++static const struct of_device_id cs42l83_of_match[] = {
+ 	{ .compatible = "cirrus,cs42l83", },
+ 	{}
+ };
+@@ -226,7 +226,7 @@ static struct i2c_driver cs42l83_i2c_driver = {
+ 	.driver = {
+ 		.name = "cs42l83",
+ 		.pm = pm_ptr(&cs42l83_i2c_pm_ops),
+-		.of_match_table = of_match_ptr(cs42l83_of_match),
++		.of_match_table = cs42l83_of_match,
+ 		},
+ 	.probe = cs42l83_i2c_probe,
+ 	.remove = cs42l83_i2c_remove,
+diff --git a/sound/soc/codecs/cs4341.c b/sound/soc/codecs/cs4341.c
+index a4347976866a..84194fed1550 100644
+--- a/sound/soc/codecs/cs4341.c
++++ b/sound/soc/codecs/cs4341.c
+@@ -222,7 +222,7 @@ static const struct snd_soc_component_driver soc_component_cs4341 = {
+ 	.endianness		= 1,
+ };
+ 
+-static const struct of_device_id __maybe_unused cs4341_dt_ids[] = {
++static const struct of_device_id cs4341_dt_ids[] = {
+ 	{ .compatible = "cirrus,cs4341a", },
+ 	{ }
+ };
+@@ -274,7 +274,7 @@ MODULE_DEVICE_TABLE(i2c, cs4341_i2c_id);
+ static struct i2c_driver cs4341_i2c_driver = {
+ 	.driver = {
+ 		.name = "cs4341-i2c",
+-		.of_match_table = of_match_ptr(cs4341_dt_ids),
++		.of_match_table = cs4341_dt_ids,
+ 	},
+ 	.probe = cs4341_i2c_probe,
+ 	.id_table = cs4341_i2c_id,
+@@ -330,7 +330,7 @@ MODULE_DEVICE_TABLE(spi, cs4341_spi_ids);
+ static struct spi_driver cs4341_spi_driver = {
+ 	.driver = {
+ 		.name = "cs4341-spi",
+-		.of_match_table = of_match_ptr(cs4341_dt_ids),
++		.of_match_table = cs4341_dt_ids,
+ 	},
+ 	.probe = cs4341_spi_probe,
+ 	.id_table = cs4341_spi_ids,
+diff --git a/sound/soc/codecs/gtm601.c b/sound/soc/codecs/gtm601.c
+index 1f165e46701f..19272fccf1e8 100644
+--- a/sound/soc/codecs/gtm601.c
++++ b/sound/soc/codecs/gtm601.c
+@@ -86,7 +86,7 @@ static int gtm601_platform_probe(struct platform_device *pdev)
+ 			(struct snd_soc_dai_driver *)dai_driver, 1);
+ }
+ 
+-static const struct of_device_id gtm601_codec_of_match[] __maybe_unused = {
++static const struct of_device_id gtm601_codec_of_match[] = {
+ 	{ .compatible = "option,gtm601", .data = (void *)&gtm601_dai },
+ 	{ .compatible = "broadmobi,bm818", .data = (void *)&bm818_dai },
+ 	{},
+@@ -96,7 +96,7 @@ MODULE_DEVICE_TABLE(of, gtm601_codec_of_match);
+ static struct platform_driver gtm601_codec_driver = {
+ 	.driver = {
+ 		.name = "gtm601",
+-		.of_match_table = of_match_ptr(gtm601_codec_of_match),
++		.of_match_table = gtm601_codec_of_match,
+ 	},
+ 	.probe = gtm601_platform_probe,
+ };
+diff --git a/sound/soc/codecs/inno_rk3036.c b/sound/soc/codecs/inno_rk3036.c
+index f5dcc6804db8..c237b899175a 100644
+--- a/sound/soc/codecs/inno_rk3036.c
++++ b/sound/soc/codecs/inno_rk3036.c
+@@ -444,7 +444,7 @@ static int rk3036_codec_platform_probe(struct platform_device *pdev)
+ 					       ARRAY_SIZE(rk3036_codec_dai_driver));
+ }
+ 
+-static const struct of_device_id rk3036_codec_of_match[] __maybe_unused = {
++static const struct of_device_id rk3036_codec_of_match[] = {
+ 	{ .compatible = "rockchip,rk3036-codec", },
+ 	{}
+ };
+@@ -453,7 +453,7 @@ MODULE_DEVICE_TABLE(of, rk3036_codec_of_match);
+ static struct platform_driver rk3036_codec_platform_driver = {
+ 	.driver = {
+ 		.name = "rk3036-codec-platform",
+-		.of_match_table = of_match_ptr(rk3036_codec_of_match),
++		.of_match_table = rk3036_codec_of_match,
+ 	},
+ 	.probe = rk3036_codec_platform_probe,
+ };
+diff --git a/sound/soc/codecs/mt6660.c b/sound/soc/codecs/mt6660.c
+index 0d77e7ddc048..83ec83e9c015 100644
+--- a/sound/soc/codecs/mt6660.c
++++ b/sound/soc/codecs/mt6660.c
+@@ -550,7 +550,7 @@ static const struct dev_pm_ops mt6660_dev_pm_ops = {
+ 	RUNTIME_PM_OPS(mt6660_i2c_runtime_suspend, mt6660_i2c_runtime_resume, NULL)
+ };
+ 
+-static const struct of_device_id __maybe_unused mt6660_of_id[] = {
++static const struct of_device_id mt6660_of_id[] = {
+ 	{ .compatible = "mediatek,mt6660",},
+ 	{},
+ };
+@@ -565,7 +565,7 @@ MODULE_DEVICE_TABLE(i2c, mt6660_i2c_id);
+ static struct i2c_driver mt6660_i2c_driver = {
+ 	.driver = {
+ 		.name = "mt6660",
+-		.of_match_table = of_match_ptr(mt6660_of_id),
++		.of_match_table = mt6660_of_id,
+ 		.pm = pm_ptr(&mt6660_dev_pm_ops),
+ 	},
+ 	.probe = mt6660_i2c_probe,
+diff --git a/sound/soc/codecs/pcm179x-spi.c b/sound/soc/codecs/pcm179x-spi.c
+index 1ad2d7bf7805..5a27fc8cc40f 100644
+--- a/sound/soc/codecs/pcm179x-spi.c
++++ b/sound/soc/codecs/pcm179x-spi.c
+@@ -29,7 +29,7 @@ static int pcm179x_spi_probe(struct spi_device *spi)
+ 	return pcm179x_common_init(&spi->dev, regmap);
+ }
+ 
+-static const struct of_device_id pcm179x_of_match[] __maybe_unused = {
++static const struct of_device_id pcm179x_of_match[] = {
+ 	{ .compatible = "ti,pcm1792a", },
+ 	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
+ 	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
+@@ -49,7 +49,7 @@ MODULE_DEVICE_TABLE(spi, pcm179x_spi_ids);
+ static struct spi_driver pcm179x_spi_driver = {
+ 	.driver = {
+ 		.name = "pcm179x",
+-		.of_match_table = of_match_ptr(pcm179x_of_match),
++		.of_match_table = pcm179x_of_match,
+ 	},
+ 	.id_table = pcm179x_spi_ids,
+ 	.probe = pcm179x_spi_probe,
+diff --git a/sound/soc/codecs/rk3308_codec.c b/sound/soc/codecs/rk3308_codec.c
+index 9cb327f5155d..85de64fcc529 100644
+--- a/sound/soc/codecs/rk3308_codec.c
++++ b/sound/soc/codecs/rk3308_codec.c
+@@ -1061,7 +1061,7 @@ static int rk3308_codec_platform_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
+-static const struct of_device_id __maybe_unused rk3308_codec_of_match[] = {
++static const struct of_device_id rk3308_codec_of_match[] = {
+ 	{ .compatible = "rockchip,rk3308-codec", },
+ 	{},
+ };
+diff --git a/sound/soc/codecs/rk3328_codec.c b/sound/soc/codecs/rk3328_codec.c
+index cc2e70a3a559..d0a2f286d6bc 100644
+--- a/sound/soc/codecs/rk3328_codec.c
++++ b/sound/soc/codecs/rk3328_codec.c
+@@ -495,7 +495,7 @@ static int rk3328_platform_probe(struct platform_device *pdev)
+ 					       ARRAY_SIZE(rk3328_dai));
+ }
+ 
+-static const struct of_device_id rk3328_codec_of_match[] __maybe_unused = {
++static const struct of_device_id rk3328_codec_of_match[] = {
+ 		{ .compatible = "rockchip,rk3328-codec", },
+ 		{},
+ };
+@@ -504,7 +504,7 @@ MODULE_DEVICE_TABLE(of, rk3328_codec_of_match);
+ static struct platform_driver rk3328_codec_driver = {
+ 	.driver = {
+ 		   .name = "rk3328-codec",
+-		   .of_match_table = of_match_ptr(rk3328_codec_of_match),
++		   .of_match_table = rk3328_codec_of_match,
+ 	},
+ 	.probe = rk3328_platform_probe,
+ };
+diff --git a/sound/soc/codecs/rt1019.c b/sound/soc/codecs/rt1019.c
+index 56605a018c0c..7dba62d084cd 100644
+--- a/sound/soc/codecs/rt1019.c
++++ b/sound/soc/codecs/rt1019.c
+@@ -555,7 +555,7 @@ static const struct i2c_device_id rt1019_i2c_id[] = {
+ };
+ MODULE_DEVICE_TABLE(i2c, rt1019_i2c_id);
+ 
+-static const struct of_device_id rt1019_of_match[] __maybe_unused = {
++static const struct of_device_id rt1019_of_match[] = {
+ 	{ .compatible = "realtek,rt1019", },
+ 	{ }
+ };
+@@ -605,7 +605,7 @@ static int rt1019_i2c_probe(struct i2c_client *i2c)
+ static struct i2c_driver rt1019_i2c_driver = {
+ 	.driver = {
+ 		.name = "rt1019",
+-		.of_match_table = of_match_ptr(rt1019_of_match),
++		.of_match_table = rt1019_of_match,
+ 		.acpi_match_table = ACPI_PTR(rt1019_acpi_match),
+ 	},
+ 	.probe = rt1019_i2c_probe,
+diff --git a/sound/soc/codecs/rt9120.c b/sound/soc/codecs/rt9120.c
+index 5dc34034dd1d..aad752f60786 100644
+--- a/sound/soc/codecs/rt9120.c
++++ b/sound/soc/codecs/rt9120.c
+@@ -641,7 +641,7 @@ static const struct dev_pm_ops rt9120_pm_ops = {
+ 	RUNTIME_PM_OPS(rt9120_runtime_suspend, rt9120_runtime_resume, NULL)
+ };
+ 
+-static const struct of_device_id __maybe_unused rt9120_device_table[] = {
++static const struct of_device_id rt9120_device_table[] = {
+ 	{ .compatible = "richtek,rt9120", },
+ 	{ }
+ };
+diff --git a/sound/soc/codecs/src4xxx-i2c.c b/sound/soc/codecs/src4xxx-i2c.c
+index 4157f7787801..f1e5fc949926 100644
+--- a/sound/soc/codecs/src4xxx-i2c.c
++++ b/sound/soc/codecs/src4xxx-i2c.c
+@@ -23,7 +23,7 @@ static const struct i2c_device_id src4xxx_i2c_ids[] = {
+ };
+ MODULE_DEVICE_TABLE(i2c, src4xxx_i2c_ids);
+ 
+-static const struct of_device_id src4xxx_of_match[] __maybe_unused = {
++static const struct of_device_id src4xxx_of_match[] = {
+ 	{ .compatible = "ti,src4392", },
+ 	{ }
+ };
+@@ -33,7 +33,7 @@ MODULE_DEVICE_TABLE(of, src4xxx_of_match);
+ static struct i2c_driver src4xxx_i2c_driver = {
+ 	.driver = {
+ 		.name = "src4xxx",
+-		.of_match_table = of_match_ptr(src4xxx_of_match),
++		.of_match_table = src4xxx_of_match,
+ 	},
+ 	.probe = src4xxx_i2c_probe,
+ 	.id_table = src4xxx_i2c_ids,
+diff --git a/sound/soc/codecs/tas571x.c b/sound/soc/codecs/tas571x.c
+index d6c5a8874cd8..48b0a0d1deb2 100644
+--- a/sound/soc/codecs/tas571x.c
++++ b/sound/soc/codecs/tas571x.c
+@@ -1058,7 +1058,7 @@ static void tas571x_i2c_remove(struct i2c_client *client)
+ 	regulator_bulk_disable(priv->chip->num_supply_names, priv->supplies);
+ }
+ 
+-static const struct of_device_id tas571x_of_match[] __maybe_unused = {
++static const struct of_device_id tas571x_of_match[] = {
+ 	{ .compatible = "ti,tas5707", .data = &tas5707_chip, },
+ 	{ .compatible = "ti,tas5711", .data = &tas5711_chip, },
+ 	{ .compatible = "ti,tas5717", .data = &tas5717_chip, },
+@@ -1085,7 +1085,7 @@ MODULE_DEVICE_TABLE(i2c, tas571x_i2c_id);
+ static struct i2c_driver tas571x_i2c_driver = {
+ 	.driver = {
+ 		.name = "tas571x",
+-		.of_match_table = of_match_ptr(tas571x_of_match),
++		.of_match_table = tas571x_of_match,
+ 	},
+ 	.probe = tas571x_i2c_probe,
+ 	.remove = tas571x_i2c_remove,
+diff --git a/sound/soc/codecs/wm8961.c b/sound/soc/codecs/wm8961.c
+index 13716035a6e9..8b34395c0637 100644
+--- a/sound/soc/codecs/wm8961.c
++++ b/sound/soc/codecs/wm8961.c
+@@ -989,7 +989,7 @@ static const struct i2c_device_id wm8961_i2c_id[] = {
+ };
+ MODULE_DEVICE_TABLE(i2c, wm8961_i2c_id);
+ 
+-static const struct of_device_id wm8961_of_match[] __maybe_unused = {
++static const struct of_device_id wm8961_of_match[] = {
+ 	{ .compatible = "wlf,wm8961", },
+ 	{ }
+ };
+@@ -998,7 +998,7 @@ MODULE_DEVICE_TABLE(of, wm8961_of_match);
+ static struct i2c_driver wm8961_i2c_driver = {
+ 	.driver = {
+ 		.name = "wm8961",
+-		.of_match_table = of_match_ptr(wm8961_of_match),
++		.of_match_table = wm8961_of_match,
+ 	},
+ 	.probe = wm8961_i2c_probe,
+ 	.id_table = wm8961_i2c_id,
+diff --git a/sound/soc/codecs/zl38060.c b/sound/soc/codecs/zl38060.c
+index fc67999c84e4..a9bf18f80714 100644
+--- a/sound/soc/codecs/zl38060.c
++++ b/sound/soc/codecs/zl38060.c
+@@ -615,7 +615,7 @@ static int zl38_spi_probe(struct spi_device *spi)
+ 					       &zl38_dai, 1);
+ }
+ 
+-static const struct of_device_id zl38_dt_ids[] __maybe_unused = {
++static const struct of_device_id zl38_dt_ids[] = {
+ 	{ .compatible = "mscc,zl38060", },
+ 	{ /* sentinel */ }
+ };
+@@ -630,7 +630,7 @@ MODULE_DEVICE_TABLE(spi, zl38_spi_ids);
+ static struct spi_driver zl38060_spi_driver = {
+ 	.driver	= {
+ 		.name = DRV_NAME,
+-		.of_match_table = of_match_ptr(zl38_dt_ids),
++		.of_match_table = zl38_dt_ids,
+ 	},
+ 	.probe = zl38_spi_probe,
+ 	.id_table = zl38_spi_ids,
+diff --git a/sound/soc/kirkwood/armada-370-db.c b/sound/soc/kirkwood/armada-370-db.c
+index a60aa78d316e..304cdb6d8f27 100644
+--- a/sound/soc/kirkwood/armada-370-db.c
++++ b/sound/soc/kirkwood/armada-370-db.c
+@@ -164,7 +164,7 @@ static int a370db_probe(struct platform_device *pdev)
+ 	return devm_snd_soc_register_card(card->dev, card);
+ }
+ 
+-static const struct of_device_id a370db_dt_ids[] __maybe_unused = {
++static const struct of_device_id a370db_dt_ids[] = {
+ 	{ .compatible = "marvell,a370db-audio" },
+ 	{ },
+ };
+@@ -173,7 +173,7 @@ MODULE_DEVICE_TABLE(of, a370db_dt_ids);
+ static struct platform_driver a370db_driver = {
+ 	.driver		= {
+ 		.name	= "a370db-audio",
+-		.of_match_table = of_match_ptr(a370db_dt_ids),
++		.of_match_table = a370db_dt_ids,
+ 	},
+ 	.probe		= a370db_probe,
+ };
+diff --git a/sound/soc/meson/t9015.c b/sound/soc/meson/t9015.c
+index 8665dc82a113..3e03df893f4a 100644
+--- a/sound/soc/meson/t9015.c
++++ b/sound/soc/meson/t9015.c
+@@ -297,7 +297,7 @@ static int t9015_probe(struct platform_device *pdev)
+ 					       &t9015_dai, 1);
+ }
+ 
+-static const struct of_device_id t9015_ids[] __maybe_unused = {
++static const struct of_device_id t9015_ids[] = {
+ 	{ .compatible = "amlogic,t9015", },
+ 	{ }
+ };
+@@ -306,7 +306,7 @@ MODULE_DEVICE_TABLE(of, t9015_ids);
+ static struct platform_driver t9015_driver = {
+ 	.driver = {
+ 		.name = "t9015-codec",
+-		.of_match_table = of_match_ptr(t9015_ids),
++		.of_match_table = t9015_ids,
+ 	},
+ 	.probe = t9015_probe,
+ };
+diff --git a/sound/soc/qcom/apq8016_sbc.c b/sound/soc/qcom/apq8016_sbc.c
+index 44767fbaef2b..f2dc9a93beb5 100644
+--- a/sound/soc/qcom/apq8016_sbc.c
++++ b/sound/soc/qcom/apq8016_sbc.c
+@@ -334,7 +334,7 @@ static int apq8016_sbc_platform_probe(struct platform_device *pdev)
+ 	return devm_snd_soc_register_card(&pdev->dev, card);
+ }
+ 
+-static const struct of_device_id apq8016_sbc_device_id[] __maybe_unused = {
++static const struct of_device_id apq8016_sbc_device_id[] = {
+ 	{ .compatible = "qcom,apq8016-sbc-sndcard", .data = apq8016_sbc_add_ops },
+ 	{ .compatible = "qcom,msm8916-qdsp6-sndcard", .data = msm8916_qdsp6_add_ops },
+ 	{},
+@@ -344,7 +344,7 @@ MODULE_DEVICE_TABLE(of, apq8016_sbc_device_id);
+ static struct platform_driver apq8016_sbc_platform_driver = {
+ 	.driver = {
+ 		.name = "qcom-apq8016-sbc",
+-		.of_match_table = of_match_ptr(apq8016_sbc_device_id),
++		.of_match_table = apq8016_sbc_device_id,
+ 	},
+ 	.probe = apq8016_sbc_platform_probe,
+ };
+diff --git a/sound/soc/qcom/lpass-apq8016.c b/sound/soc/qcom/lpass-apq8016.c
+index 5f5d49c70e22..aafb14904d74 100644
+--- a/sound/soc/qcom/lpass-apq8016.c
++++ b/sound/soc/qcom/lpass-apq8016.c
+@@ -288,7 +288,7 @@ static const struct lpass_variant apq8016_data = {
+ 	.free_dma_channel	= apq8016_lpass_free_dma_channel,
+ };
+ 
+-static const struct of_device_id apq8016_lpass_cpu_device_id[] __maybe_unused = {
++static const struct of_device_id apq8016_lpass_cpu_device_id[] = {
+ 	{ .compatible = "qcom,lpass-cpu-apq8016", .data = &apq8016_data },
+ 	{ .compatible = "qcom,apq8016-lpass-cpu", .data = &apq8016_data },
+ 	{}
+@@ -298,7 +298,7 @@ MODULE_DEVICE_TABLE(of, apq8016_lpass_cpu_device_id);
+ static struct platform_driver apq8016_lpass_cpu_platform_driver = {
+ 	.driver	= {
+ 		.name		= "apq8016-lpass-cpu",
+-		.of_match_table	= of_match_ptr(apq8016_lpass_cpu_device_id),
++		.of_match_table	= apq8016_lpass_cpu_device_id,
+ 	},
+ 	.probe	= asoc_qcom_lpass_cpu_platform_probe,
+ 	.remove = asoc_qcom_lpass_cpu_platform_remove,
+diff --git a/sound/soc/qcom/lpass-ipq806x.c b/sound/soc/qcom/lpass-ipq806x.c
+index e57d29ea4ce7..86ada6bec203 100644
+--- a/sound/soc/qcom/lpass-ipq806x.c
++++ b/sound/soc/qcom/lpass-ipq806x.c
+@@ -160,7 +160,7 @@ static const struct lpass_variant ipq806x_data = {
+ 	.free_dma_channel	= ipq806x_lpass_free_dma_channel,
+ };
+ 
+-static const struct of_device_id ipq806x_lpass_cpu_device_id[] __maybe_unused = {
++static const struct of_device_id ipq806x_lpass_cpu_device_id[] = {
+ 	{ .compatible = "qcom,lpass-cpu", .data = &ipq806x_data },
+ 	{}
+ };
+@@ -169,7 +169,7 @@ MODULE_DEVICE_TABLE(of, ipq806x_lpass_cpu_device_id);
+ static struct platform_driver ipq806x_lpass_cpu_platform_driver = {
+ 	.driver	= {
+ 		.name		= "lpass-cpu",
+-		.of_match_table	= of_match_ptr(ipq806x_lpass_cpu_device_id),
++		.of_match_table	= ipq806x_lpass_cpu_device_id,
+ 	},
+ 	.probe	= asoc_qcom_lpass_cpu_platform_probe,
+ 	.remove = asoc_qcom_lpass_cpu_platform_remove,
+diff --git a/sound/soc/qcom/lpass-sc7180.c b/sound/soc/qcom/lpass-sc7180.c
+index 8c727fbfef98..f96dab8d188c 100644
+--- a/sound/soc/qcom/lpass-sc7180.c
++++ b/sound/soc/qcom/lpass-sc7180.c
+@@ -304,7 +304,7 @@ static const struct lpass_variant sc7180_data = {
+ 	.free_dma_channel	= sc7180_lpass_free_dma_channel,
+ };
+ 
+-static const struct of_device_id sc7180_lpass_cpu_device_id[] __maybe_unused = {
++static const struct of_device_id sc7180_lpass_cpu_device_id[] = {
+ 	{.compatible = "qcom,sc7180-lpass-cpu", .data = &sc7180_data},
+ 	{}
+ };
+@@ -313,7 +313,7 @@ MODULE_DEVICE_TABLE(of, sc7180_lpass_cpu_device_id);
+ static struct platform_driver sc7180_lpass_cpu_platform_driver = {
+ 	.driver = {
+ 		.name = "sc7180-lpass-cpu",
+-		.of_match_table = of_match_ptr(sc7180_lpass_cpu_device_id),
++		.of_match_table = sc7180_lpass_cpu_device_id,
+ 		.pm = pm_ptr(&sc7180_lpass_pm_ops),
+ 	},
+ 	.probe = asoc_qcom_lpass_cpu_platform_probe,
+diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
+index 32f10b1d0d22..6dbc6067fd92 100644
+--- a/sound/soc/rockchip/rockchip_i2s.c
++++ b/sound/soc/rockchip/rockchip_i2s.c
+@@ -659,7 +659,7 @@ static const struct rk_i2s_pins rk3399_i2s_pins = {
+ 	.shift = 11,
+ };
+ 
+-static const struct of_device_id rockchip_i2s_match[] __maybe_unused = {
++static const struct of_device_id rockchip_i2s_match[] = {
+ 	{ .compatible = "rockchip,px30-i2s", },
+ 	{ .compatible = "rockchip,rk1808-i2s", },
+ 	{ .compatible = "rockchip,rk3036-i2s", },
+@@ -864,7 +864,7 @@ static struct platform_driver rockchip_i2s_driver = {
+ 	.probe = rockchip_i2s_probe,
+ 	.driver = {
+ 		.name = DRV_NAME,
+-		.of_match_table = of_match_ptr(rockchip_i2s_match),
++		.of_match_table = rockchip_i2s_match,
+ 		.pm = pm_ptr(&rockchip_i2s_pm_ops),
+ 	},
+ };
+diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
+index e60cd99a7905..bb733d0b36d1 100644
+--- a/sound/soc/rockchip/rockchip_pdm.c
++++ b/sound/soc/rockchip/rockchip_pdm.c
+@@ -534,7 +534,7 @@ static const struct regmap_config rockchip_pdm_regmap_config = {
+ 	.cache_type = REGCACHE_FLAT,
+ };
+ 
+-static const struct of_device_id rockchip_pdm_match[] __maybe_unused = {
++static const struct of_device_id rockchip_pdm_match[] = {
+ 	{ .compatible = "rockchip,pdm",
+ 	  .data = (void *)RK_PDM_RK3229 },
+ 	{ .compatible = "rockchip,px30-pdm",
+@@ -698,7 +698,7 @@ static struct platform_driver rockchip_pdm_driver = {
+ 	.remove = rockchip_pdm_remove,
+ 	.driver = {
+ 		.name = "rockchip-pdm",
+-		.of_match_table = of_match_ptr(rockchip_pdm_match),
++		.of_match_table = rockchip_pdm_match,
+ 		.pm = pm_ptr(&rockchip_pdm_pm_ops),
+ 	},
+ };
+diff --git a/sound/soc/ti/davinci-i2s.c b/sound/soc/ti/davinci-i2s.c
+index 287e4c0ea7e9..839a74ab7d2b 100644
+--- a/sound/soc/ti/davinci-i2s.c
++++ b/sound/soc/ti/davinci-i2s.c
+@@ -921,7 +921,7 @@ static void davinci_i2s_remove(struct platform_device *pdev)
+ 	clk_disable_unprepare(dev->ext_clk);
+ }
+ 
+-static const struct of_device_id davinci_i2s_match[] __maybe_unused = {
++static const struct of_device_id davinci_i2s_match[] = {
+ 	{ .compatible = "ti,da850-mcbsp" },
+ 	{},
+ };
+@@ -932,7 +932,7 @@ static struct platform_driver davinci_mcbsp_driver = {
+ 	.remove		= davinci_i2s_remove,
+ 	.driver		= {
+ 		.name	= "davinci-mcbsp",
+-		.of_match_table = of_match_ptr(davinci_i2s_match),
++		.of_match_table = davinci_i2s_match,
+ 	},
+ };
+ 
+diff --git a/sound/soc/uniphier/aio-ld11.c b/sound/soc/uniphier/aio-ld11.c
+index a041ce8e23a4..5af23c398a8f 100644
+--- a/sound/soc/uniphier/aio-ld11.c
++++ b/sound/soc/uniphier/aio-ld11.c
+@@ -328,7 +328,7 @@ static const struct uniphier_aio_chip_spec uniphier_aio_ld20_spec = {
+ 	.addr_ext  = 1,
+ };
+ 
+-static const struct of_device_id uniphier_aio_of_match[] __maybe_unused = {
++static const struct of_device_id uniphier_aio_of_match[] = {
+ 	{
+ 		.compatible = "socionext,uniphier-ld11-aio",
+ 		.data = &uniphier_aio_ld11_spec,
+@@ -344,7 +344,7 @@ MODULE_DEVICE_TABLE(of, uniphier_aio_of_match);
+ static struct platform_driver uniphier_aio_driver = {
+ 	.driver = {
+ 		.name = "snd-uniphier-aio-ld11",
+-		.of_match_table = of_match_ptr(uniphier_aio_of_match),
++		.of_match_table = uniphier_aio_of_match,
+ 	},
+ 	.probe    = uniphier_aio_probe,
+ 	.remove = uniphier_aio_remove,
+diff --git a/sound/soc/uniphier/aio-pxs2.c b/sound/soc/uniphier/aio-pxs2.c
+index 889f64b2c01f..502674223a67 100644
+--- a/sound/soc/uniphier/aio-pxs2.c
++++ b/sound/soc/uniphier/aio-pxs2.c
+@@ -241,7 +241,7 @@ static const struct uniphier_aio_chip_spec uniphier_aio_pxs2_spec = {
+ 	.addr_ext  = 0,
+ };
+ 
+-static const struct of_device_id uniphier_aio_of_match[] __maybe_unused = {
++static const struct of_device_id uniphier_aio_of_match[] = {
+ 	{
+ 		.compatible = "socionext,uniphier-pxs2-aio",
+ 		.data = &uniphier_aio_pxs2_spec,
+@@ -253,7 +253,7 @@ MODULE_DEVICE_TABLE(of, uniphier_aio_of_match);
+ static struct platform_driver uniphier_aio_driver = {
+ 	.driver = {
+ 		.name = "snd-uniphier-aio-pxs2",
+-		.of_match_table = of_match_ptr(uniphier_aio_of_match),
++		.of_match_table = uniphier_aio_of_match,
+ 	},
+ 	.probe    = uniphier_aio_probe,
+ 	.remove = uniphier_aio_remove,
+diff --git a/sound/soc/uniphier/evea.c b/sound/soc/uniphier/evea.c
+index d5f29737b945..5783a6e7c218 100644
+--- a/sound/soc/uniphier/evea.c
++++ b/sound/soc/uniphier/evea.c
+@@ -548,7 +548,7 @@ static void evea_remove(struct platform_device *pdev)
+ 	clk_disable_unprepare(evea->clk);
+ }
+ 
+-static const struct of_device_id evea_of_match[] __maybe_unused = {
++static const struct of_device_id evea_of_match[] = {
+ 	{ .compatible = "socionext,uniphier-evea", },
+ 	{}
+ };
+@@ -557,7 +557,7 @@ MODULE_DEVICE_TABLE(of, evea_of_match);
+ static struct platform_driver evea_codec_driver = {
+ 	.driver = {
+ 		.name = DRV_NAME,
+-		.of_match_table = of_match_ptr(evea_of_match),
++		.of_match_table = evea_of_match,
+ 	},
+ 	.probe  = evea_probe,
+ 	.remove = evea_remove,
 -- 
 2.56.0.rc1
 
