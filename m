@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839992;
-	b=GJuGHoASJlsP0dEu0iyur0lSnzmCE6PFuOdTgbA80x+jnIR8szSjZYJLTaH6Te9dE3Dj
-	 Z3FUcyCzW0Cze2UvNkewZCqiqQvnGyzXGYL0kunzGgITEpghODoCpDKXlpYV3o/+eXsNX
-	 zWLSmEZmybIQ2wNMr+IBmr1eNiOMxRnW/S+JrGx2JKGpshGLrM+Q4zaImlfclw1EsNva8
-	 5qtISWLz4Vj19fN5P9WDwAxXvoUFpesCXdfR1CNDFFcTw47J860rqcRSsiTYjonr2jA1V
-	 d6TodiMTBZMtz96/b95heGLl7qryMXFHkMYDY9fqKOjKSdl0dCwRTJGsNwaW2cFnDnw==
+	t=1797848222;
+	b=lMVj8F3soIdGZIUjsUobstREKl0Y5bA8W0PUdL+ifHVc73fQGA6kI8jKOsaMTazvuivL
+	 70xuf+nUKB8lykAVfOiUe2rfXLD/xduDl1FfB1ZjaG1PmyUXrUNiBfrnxvsIosb+45LfV
+	 wblA4l9ftt5tolDuKFwAbkrhXHVchB0s4OE2Icgm4n9UKs9XeTb6Sd1bgyeaQ/2ylIH2r
+	 bRpFtD+1yD3SQM4gZP3GgMMKt9eUGmK0fvQ/qtBPZF4m4Fgi4az+Yl7WZKp2Kp2sN2ANM
+	 /pZz+gR08KBhwCZGw+oV1JN5XtBbNwH9pcmbuNQDX/RtEezDcGRwpPdB8HjmFRgSLwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848222;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gYNP0Se8AxK5pgOkisYD1dibRPGqSK6f2C3SSwaDZ5c=;
-	b=d5xooRjjZD3BjtaUw6DaWQpLqMTkqB/05gnfMg520/ptcbBu3iRdm5QMen4uEz0dalKc
-	 JcC9HDn0Mq1EeGIcq42//qco55u0cUfMGpMqdfcjAbmTo1kJG+LeMj/oxxQZfQnDuGEOB
-	 BBV7/NF+5DlHqc+SjH/cuMiwfCzgdBdQv0nr4jRwca8SqLtGXrhKBl8bpj77sABWaB+Cw
-	 4aIqhU4nKP4fBbreJ5gLW42GGHg9Veh32NrLJY05QvF+bsmCcPoEi/fKgok/83IaI1LjR
-	 HTB+JAMMu0ZHQBvlxx5itpKJ7Ijd1mzyhB5StHy4nz2qofsjLHtm7CSdUD7elcRNjig==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Pyh4A/jMgNivLfZFxJEzq6ire6rT2EfPe7bIVy7RuxQ=;
+	b=mlHsAPBodns4xYZl7rrz3mlQE4vrjk4bTttqrurkQDPwmCNGtgDpnI+gj7b9+KdQqW4E
+	 sw4xIc17C8xquL63kNBFy1j52uhW/boI3QVzT3wcq8XsuF9Fbv3qjCMhZSngn9W0Dz3ye
+	 glv70J1vDAof8NCtvtHo8ow2rmemja1rfjrMoxqTyRqHkpLebiyzwvd0L0TWQRxjZTVdO
+	 6+X56xkyuZIliznZPwSDXETEZvNyZ1FnHldqN4cMhzvdmHiR+p16KEi7W+v1Shw5ERfvl
+	 /IeBWXdaoZdPyPzdfiQAUJVddlwBaEcjt+kw+o0MrRg0W6p4WnPTr2cx29E0cizUKYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MYselvmZ;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aI+0tW2/";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACF0606A31A
-	for <asahi@lists.linux.dev>; Mon, 21 Dec 2026 07:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACF0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338EF606A332
+	for <asahi@lists.linux.dev>; Mon, 21 Dec 2026 10:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338EF606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MYselvmZ
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso476707f8f.3
-        for <asahi@lists.linux.dev>; Sun, 20 Dec 2026 23:59:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aI+0tW2/
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso25215495e9.2
+        for <asahi@lists.linux.dev>; Mon, 21 Dec 2026 02:17:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797839990; x=1798444790; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gYNP0Se8AxK5pgOkisYD1dibRPGqSK6f2C3SSwaDZ5c=;
-        b=MYselvmZgM8CzSHCsp6/E66xduM7B/smCbiiCSLr58dPHsHEpI4ryomQ0IEx7RXpq1
-         52WbGTpHTx5U3qn7XFro20UxOXX+ZB3SFRVjtgtcoO/ce71+nD7hb9fDjZLuzTTg1mpU
-         cYAa22Ev4vDcMAjB523Vygb0lOxb8+oWSaEnVqg4C9wq2XYkn8dYRssblynbOUnJQKxb
-         CsEAh7+0orgEXlGXBJOIvRraRX5E4BuXu11ZxGdlE0iBa4Z+kPest8Vp4Cuxq7N6ZH6v
-         iWAkvwx+0bGUre9Uz9Hq/+P3WWxIj/aTi70Aso6YuT7ODUxI4EBi6YWIWqevOeRNQT8B
-         wXYw==
+        d=gmail.com; s=20260707; t=1797848220; x=1798453020; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Pyh4A/jMgNivLfZFxJEzq6ire6rT2EfPe7bIVy7RuxQ=;
+        b=aI+0tW2/5v9uKVakEhacJKFgeuYz55QiTiEPdgbHUt7n6U5MpYYJEejPqXHxFVRtXj
+         /IajpzcB/Hh9puSrE2pU2P22KwQXhWNV6+kNz+s5r13+abwSEN7zf+xrEsCz6H394Qqd
+         7KBmiB5aVyGW32H/nbEgsy+opowclHTRLjMjelCz3Yg9EGoS7kNvuOuEiXfSBrXu6lMR
+         MQbKx2BvViKiX2SZUyZNV01y8eE3xnW27sCN0Ec/2bWNS4Ex7Ft+m+gDaQhTg344dfW5
+         +Q9qopM53cJQ6welCp0pS+th40ysd0QqPED9svyJfp+gFoHF2v1Hs6xGngZ/hCS2u0ZQ
+         FrOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839990; x=1798444790;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gYNP0Se8AxK5pgOkisYD1dibRPGqSK6f2C3SSwaDZ5c=;
-        b=NZ73jbbDmZgBVxPK6NvjYkixhWkk9Aw2vFBh6NqmVRl+wCVtm3pfNd4oG4Yz2sAJrA
-         6JNg2SM7mEWNwO2JOMII7mAfBSEl6VJgT0GRG/nyNzYVUYJCVxHvOmoqAf1PhMoWVCWm
-         LgFpZUqLgowCDCRcTHLO0pYJJU0ZsBuvFhfD0qaxBRrw/BSiG5fas5eQFn+SGWc/2qeZ
-         +pT5jFp4FNz6KKCC9jGrKOUCWyy107XB2ao26w1Lku/1hgPvli/4xgWsJJwQSlT5z120
-         dAaKSa4cbx0EBZRcrZCmbepB9TeDAuZTR3U/3e2YQVJOb7RIJ8yOXsE7klN/Lkg0ZHcQ
-         yZ4Q==
-X-Forwarded-Encrypted: i=1; AL+hErFh1oBphpV2YlXI0EGcmoHSeFBwpBB0Fz08a62OMHESul0i5VedCKghUTTx1ESmsb1WMVBXCg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFlrlXW2+P2I0vTMNVWaVmvxLIiKVri6J0DbGPNaCbMJWfopRW5
-	3ZNreJSWgsVG1zZutjJ6r7MmvblywWK8JVISkJSEYtBAFpdPwmAJ2cxE
-X-Gm-Gg: AZFdTZcdXa+RtTS8XRLgUsNYreL6nTWR2TFBRGLtclKgHl3LBF/zD6vimXM3zwVmjt7
-	tWrw2rYFiCB+GJLi1llZ0l4MNzwr9YVhR6xMNlSzUUsOt6BEKLaxGiqvjrp05/tBF1oWmseNDEB
-	EXqG7jKzlE+lW9igRfxaxNHzV5DkfXghwE26qjNzInI5wfkM9Qf9J9ehRxQv1w3G9n/llEGrgqM
-	9ilGpvE7Q1rgZO9xsw439aEQUgWamIt4NGW9OFXqg9dCMRGXDX2RaVtmOIV5LPspVIqmQyIMamB
-	V4OUsiEORH8Rp/ETCZjShA60J+EtWwDlPwOxOm26EpXGLvdYKw+fzWbOmKB1+jNyufAwQJB+Akb
-	ErPxF2r8wMDAeyn5SW+TPAOdWocfgrrzaAMP4mPM1Jw25/OczUQH85qmbgtZVVSNjk6IE3/2Z1v
-	HtQZQw3mmBr/9u8DK3Uyekj6jmVe6TTwf2HAeGyrffTeWVsVzNNSnLmVLvZU/KUk9P0uJsa8zHW
-	luYmd373tSynZnBI+Bgrto0RcvESmap69KOcoSaJVQzzXX9JlGBf0PStgGbhBzi1lktI8qPlaOH
-	kXQt3LKyBvaSU2pJNDNxLv5cH7p0QzGAg5HazD7kxiQ=
-X-Received: by 2002:a05:600c:1993:b0:4bd:bb06:c60b with SMTP id 5b1f17b1804b1-4bdbb06cademr53986105e9.8.1797839990269;
-        Sun, 20 Dec 2026 23:59:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797848220; x=1798453020;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pyh4A/jMgNivLfZFxJEzq6ire6rT2EfPe7bIVy7RuxQ=;
+        b=KpEZNcwc4YhV5ypBp3OCo6O7ViLS/V00FkuwP42+7JNyff8csFRdoJ1c8XUN66A8Xj
+         gfROfhM0VUcFg5VtSvIOyVUf5lZqCOfdrQan3bm1gxWXT0UGaEYPB4S15dG2pdd27xWM
+         AxAuq7JfEsEubzrMiB+OwqX4GatUpfiRQx2ZdQL+sZtGGIla42zBU6hZyOkchLpBhDsd
+         SkS9LqBIHMHYrOoIYWQ7Y/dhepYURbymUl/GWR5ccAcoN4ClrqtvEv61eqBRMfwtkAoT
+         V4IjR8BMLB1LXgodXwUSR2qlfaeU2t3jrHdb5q1Key5fQoZ6+UqVkmJIIddHPdhAtxoG
+         uvcA==
+X-Forwarded-Encrypted: i=1; AL+hErEbHuGrjR1DpXb6GPQvIszZP0R85u1MGMeN7P+pp7sTcnD+c5vkqNBB+Au9m1NvNZA7bkUxIA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEUav+5LH2j5be2vhGRfqG7To5zSp2iTm4zqzDEf70POPUXcS7B
+	sEOjS60WLEgi5F+wjgjy/a9uXsm04SBeHthpNMeUUwKtQg2pPVZxl2epX63N/NXOzzg0DQ==
+X-Gm-Gg: AZFdTZepwJZ/xqgKu1MAlFwLTga8KpsXpG6SGkc8Qsh6iozmHiRXVcLkki39KFXtgkt
+	mCWxndFkxkFjeFUqNlvuOcsL4jlgeE/NuTA3uf5UmrexPGREAAY8nait9HJo53l8tfc89N10JcV
+	eV/dRMIqk5AYWMgppSjumnagyVVYH4PTnX+Q3v+GZWhLhIvFg5kBn4Fi50TH54V5AetGA+rV8iF
+	JTRTu7sTzlmWJ6j760HKsnHKBS41lTap+mFuFpb0p7xvZdriBAhf1yjGrqldAnWM11r1fkdjdWG
+	kKK5RyCJGS4N3RRhhXsyW6M36ufBkCjsdeeelnnNZuPt/R61IekA+LD2/C5DA1hboWDXeeb+fZL
+	p3OxH4dpv36S3zFl8ziBv5tO2kyRLo8VQjxIS+7nfd9O+HqQM0reA2p8uAoJyYx9cktu8bNdE2v
+	9Ak3e+V1PYNCJF9xeVDQwWpEQHHo1k6f3iRY/v861Icyu2YvWwtBpfZTYNPLEE+1BHtK5E0f+1K
+	E5T7oCf+IZZP2JY+BkX9d4A4eT3a78CVeDWLxIuWi3YMSRJlRSbqu6Le979ytF4M9cbr9MrRM4Z
+	VTTS3c+7FZ/gVmRLLoiM230QYTZIUqXqeXiKR4V5gA==
+X-Received: by 2002:a05:600c:1d01:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdb9c90922mr63288355e9.23.1797848220302;
+        Mon, 21 Dec 2026 02:17:00 -0800 (PST)
 Received: from mbp16 ([79.112.76.191])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc30a8da2sm60935725e9.0.2026.12.20.23.59.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm183285915e9.2.2026.12.21.02.16.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:59:49 -0800 (PST)
+        Mon, 21 Dec 2026 02:16:59 -0800 (PST)
 From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
 To: Andre Eikmeyer <dev@deq.rocks>
 Cc: arend.vanspriel@broadcom.com,
@@ -92,12 +93,12 @@ Cc: arend.vanspriel@broadcom.com,
 	sebastian.reichel@collabora.com,
 	Soeren Coremans <sorencoremans@gmail.com>,
 	Yossef Osman <Yossef.Osman@proton.me>
-Subject: Re: [PATCH wireless-next v3 2/5] wifi: brcmfmac: pcie: skip the host ready doorbell at init on the BCM4364
-Date: Mon, 21 Dec 2026 08:59:00 +0100
-Message-ID: <20261221075900.222907-1-igallaecus@gmail.com>
+Subject: Re: [PATCH wireless-next v3 5/5] wifi: brcmfmac: pcie: support inband device wake and deep sleep
+Date: Mon, 21 Dec 2026 11:15:45 +0100
+Message-ID: <20261221101623.284097-1-igallaecus@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261128191906.37151-1-dev@deq.rocks>
-References: <20261128191906.37151-1-dev@deq.rocks>
+In-Reply-To: <20261127173549.29335-6-dev@deq.rocks>
+References: <20261127173549.29335-6-dev@deq.rocks>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -107,110 +108,129 @@ List-Unsubscribe: <mailto:asahi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:asahi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Andre, Arend,
+Hi Andre,
 
-I can reproduce the FW HALT on my MacBookPro16,1 (BCM4364 B3, firmware
-9.30.514.0.32.5.94 FWID 01-68d7ff80), although it doesn't happen on every
-load.
+I've been testing 5/5 on the same MacBookPro16,1 (BCM4364 B3, firmware
+9.30.514.0.32.5.94) and with the same out-of-tree build as in my reply
+to 2/5.
 
-I think there's a race between the two doorbells at init. With v3 minus
-2/5 I got 6 halts in 9 loads. Moving the host ready doorbell (DB1) before
-the first buffer posts (DB0) got me through 12 loads without a single
-halt, without any chip-specific checks.
+Deep sleep seems to work fine here and the package now reaches C8.
 
-Here are the numbers. This is brcm80211 from wireless-next 18d0bedbb5f0
-built out of tree for 7.3.6, testing module load only.
+With the 7.3.6 driver the root port LTR stayed at 0x883c883c (61 us)
+and the package never got past C7 (150 s with power save on). With
+your patch I can see the LTR go up to 0x90039003 (3.1 ms) and the
+package enter C8.
 
-                                                     loads  FW HALT
-  base, no series (DB1 in brcmf_pcie_preinit())        3       2
-  v3 without 2/5 (same DB1)                            9       6
-  v3 as posted (no DB1 at init on the BCM4364)         3       0
-  DB1 moved before brcmf_attach(), no chip check      12       0
-  no DB1 at init when HOSTRDY is negotiated            1       0
+The firmware has three LTR values (61 us active, 102 us and 3.1 ms
+sleep) and only reports the last one while in deep sleep. Turns out
+ltr_show and package_cstate_show in /sys/kernel/debug/pmc_core are
+quite handy for checking this without enabling driver debug.
 
-When it fails I get this on the firmware console:
+I didn't see any "no deep sleep exit" or "deep sleep request in state"
+messages in any of the runs. The 20 MB download completed in all the
+runs where I tried it, and the module unloads fine too.
 
-  TRAP 4(29fee8): pc 16e2b8, lr 16e2a5, sp 29ff40, cpsr 60000193, spsr 60000033
-  dfsr 80d, dfar 0
+I also tried S3 once with deep sleep active, leaving the machine
+suspended for about 3 minutes. The driver asserted device wake and got
+the D3 ACK 6 ms later. On resume it reloaded the firmware (3/5) and
+reassociated in 4 s, this time on 5 GHz. Deep sleep was still working
+afterwards (13 requests, 13 exits in 60 s).
 
-D2H_MB_DATA is 0x10000009. I also measured the time between the first
-DB0 and DB1 on the host side (56-188 us), but couldn't see any difference
-between successful and failed loads.
+I haven't tried repeated or longer suspends, long uptimes or throughput
+tests.
 
-I had a look at the RAM portion of the firmware image (base 0x160000).
-The first doorbell of either kind does the host init (0x167b80), reading
-the common rings and host_cap from the shared area.
 
-The interesting bit is that the wlan thread processes a snapshot of the
-interrupt status and checks DB1 before DB0. So if both bits are set by
-the time it gets around to handling them, DB1 does the host init and DB0
-is handled normally.
+Deep sleep and traffic
+----------------------
 
-If the firmware has already processed DB0 by then, DB1 is taken as an
-actual host ready. With inband DW negotiated the DB1 handler (0x167f0c)
-tail-calls the deep sleep state machine in ROM (0x192a4) with the same
-event as DW deassert. That is where the halt comes from: the trap is the
-halt routine (0x16e298, a deliberate store to 0), and the return address
-on the trap stack is 0x192e9, inside that ROM routine. What I can't see
-without the ROM is which check fails there. Without inband DW the handler
-checks the in-D3 flag instead.
+At first I was getting wildly different numbers of DS requests between
+runs on the same AP. Looking at the traffic seems to explain most of
+that.
 
-In brcmfmac we ring DB0 from brcmf_proto_msgbuf_attach() when posting
-buffers, so by the time we ring DB1 in brcmf_pcie_preinit() we've
-already rung DB0.
+These are from the PCIE debug log, 150 s per run on a 2.4 GHz BSS with
+power save on. I wasn't controlling the traffic at this point. Most of
+it in the busier runs was probably an interactive SSH session, going by
+a packet capture I took later.
 
-bcmdhd does it the other way around. It rings DB1 in dhd_prot_init()
-right after setting up the common rings, before posting any buffers.
-The macOS driver doesn't seem to ring DB1 at init at all, only when
-coming out of D3 after D0_INFORM, going by the HOSTRDY shared flag
-alone.
+  tx pkt/s  rx pkt/s  DS req / exit  time in DS  median DS
+     2.8       3.5      135 / 134       77 %       611 ms
+     3.7       3.0      193 / 192       56 %       243 ms
+     4.2       3.9      271 / 271       39 %       157 ms
+      23        23       28 / 28        0.2 %        9 ms
+      59        31        9 / 9         0.1 %       10 ms
 
-I tried doing what bcmdhd does. This is the fourth row above, on top
-of v3 without 2/5:
+I'm counting the time between a DS request and the next exit note as
+time in deep sleep.
 
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -1888,7 +1888,6 @@ static int brcmf_pcie_preinit(struct device *dev)
- 	brcmf_dbg(PCIE, "Enter\n");
- 
- 	brcmf_pcie_intr_enable(buspub->devinfo);
--	brcmf_pcie_hostready(buspub->devinfo);
- 
- 	return 0;
- }
-@@ -2844,6 +2843,13 @@ static void brcmf_pcie_setup(struct device *dev, int ret,
- 			goto fail;
- 	}
- 
-+	/*
-+	 * Ring host ready before msgbuf attach posts any buffers.
-+	 * Some firmware can halt if it has already processed the
-+	 * first H2D doorbell 0 by the time it sees host ready.
-+	 */
-+	brcmf_pcie_hostready(devinfo);
-+
- 	/* hook the commonrings in the bus structure. */
- 	for (i = 0; i < BRCMF_NROF_COMMON_MSGRINGS; i++)
- 		bus->msgbuf->commonrings[i] =
+With power save off I didn't get a single DS request while associated
+(two runs of 150 s), although both runs were with the heavier traffic
+so that probably doesn't tell us much. I do get about 10 requests
+between probe and association.
 
-One thing to note is that interrupts are still enabled in preinit,
-so we're now ringing DB1 with interrupts disabled.
 
-I also tried one S3 suspend/resume cycle with this change. The dongle
-lost its firmware, brcmfmac reloaded it and reassociated in 4 s. That
-reload is included in the 12 above. I haven't tried S3 with the other
-variants.
+Device wake timeout
+-------------------
 
-I only have the BCM4364 B3 here, so I don't know whether the BCM4355
-hits the same race or why the BCM4377 seems to be fine with the late
-DB1.
+I wondered how much of this was down to the 200 ms we wait before
+deasserting device wake, so I made it a module parameter for testing.
 
-Andre, could you give this a try on the BCM4377 and BCM4355?
+I ran a few 45 s tests on a 5 GHz BSS, first with just the background
+traffic and then pinging the gateway at different rates.
 
-Arend, would you be OK with moving the host ready doorbell here instead
-of adding a chip check?
+  idle time   no ping (4-6 pkt/s)   5 pkt/s   10 pkt/s   20 pkt/s
+   200 ms      44 % in DS             0 %       0 %        0 %
+   100 ms      47 %                   0 %       0 %        0 %
+    50 ms      38 %                   0 %       0 %        0 %
+    20 ms      51 %                   0 %       0 %        0 %
+
+Even with the timeout down to 20 ms, one ping every 200 ms was enough
+to keep the firmware from requesting deep sleep at all. Device wake
+was already deasserted during those windows.
+
+The interesting bit is that the median time from the last H2D write
+to the DS request was 209-216 ms with the timeout set to 200, 100
+and 50 ms.
+
+I suspect we're hitting the firmware's own power save timer here
+(pm2_sleep_ret, 200 ms by default in this tree), though I haven't
+tried changing it to confirm that.
+
+I'd leave the 200 ms as is. I couldn't see any benefit from shortening
+it. Average ping RTT was much the same throughout (2.3-2.5 ms, no
+loss).
+
+
+A couple of observations from macOS
+------------------------------------
+
+I also had a look at how the macOS driver handles this on the 4364.
+
+It seems to decide whether to use inband device wake based on the
+shared flags alone. If the firmware sets inband DS (bit 30) it sets
+DS_NO_OOB_DW | DS_INBAND_DW in host_cap. This firmware reports
+0x78010007.
+
+That's the same flag you already test (BRCMF_PCIE_SHARED_INBAND_DS),
+with the chip ID checks on top. I wonder if we could eventually drop
+those once a few more chips have been tested. I only have the 4364
+here.
+
+The other thing I noticed is that it holds device wake around every
+access to the dongle, whereas here we do it around H2D ring writes
+and on suspend. If a DS request comes in while an access is in
+progress it also defers the ack until the access is done.
+
+Is there anything else that might access TCM while the firmware is
+asleep? The only thing I could find was the firmware console read
+from the timer in DEBUG builds. I haven't actually seen that fail.
+
+
+For 5/5:
+
+Tested-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com> # BCM4364 B3, one S3 cycle
 
 Thanks,
 Ignacio
