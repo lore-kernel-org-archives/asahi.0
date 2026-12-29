@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309384;
-	b=g46N0vVGoyJcrbwhfYt8YS+SY90a2AM8+9OVGhykEFXwavE0mkfvPVC1NHlGPbaSIF76
-	 2GKppUtbrS8ZEShjmG2Lsz6UB8x1YOUETLljDo6g1lOy/SUl6g8thAvKobXif/C4ZBKPy
-	 NWu0mpP+N4le4ntzax8ph3GWEhCp/UddADuJy/6x7dGU+WQrQ9USyFXSaQyhtzDHiZuJ2
-	 QuOTnSMo73WE1MYCRerx60tBVNB0Lo8rRB7zKJB/wCpiEpaeNe23SH46GrGCjMaX1ZF7o
-	 IxEw+iMJptVPwZdn3GyBio4jR+FCrXcZn8YmDXAOuPkb+OooFv5T26cpVXnvCgLvTZw==
+	t=1798556728;
+	b=kC/yyZ37jqidr8Xpy3nAfE+Up81iCfnQHgXzZyV4OCMgxFkVa34ELGzJn/MBpQ9W5Ley
+	 RAfzSkQyqmo4xmi8l9N4Toloq6mV8xKMIExDCOyObJia8ldbvSOp8wuI0iWYshignoDgC
+	 E9m2rl89QOgUofQtZQjpB9YxVwm6QZjTXl8CM7ehkBbyPGspzhZslG/y7yVbUvrJXqS8e
+	 nX7UHNpPguZ5nAyu58oxXmTobQTIaRQbnCgHugzec3JISF1CikiNsKaA1EGjjFMg7/1ne
+	 NWz92AEB++hD85+l+DU91jARota7qGvLiEPH+FtFEuSxUCpvgLU2v9lHErhNqp1PP0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556728;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Q/neG4+Qifs9hPf1+keVulFUF7pk3UokQnwwRhmi/ZE=;
-	b=5hKoROMeN6laAW18DFjq1h9orMArHvgTMmnh9DqtaXjUa9cMsee1ddjR3S/Knhtj3V2k
-	 u9H8UNYjaMYKWqFhMn5ppe9brQXx9zeee3b8jHHoydMdiTszAUMOjNvTZE0X97w1F4iWu
-	 /oTPHaTmd0q4GV63TKwffIYGtNKYHUQSGOJca8OoHqiLaeamk7Ry8RJI97ETUAhW6rba1
-	 8ugGldQp4HCKsP5lzlsKeoTINtOfR9KYUWuHlSavK8wNytjQGLXk2lQywAG8oxqZBnPO4
-	 2Q2lSNHEH+MAckpFKE6VjLOcC5PxP5KnffZjWBg+KE7Bm+JjFEKo6mg67Nh5RwZgRKA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
+	b=TVpNN4OcIq1WwdkN5A4qxWHGcTz4j29S2p5IbJXNJMep7IBUbzKZOmCBjH3wqY6tTs2x
+	 dWLvaDs2jn+ksrfnpk0LrOtDQcorS5N/KoscN7iTe/U+CiFfacsC8Ij5/oKz04SyZkdr5
+	 3p1AyZp8jldi9yXmQ44CNUK8tSUGv3FFF9NM2EoREL4hBXo4EdJWnKQqhjaKM1e09SYt/
+	 5WpNp8ESBWXm2/OmHgb/bpk6Ln7QGM8DlVpYyHyoVGZSpRtgioHzZ9rV3s7cN1PnKvXRi
+	 gMY225lBhmGna2OPu51CQgRtYeLexFQgB6Wn/OWPHNC17QWs1cvfXgEXTX/bn4tF2Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zypAziM7;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNytc1we;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79356606A320
-	for <asahi@lists.linux.dev>; Sat, 26 Dec 2026 18:23:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79356606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751C9606A6A0
+	for <asahi@lists.linux.dev>; Tue, 29 Dec 2026 15:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751C9606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zypAziM7
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so4510681c88.0
-        for <asahi@lists.linux.dev>; Sat, 26 Dec 2026 10:23:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNytc1we
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce46f965939so1094436a12.2
+        for <asahi@lists.linux.dev>; Tue, 29 Dec 2026 07:05:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798309383; x=1798914183; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q/neG4+Qifs9hPf1+keVulFUF7pk3UokQnwwRhmi/ZE=;
-        b=zypAziM70tG2Q6mKOQeptGaajFbNklbT3TZVFLj2c5+CAJeIBQNJB6okIYZn8hyJJc
-         oEWY8abqO8YV+etwMJu+Kum5nIBms+/cGukv+ra1bmeSYTh5vgG2po8Ode/AHRwD3Pf5
-         /pcg2aPgWkTKGdqNsXKb6EB5q5lYirjbSjUPgu7SUDxo02KxeibJSQUQHdpjW74UNuyI
-         FN2k3St67Q/UdHN93B8KHcFTbKljcZlvOKfW3iS0w9HHRmh6vy3B46GAYteHM/1n5ZGK
-         Aci+4UBOlOAO37pyBsbyrqntLGZhNucZWdStR+0W/sJ5o/CXbrCJkr9H9s6xsgdGLeMR
-         LI3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798309383; x=1798914183;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798556728; x=1799161528; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q/neG4+Qifs9hPf1+keVulFUF7pk3UokQnwwRhmi/ZE=;
-        b=KHzPg66vJuxcPZroB6MEqjLBSOsLsW2NckolkEIdZY6JCblGpoO5zxL93T/ihqrkoF
-         DJlvl+kEKTWsnTUyjfxidNafICgKptSkU82NU3yfygdZd9JJ8WnEzLqmkPRkoEvOZsSL
-         k3xZixvZ7LiCzmbbHXJYVJtnUybdzf3P89yzYP7F1rheWmGV1xhk24P7Pnr8o7CDgchN
-         oE7QMiiIN5dtowhGEQmv+2xhk0HZK0NU/V75RXMtx/ABGPqCeuprh6HX6g4H1Mt3xwFd
-         bPnXEi4o8sQyv32XHx8ZskudrbYVVl7meboqqDKS8Zr8zip6aiJ/uiXWC3f9GU6MCDUs
-         jqGA==
-X-Forwarded-Encrypted: i=1; AL+hErFCd3LtXFoWEcygXygu2Qca0zdbvXki5Bc6WTqNPrfckVWpw6HvL7aN4YbA1SKjQjXtsfp+Ow==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG4YYPyRYO8uo8kA4PU5IFtmZmkZxnc9ul/0EQwgFD5noAjQ5f+
-	6QFVJpBF7cdO/Nb6VlFBfM7LiCnL+Q2EAFa1GoSOBreyfxBtUyOfCoGU
-X-Gm-Gg: AZFdTZdclu1Gweyc1S3HBcuMSynDqsmr3Hiy8nDexHbJOPUbljZjxuliDtMnnjp7b4R
-	Ec0aiQbvNf5c5J5V5OQ9Q99+a4y5nriahwBnR1haqcY+T40lYH/FWrH1jjadQMfOpCRp5a0ZPSd
-	zFFZjNPlN7ay81pEloczJR8J+GQUkif7H15RcqAvkct4WepgmWwk3co3gVQSBAKxgZWcQRc/xes
-	fY/dUnk+aAJBN4wJTNXzIq4D8LjGse14snZqRmpv6g6qFccYTt+PELbtsVWI5VNbBYiytmWttIs
-	2oY8eXTD4NveDAoNjLmd4eDpG9LdLbg9bUu8/7aoBuxIY5J/BRzENOBZqms3b6/r2NO/fE+4Nyj
-	WNzN7SlilWdxUCw+xZzMSqWhsmhVaoVydzPUvDbwQazUYaSFBPsR3+pwlD1DhBRGibxPW91JEZD
-	XL3KcT8RQVz+J9WX4uUOPYK6diZD7cYkdZg0Z2JwB7nPGlaRNmA/Tww2VSZluWW3JhBtV89iC/K
-	p832Upme1mw4Ea3/FcCI4cWEjPKzjZp5DPYUwLUKY8yzuo58myKztU+URFiCRdL+xUBFSg0M+k/
-	NoUPTqCaxRa2K0kDsmlaCciefjVW0HfP4en2IuxcLUT0G6ZnpMx1FG5f4Yy8d8y8UACdx0XNJxq
-	J1KkmGpHJ0ssNwJ4smrmWcI/AXbOHY8lEgNp8GDozsEA5CnIdvw==
-X-Received: by 2002:a05:701a:6999:10b0:1c3:8010:ee2e with SMTP id a92af1059eb24-1c9b5de3a9fmr12376820c88.11.1798309383459;
-        Sat, 26 Dec 2026 10:23:03 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm79050730c88.11.2026.12.26.10.22.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 10:23:03 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: catalin.marinas@arm.com,
-	will@kernel.org,
-	maz@kernel.org,
-	oupton@kernel.org
-Cc: fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	sven@kernel.org,
-	j@jannau.net,
-	neal@gompa.dev,
-	michael.reeves077@gmail.com,
-	myrialsarvay@gmail.com,
-	yureka@cyberchaos.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	asahi@lists.linux.dev,
+        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
+        b=TNytc1weFTei0N7O8OzJhbNZE+qYkc3ug+zdDaMprTndU0aDjHJBi3H3PoVaWcoaXW
+         +Xg2zTFKbicf8MudeJMBjpP/CvTItl0ql329yeScIguF2/JAoJ4QkRa6VbyL78Eu9dv4
+         4rUSape7SbHSTJZGEYirTWL3tJTVu5zQhIqB9hJ/kIOIjmogCkUy5HpCuxCqk8GDWumK
+         KVqHmyYrw442sCQRYgtijnRS9ozjt3dupJHTimGJJ8RqSzL6M+Pv08M3PX400hr2XD5h
+         dEeRFr00NdwIR42PkmsvdmWUxPomu3tL17CnX0F1NGUxuqmbapnxA/qTl3lrrUleYvJd
+         EAKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798556728; x=1799161528;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
+        b=hGa4xmWHNutY9OM+fD3QL4ol17evjv7hJ15QpygM7h/z+UnJMa2jlnzC6Xu6/Zd98H
+         OSNqye9b0Rv+eN7YbdAyV/+E4sRjldKsQy/cjsm1mrJjz2E47q2hsvAUuhIIizcAPain
+         2JXaUrgwox3FNxtI2JPmj8+tnzIfjO/VfLLBRtqKyfLg9IjnFHyWBNkLVSWzs7emr4/P
+         pXI3xfqqeD0Zdg6dQbZJLmeWVVQnZid6WEcHuY7pS9gFsBWaovtwZwcrmlcew+GYWaS0
+         oq9Qg1uaifYq0Kj6zelm1bNOYWO1ti0oce53WMsnma9HCJq5H4SGD0V56XOzqEXMR4nt
+         nCQA==
+X-Forwarded-Encrypted: i=1; AL+hErHmiTo+GkKUghfaEM8teTdquW33LbB/3kwjq7cJATh4U/5Ausk1HzL+RDzmssSwUYZtFK5Prw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uELivLj0XkJ8DIF3mlOjAvRuUCzzgjwvm6BiCkv6L8fTTmvO1SF
+	MavKvgClQi87mo/DXHLL+yOUcanFAk0vsb+P/x+BEcG841EXJBn4gKmlyUtgMw==
+X-Gm-Gg: AZFdTZee1Ljpe97c8C4hDkw0t2abIMfjQbe3w/l5qnWbs6vcVMmYGGnylIukGJFK6wn
+	bwpD4H3D8ldb41XuhymO9d8xsQJPdhaGoXUJ+oSLTfh9EgXTbfHjlRZ4r3kN+SY+Rg65ZiIKJwB
+	v8fKBgSWBIpQ6uwlX/GL0OWn9hnxCHyva5ezQC9+6upRVCl1zknwSMSkUdeTfWJPTuRC+94ol1u
+	jgaheroZX7jjK689aCgx0UG6Q0uosndzgvycyZ5L/cRoVwrW5NSaLUyd1nqDR7IlmHaaeMdgYI2
+	ez47qj7UYlK3czMpNWU/SZhY48JCwjboGWdxpuEEJnsg6lTIjxrw0oUiRpNFof+G32Iq+UnzU5f
+	ipnkB411ddCBf37yQlWp8+J1Rcmm0lO/7tJKgYii7hWFXVCpBuYJLLXqr2DIXgiJRdGVjX2xPLW
+	jiXG/FhNEVOuei3MHB6lN47hiXBH5p692q//tNtyCW5CFxdZT4i6MKVkZJTBgbSrNAfjaVytg7B
+	gM7DtMAvv8bIyxuPWnfA7RU7iqw0+nE0zncMqZDAah69zBSxnSvID/PeRfMis7N7K6bKAPS93UL
+	yJHL14Zr7hz4AyslhHY1RPj2WHAi3U5fY9RoK2xZhVP32XBV6Sg=
+X-Received: by 2002:a17:90b:3fcc:b0:3b9:59e3:55ad with SMTP id 98e67ed59e1d1-3bbbb7c6b85mr17508176a91.63.1798556727839;
+        Tue, 29 Dec 2026 07:05:27 -0800 (PST)
+Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.05.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 07:05:27 -0800 (PST)
+From: Allen Pais <allen.lkml@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Allen Pais <allen.lkml@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Aryan Sinha <sinha.aryan03@gmail.com>
-Subject: [PATCH RFT] arm64: Add Apple M5 Max and M6 CPU IDs for KVM
-Date: Sat, 26 Dec 2026 23:52:23 +0530
-Message-ID: <20261226182253.20231-1-sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Frank Li <Frank.Li@kernel.org>,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v6 04/29] dmaengine: apple-admac: use dmaengine BH callback
+Date: Tue, 29 Dec 2026 07:03:36 -0800
+Message-ID: <8b923b6044e7e870317f324dfa7a01ae0af59ea0.1798555165.git.allen.lkml@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
+References: <cover.1798555165.git.allen.lkml@gmail.com>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -114,101 +108,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-M5 Max and M6 (T8152, Komodo) are not in the kernel yet, so KVM
-cannot apply the workarounds which it needs on Apple CPUs. These are the
-PMUv3 traps, the broken SEIS and the TDIR detection.
+Replace the per-channel tasklet with the shared dmaengine BH helper.
+The handler continues to run in softirq context while dmaengine owns
+the common scheduling and teardown mechanism.
 
-Add the part numbers and use them in both the lists, same as it is done
-for M5. The M5 Max numbers are from cpuid.h of xnu, where it is called
-Sotra C, and the M6 numbers are m6 mini.
-
-Link: https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/osfmk/arm/cpuid.h
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
+ drivers/dma/apple-admac.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-Notes:
-    This is on top of my series "arm64: KVM support for Apple M4 Pro, M4 Max
-    and M5" [1], as it is touching the same lines.
-    
-    In that series I left out M5 Max because its device tree is not there. But
-    M5 Pro is already in the lists without a device tree, so I am adding M5 Max
-    and M6 also in the same way.
-    
-    I do not have this hardware, so this is NOT tested and it needs a
-    Tested-by.
-    
-    M6 is having three types of cores, but only two part numbers are known. If
-    someone has this machine, please check the MIDR of all the cores.
-    
-    [1] https://lore.kernel.org/r/cover.1798307360.git.sinha.aryan03@gmail.com
-
- arch/arm64/include/asm/cputype.h | 10 ++++++++++
- arch/arm64/kernel/cpu_errata.c   |  4 ++++
- arch/arm64/kernel/cpufeature.c   |  4 ++++
- 3 files changed, 18 insertions(+)
-
-diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
-index ce5ea439e..2536f8817 100644
---- a/arch/arm64/include/asm/cputype.h
-+++ b/arch/arm64/include/asm/cputype.h
-@@ -174,6 +174,10 @@
- #define APPLE_CPU_PART_M5_HIDRA_PCORE	0x063
- #define APPLE_CPU_PART_M5_PRO_SOTRA_MCORE	0x064
- #define APPLE_CPU_PART_M5_PRO_SOTRA_PCORE	0x065
-+#define APPLE_CPU_PART_M5_MAX_SOTRA_MCORE	0x068
-+#define APPLE_CPU_PART_M5_MAX_SOTRA_PCORE	0x069
-+#define APPLE_CPU_PART_M6_KOMODO_ECORE	0x072
-+#define APPLE_CPU_PART_M6_KOMODO_PCORE	0x073
+diff --git a/drivers/dma/apple-admac.c b/drivers/dma/apple-admac.c
+index 9a1c79c12268c..4a4ba4a3e7fee 100644
+--- a/drivers/dma/apple-admac.c
++++ b/drivers/dma/apple-admac.c
+@@ -97,7 +97,6 @@ struct admac_chan {
+ 	unsigned int no;
+ 	struct admac_data *host;
+ 	struct dma_chan chan;
+-	struct tasklet_struct tasklet;
  
- #define AMPERE_CPU_PART_AMPERE1		0xAC3
- #define AMPERE_CPU_PART_AMPERE1A	0xAC4
-@@ -296,6 +300,12 @@
- 	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_PRO_SOTRA_MCORE)
- #define MIDR_APPLE_M5_PRO_SOTRA_PCORE \
- 	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_PRO_SOTRA_PCORE)
-+#define MIDR_APPLE_M5_MAX_SOTRA_MCORE \
-+	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_MAX_SOTRA_MCORE)
-+#define MIDR_APPLE_M5_MAX_SOTRA_PCORE \
-+	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_MAX_SOTRA_PCORE)
-+#define MIDR_APPLE_M6_KOMODO_ECORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M6_KOMODO_ECORE)
-+#define MIDR_APPLE_M6_KOMODO_PCORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M6_KOMODO_PCORE)
- #define MIDR_AMPERE1 MIDR_CPU_MODEL(ARM_CPU_IMP_AMPERE, AMPERE_CPU_PART_AMPERE1)
- #define MIDR_AMPERE1A MIDR_CPU_MODEL(ARM_CPU_IMP_AMPERE, AMPERE_CPU_PART_AMPERE1A)
- #define MIDR_MICROSOFT_AZURE_COBALT_100 MIDR_CPU_MODEL(ARM_CPU_IMP_MICROSOFT, MICROSOFT_CPU_PART_AZURE_COBALT_100)
-diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
-index c1837dc40..924d7b46c 100644
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -335,6 +335,10 @@ static const struct midr_range apple_cpus[] = {
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_MCORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_PCORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_ECORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_PCORE),
- 	{},
- };
+ 	u32 carveout;
  
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index acadf08d8..51a0a4492 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -2223,6 +2223,10 @@ static bool can_trap_icv_dir_el1(const struct arm64_cpu_capabilities *entry,
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_MCORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_PCORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_ECORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_PCORE),
- 		{},
- 	};
- 	struct arm_smccc_res res = {};
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-prerequisite-patch-id: 4c540a39077633f4805a7563adbaf00fd8a30048
-prerequisite-patch-id: 3abac7e7a5083363dff0e436f3a304c046f16f2a
+@@ -530,10 +529,7 @@ static int admac_terminate_all(struct dma_chan *chan)
+ 		list_add_tail(&adchan->current_tx->node, &adchan->to_free);
+ 		adchan->current_tx = NULL;
+ 	}
+-	/*
+-	 * Descriptors can only be freed after the tasklet
+-	 * has been killed (in admac_synchronize).
+-	 */
++	/* Descriptors are released once the BH is flushed in admac_synchronize */
+ 	list_splice_tail_init(&adchan->submitted, &adchan->to_free);
+ 	list_splice_tail_init(&adchan->issued, &adchan->to_free);
+ 	spin_unlock_irqrestore(&adchan->lock, flags);
+@@ -552,7 +548,7 @@ static void admac_synchronize(struct dma_chan *chan)
+ 	list_splice_tail_init(&adchan->to_free, &head);
+ 	spin_unlock_irqrestore(&adchan->lock, flags);
+ 
+-	tasklet_kill(&adchan->tasklet);
++	dmaengine_kill_bh(&adchan->chan);
+ 
+ 	list_for_each_entry_safe(adtx, _adtx, &head, node) {
+ 		list_del(&adtx->node);
+@@ -671,7 +667,7 @@ static void admac_handle_status_desc_done(struct admac_data *ad, int channo)
+ 		tx->reclaimed_pos %= 2 * tx->buf_len;
+ 
+ 		admac_cyclic_write_desc(ad, channo, tx);
+-		tasklet_schedule(&adchan->tasklet);
++		dmaengine_schedule_bh(&adchan->chan);
+ 	}
+ 	spin_unlock_irqrestore(&adchan->lock, flags);
+ }
+@@ -721,9 +717,9 @@ static irqreturn_t admac_interrupt(int irq, void *devid)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static void admac_chan_tasklet(struct tasklet_struct *t)
++static void admac_chan_bh(struct dma_chan *chan)
+ {
+-	struct admac_chan *adchan = from_tasklet(adchan, t, tasklet);
++	struct admac_chan *adchan = to_admac_chan(chan);
+ 	struct admac_tx *adtx;
+ 	struct dmaengine_desc_callback cb;
+ 	struct dmaengine_result tx_result;
+@@ -909,7 +905,7 @@ static int admac_probe(struct platform_device *pdev)
+ 		INIT_LIST_HEAD(&adchan->issued);
+ 		INIT_LIST_HEAD(&adchan->to_free);
+ 		list_add_tail(&adchan->chan.device_node, &dma->channels);
+-		tasklet_setup(&adchan->tasklet, admac_chan_tasklet);
++		dmaengine_init_bh(&adchan->chan, admac_chan_bh);
+ 	}
+ 
+ 	err = reset_control_reset(ad->rstc);
 -- 
-2.46.0
+2.43.0
 
