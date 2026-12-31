@@ -1,109 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728146;
-	b=JmYOEzX9emzqGtKK1v6BrpNzhoRkAi8RhnKM/0B4SJG3aO6Dittv1fRfbduCc/H7gcJN
-	 43/C593imkIT1VwrGPPaexH6CLFwiOG5Gkf/KtWOxSztzYSRPlsRHvNvY1eKjd1lmsDKF
-	 7LfEWoLi8LTKFIBpeSf9FtSxTbsEj+mVt0wohh5kBi4SGkd16tFZgj4C2Gk9J1av5zPiJ
-	 14CW65zsqcihNZHZ65YQtL2lhLw3miI4MaT/nslC6zrl4uyCWrh0rsqERKafUvStzUwMh
-	 bpEkAHg1EPaqEXaKL4PWQ9ELcJ33hfRbZ/ZInOwkP6FcDiTXOEutB2LnbQqJKFYnZuA==
+	t=1798737215;
+	b=kHEpsi2CLiyGZKf6s3zs0XMoOuJBfcsgnREKIsRiIgLr08M9ttRw8XV2wL6Q1FMy1gAp
+	 y9hwtxNSraIltQcaU1vnopxNi3LBUOTzb2vnqi2A09XQakCb1BX1fpiAaxy63/sQHYjac
+	 X4Nrfsrtp2LhyUzoZrztHq+WFC2ONDWRoP+Dw29njdYft7N+UZjxhY3lUYlhR7e1ZGLZK
+	 fK6tuPsRnyKETXA0Ozuqj830X/VII04NK37neo4R+LqDdFCyz8OeEG9LSy9n+0DCG72QO
+	 bIplxkwudICxTR/Bu+zP5CY8KOTJyQ41/u54vXSjijN4xdM91k0nkg7X/d7KeoFL1vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737215;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VkNdArEz2WRH0VqG5QNAP2HY11qPYcLPZSt8sW1jY8Q=;
-	b=NqNadV6zgAWMa6TFE9RCv8Zgf+1BOVzXlT9w/zJXYlLbmfxunbNZ4AMgbgYzQjWnlB2G
-	 cne0mOAFRVc+5PaZnP2uOzZem2w/DAxU0aNM1V9Gjf3k7/qN6h76eYl55dQGrK+FdPNNS
-	 XeoQAqWYqiyc+x3CNy+VdFQE8XTuV5xFCmu0EbDmYi1hkChgYEPq+RqfCvCQQ6Hy+tYlB
-	 KtPsj8gytMKt0B9V9gDG0JQf3HYwzdFE74zvBAkkgYReUbO4hugk4RWwWWKKPmT8GZzHb
-	 YP0ybKyTZ4PRVbO6GskNE6yG7r4NfuoM0afPpAum0FZ2K0FOluBijrUmC9HX27A+CXw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=ORZOufeC/TCPPtTNcIE8KLQVINnq4Kzc/xEPgzmJDng=;
+	b=e5N6kbVSe9BXzh4e7zFEIHrHRDIKlsXRPdsAudaiGxmtAHzLPWkbe10K2jx/NCbSXCcR
+	 bZMC5/JO92ZIHZqZAEYfIZH9LNi9c4Q35KErxP65//RVHtqvDcYNjEN8+HqBKVGXwTxH9
+	 h0mTre45VA+hxVU0KsqnBwYpdyCFEC260x/u9PoQuLEBpduXOxMM/0VeYmliuVd/mA+9Y
+	 CSjzytcXCCoBEk0DHUPBRKKV2n02FdmUd8DU8bcdcEuNnxoaX4IGMKuIZJ6V2d6NKxAVE
+	 9SsbrvhI6/o/ni7fjyL9ZTbMkWfBX5opvH20AGaDBktgAVeR/yq6AyrYB6ictw+rDgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=astier.eu;
 	spf=pass smtp.mailfrom=astier.eu;
-	dkim=pass header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=nANld5Ug;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMJgS2z;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	dkim=pass header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=JtfjApPQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DcGgIcku;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FB9606A684
-	for <asahi@lists.linux.dev>; Thu, 31 Dec 2026 14:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FB9606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EEF606A683
+	for <asahi@lists.linux.dev>; Thu, 31 Dec 2026 17:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87EEF606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astier.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astier.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=nANld5Ug;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMJgS2z
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 0C1C27A012B
-	for <asahi@lists.linux.dev>; Thu, 31 Dec 2026 09:42:25 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=JtfjApPQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DcGgIcku
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id BB8E57A00DE
+	for <asahi@lists.linux.dev>; Thu, 31 Dec 2026 12:13:33 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Thu, 31 Dec 2026 09:42:25 -0500
+  by phl-compute-06.internal (MEProxy); Thu, 31 Dec 2026 12:13:33 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798728143; x=1798814543; bh=VkNdArEz2WRH0VqG5QNAP
-	2HY11qPYcLPZSt8sW1jY8Q=; b=nANld5Ug1sHMUpYGJp/cmPSZfuONLFokoVwfZ
-	W+VKUJZgK2S7uaSX1plHGkW/LPGqQVV+Xi40V/gPeJS8CABiJQzhI89yTYlvTexB
-	IGFenjJTKMkH5qRbQWOZ/gs7VShCr5CxugWmsVmcbS0whojSnnjGTjPjfJJ7vatY
-	wPE4f4Q2rKKuWbRx505aHesefOFxYI0zXnOMyLK5AjnFEO0fTQ9y1f23J0Mpdct7
-	r18Ohp+cEw2LHbZDWW4PpD9pIlXW83M1hvAKN0WfDJ0b90Q8H0teWyrNEaCY8Lfw
-	4skqzL+R2zAaogDWP6dwpKknAYMzauu4iuZwEWZMe/LQobVgA==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798737212; x=
+	1798823612; bh=ORZOufeC/TCPPtTNcIE8KLQVINnq4Kzc/xEPgzmJDng=; b=J
+	tfjApPQVH0f+4UrNeaiOeJgv9irPrtDrhwGqlbNSZUz5Dx6E85gvjHBpONPtIm/R
+	jdg1WVouReQvTVCS8q1j9zJGYSddNdy5IePlox+Hf4I6Braq7d4PWMv1lMBORWKh
+	zcyACE2lq+QyTS/dtkkdf2MbiThSEX3efIb5/lBFNm1heOeaAdN+HYdqiuQklkq3
+	BFvHBlKbs+U08xhe3u63nMs6r3ntE/rEitcwGkx6CE80SxV6vIg62uuTgA3CPDoa
+	xW3VADFxjdWJWxuxN7k6qU7u3ORyQpO6lAj1oVgpNVYhstz1K/LecOmAjNcEkhXU
+	ASGXYaGnOvoi8xGs4+D3w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798728143; x=1798814543; bh=VkNdArEz2WRH0VqG5QNAP2HY11qPYcLPZSt
-	8sW1jY8Q=; b=sFMJgS2ztKo4RxlsI1HauW/UcPMKyfpxSWiYdObqORBi72is3X9
-	3VKoAg5s1g2MwIFEEliBtSjs6yZZas3EPHBAL3OoIZSLFBJ+yvzzbHKUdL5py8xy
-	Sz+lGJ+liT1eTRpK1fZ9ABH4Z2qu6QHx1vTIQsQk91rB3OkER0ArDr9mNrcx0XMa
-	B7KO07eCvVh8+AaXHUrW9EF+mTEY+7AtC6KAwoCgai3DLca6lk6vmZo71V1RnNlf
-	y0dL0tAOSXlomMTsWqODIoLvbYwHP7c9lQvjGVkYMX/t7QKd2gl26WbMYeW5jJ+n
-	Nm1PKq+oW7TEbAWX/usqq0/bCTqCDL2mzog==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798737212; x=1798823612; bh=O
+	RZOufeC/TCPPtTNcIE8KLQVINnq4Kzc/xEPgzmJDng=; b=DcGgIckuTsbSq6QIw
+	dfdHxjgslqez9x0kzyl+7S1/WojkKNfS0MDu5F8cBb562f4wPe81N0f7D1oWuCOQ
+	KdX0nFw+bmE86ADbreHC/bpCukbX8VvfmmllLJ8+3ZwQIz9O0xi4eKX8XJlHg7ua
+	usfoIN4OjsDbbgwmqVH50f5EEoCSYtpTAT12ERwU0gcI513OqZBaO0eFrTc2qUuJ
+	ovVqoRif4yistHaRAhyd+xC3NfpAcXjDA1Ac7Gj53WJP37WS1qdfPvKnJTE21wtF
+	FgjBxUZ1c2XZTAmBcOa7XpmcpaWCUxysufc0aZDCr0nSp8vfShVEZLbF+nEZewlp
+	g55Ng==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798728143; d=astier.eu;
+DKIM2-Signature: i=1; m=1; t=1798737212; d=astier.eu;
 	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
 	rt=PGFzYWhpQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm1:rsa-sha256:elhhJNzDf3IrhOYVLe07LfhYDAu4ILYuoVraBWoDkWW5Hyt
-	XJQESvdyBuVjTzqg+EdC7xRLJ3bvdv2CampoZf903RVvRQOX3wR1MtTdzPVbyKkm
-	Bz+BKeZN5J+xDhJGTzdlesiGKc8E/z546uwhkY4PYxV/EsNLF1V8U4c4U1b0SJd7
-	vekey3SqpV/nafvA69ZPu5BZxwwWpWI7U3NlIrRPYSX2PM5Wiuzgg+0cSUFCxYfQ
-	SIuNvLvNIX+sxigErT84TMZPRL2vEhdgYiUpoe2V7yG3DUuVOZbKYlx7WVyHHuak
-	uqY4XQGJx2RdUGf+P9KHu3qTb3gmSW37oycylug==;
+	s=fm1:rsa-sha256:zlYNzFB6Z3NSX+mgSRf7ZL2BhFB16LwUzMgakUMbv62RljE
+	SeTB4wjAI1+is6KbtveHHRQWsDnQ4IuuoEizEYfvXIUMCsAUTF+Lj0qP72qDo4H4
+	4aFq0CQkBqh6quzjD2S31m+IQ+2wCpRrIyV8PKd21xsbYrEsJgfY64/LhYFq+OrZ
+	4lbasBfdlZnmedjdNsRW7vTZmE8UbIfKMWwcyOT4Z5H7Jp37ciEbWrhNraBV1B0Q
+	XKdsdkrBjmSA3REtvCz2CeiS6C6uC4NIWHWq+CEWThiogWp4GMxnUj6Fn/B170k0
+	iD57CDQZTsErQbWwQhrUz7TMLf3yZ3qphFO1Ncg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:s8uNRmlGb7QLPXFwO3oQySfuSdsy4Jqxz56/lqinPts=:vCVMv6rxcI3hee86Bfg2MOkGpZCL26xQMtZA5rbblx0=;
-X-ME-Sender: <xms:z2k2awVC2zLV6WD9G2oexn_ZEH4IVcpQ6ZUpy0RPGbBj7_TUQ-TGWw>
-    <xme:z2k2a1BQ6eh5vE7c98HQOXTMGAsnNXwI3NvAwtdnfQReB4-7Zl47bv5AVJIyEeLxN
-    aRJ-ue5kEhqR-L1C56vqUZIhfpF7o5Ubd-HhdETMAClpIoB8SGKBiV->
-X-ME-Received: <xmr:z2k2a1EORvx4fGJig2KHLIgXceyAOi3r35n8BaH-Nv4RSkWGd1inRLmdzX6i74VGrQEylu9FKzh8ZIOlxH9oXQ>
-X-ME-Proxy-Cause: dmFkZTEIHjqADzXMR6yIEWo+HTSJ1BnLsmABzzvN3FVkyAndq68M4uKNeyRORP644GTojK
-    GtHPKiyATLJhRrll5bWddjVU0SMiGCTPHg7eqIWh8jB3GygIBXgRggH4ZrPJS6JymdOge5
-    0PMTxzU/VrwzHOuW6TOwgb9iC9aY1sWVIAKAqkFvYMUV8YrNN9K7ONY3Nl3GtmRjFgb7e9
-    QpjeWQc/GvWj0cZinSq6JKTTYYdT5DG3pREtpPLE4VumQbDPHyg9Tpg3JVlLq06Wq0Xk6v
-    VOiaS7phwnjvHjfi5w+x8SMfE6KuDSPz1/k+YgV3r9ijrgqzHTAgFFbMoGvFRssTwTXAYT
-    IQtgKtM5/+qHsV+4D04pFR3bc+fE+yxdj0oRsblW4vanwL14dPicEmeErwMpBVZtkAJtPe
-    KBbLmomQupFFmn+kiB1GT16HxmK3sqtme5DbnPXg1wQ96WNjtr6qDeEiyAMwbBg8LZcxj+
-    U+xR4ocr9mF9Krqwo9k9k5UH5z9E5dWduPJnk53KQG3IBQSoMW+RIsQwwLTgStr1FMZFQJ
-    ADVZU/syfWvhFyzsD2MvTTio58cwUsMGMYZ/sCtLygp22w0+kltKXSkevjCxzWoeeO5Fwi
-    aGURK5ZDwpRoKwNh4clzUNMeDcrpRTyKWKgTxhStBZW9MsUJCWk7Z7JS2Nqw
-X-ME-Proxy: <xmx:z2k2a27FKEMK2vcLdlz3DnbM6OlT0Mapn83OVYvdMpqfSH5p4nkZlA>
-    <xmx:z2k2a7kcyxJ6s0_xIDYUaAJ_t4WeOLZFIYfDDaxEJE8eqrtHk4rxLw>
-    <xmx:z2k2ax5ySpVc3qI1e6xrZmS9lnP_mArQKwuwRYQQ3h0mpbgKHf4DMw>
-    <xmx:z2k2a8Ri_wYl5aJpUw760cEcPP_9TPYihKDy-pXFPA2AoDucj_jBvQ>
-    <xmx:z2k2axDLYvUBwaWWBEMa7L4ihq4fg5pqxL3tVlFFRi5RFnTp8Z0FS43m>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:eOqNM3IKPXmDe3pYUydZOEbvxUBmD4gj1LegUog6aqQ=:1Fj/xdfWb8wp2UfVrQOT+KhYXYGo1TtlvG1KAk8n5W8=;
+X-ME-Sender: <xms:PI02ax6YbG6E7rmxPaZXoNKfujO7ZOEJdEbTZljYus_VzyiqwUbBHA>
+    <xme:PI02a_VuMebE_XrKj0jEdVIjrEcO8cZ1E7F4KHdZERHbmk_5qUxrm5sz5xR7rAtQB
+    9PKDFkTjgAgGRoLpOs2OFYN2hg9HFDq8sbrLs9RU_AqLNKz8v4HYdhp>
+X-ME-Received: <xmr:PI02a5JYn_X5KnlbcaBSvB9cEKD6xVBi4dgqg-t6_TVwy1leMKKvgv10ze8JxLCOPVxKUC1TXHqGkHmV0nuV-8TeJ8m4>
+X-ME-Proxy-Cause: dmFkZTG1Vi77z0fUMp1ahfLN0GPCub6rBI/W0HA0wz4QT3Pk7G7rxz/xY+3+yKySQi5klV
+    fk48XWrUeQV7XHh3wW4P0IgPxWSEmUuGkP7vwpnDNbXo+OVCOo0BdU25PzskpSbB5U28yW
+    9Igc2QKTiF/9yc5HqGgyt0fj5zG0XnWKaMxPLZsevFQ/P6BLSXNQOWMXfgXzCaWRwgO14s
+    /GmCnKokO7yaxwW+zQXaodvXzMoGPhdebJed3ZkmsPBTYhMSv885jCWnZFNJGrruMxcGvE
+    ym4IxaZRP/J1QhjQ2ilhAhv3vrbHfY0+RjJSfUj5+j7wjBVVPnnRQoqaK0CiISENmqQsCP
+    f8fJLP9xXAWZUUBoXssoDsA7iGtvd6vVt3CsMdkmxTZGIyd2yZqjBF6yr61qrrmpqEBjEN
+    C2jvrrbKENjI/t7rmcVrtS3r5dQtiRBz3lUFJkz51UzYHqgOO5AOMRk2GEMR0n6+9onjua
+    QEEXbwdHD/yaOKgk57JKVI8GwvGZDMvOKBRw/la3maDVUgHeKM/puMbAQjqTHNtSelaq7B
+    HxO30pAqy8docJKsqlw14HSsRamXUGrm4JF2dQfAnTElod/TjCtjlZVWSzG2pNDxgQHsi+
+    TB+oIQLGkSHeiGU3bjTFuW3lz3qC+sjYY/jeoql84tiMFq4ZzZPWSc4VdHQA
+X-ME-Proxy: <xmx:PI02axvJz3j1q3lbFo0BWDRLEkhDZaBqmvrhQHsydcurdh4orAX8FQ>
+    <xmx:PI02a2IbsWENtK2mrLs3Yr4n8Im72KYsFJ9BLhA5tb7tZxaCokcRPQ>
+    <xmx:PI02axO2zyHFSebwHEx3kEMmsbPx-W9Fxd8oMuyLYwtTSFNSfLxa5Q>
+    <xmx:PI02axVwp7K_3wqoGQqCHutR4Fha6lQh-v22umx9KbQ5n3W4M0DQfA>
+    <xmx:PI02a-OHcEs-eRQ3-_r52w98XpWNpvOdFjE4bfrQzR9dSUnbpmX7Q5Fv>
 Feedback-ID: iccec46d4:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 09:42:22 -0500 (EST)
+ 31 Dec 2026 12:13:31 -0500 (EST)
 From: Anisse Astier <anisse@astier.eu>
 To: Sven Peter <sven@kernel.org>,
 	Janne Grunau <j@jannau.net>,
@@ -114,10 +116,12 @@ Cc: Satya Benson <satya@benson.earth>,
 	asahi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-pm@vger.kernel.org
-Subject: [PATCH] power: supply: macsmc-power: fix unit of charge counter
-Date: Thu, 31 Dec 2026 15:42:16 +0100
-Message-ID: <20261231144217.67479-1-anisse@astier.eu>
+Subject: [PATCH v2] power: supply: macsmc-power: fix unit of charge counter
+Date: Thu, 31 Dec 2026 18:13:24 +0100
+Message-ID: <20261231171324.9615-1-anisse@astier.eu>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261231144217.67479-1-anisse@astier.eu>
+References: <20261231144217.67479-1-anisse@astier.eu>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -129,41 +133,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This unit seems to be in mA/s and not uAh, as it should be in kernel
+This unit seems to be in mA*s and not uAh, as it should be in kernel
 uapi.
 
 This can be seen easily with a simple test:
 
-    cat /sys/class/power_supply/macsmc-battery{capacity,charge_counter}
+    cat /sys/class/power_supply/macsmc-battery/{capacity,charge_counter}
 
 With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
 battery capacity, and charge_counter reduces by "333170"; if it were
-mAh, it would mean I have a ~16Ah battery, while the current charge_full
-of my battery is 4.2Ah. As mA/s, I get an estimated battery size of
+uAh, it would mean I have a ~16Ah battery, while the current charge_full
+of my battery is 4.2Ah. As mA*s, I get an estimated battery size of
 4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_design).
 
 On a charge cycle of 10 minutes, I see capacity increasing by 10% and
 "charge_counter" by "1591643"; and I get the same result: ~15.9Ah
-battery as uAh, and ~4.4Ah as mA/s.
+battery as uAh, and ~4.4Ah as mA*s.
 
 After this patch, the reported unit is now coherent with document kernel
 uapi.
 
 Signed-off-by: Anisse Astier <anisse@astier.eu>
 ---
-Before I sent this I did a bit of research and found that other people
-had independently discovered this previously, but did not submit it:
+You know how it goes. Send PATCH, immediately notice typos. Sorry for
+the spam, and happy new year.
 
-https://github.com/aurora-silicon/linux/commit/583391ef8579446787a391a22fbbbcc994ea7e4d
+Changes since v1:
+    - fixed typos in commit message
+    - rewrite mA/s -> mA*s
 
-Adding the author in Cc: as a courtesy.
-
----
  drivers/power/supply/macsmc-power.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
-index ad2c4dea0334..142ce173af65 100644
+index ad2c4dea0334..d97adc89c686 100644
 --- a/drivers/power/supply/macsmc-power.c
 +++ b/drivers/power/supply/macsmc-power.c
 @@ -442,7 +442,7 @@ static int macsmc_battery_get_property(struct power_supply *psy,
@@ -171,7 +174,7 @@ index ad2c4dea0334..142ce173af65 100644
  	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
  		ret = apple_smc_read_s64(power->smc, SMC_KEY(BAAC), &vs64);
 -		val->intval = vs64;
-+		val->intval = vs64 * 5 / 18; /* mA/s to uAh */
++		val->intval = vs64 * 5 / 18; /* mA*s to uAh */
  		break;
  	case POWER_SUPPLY_PROP_CYCLE_COUNT:
  		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0CT), &vu16);
