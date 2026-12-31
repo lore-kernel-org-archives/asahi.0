@@ -1,102 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798556728;
-	b=kC/yyZ37jqidr8Xpy3nAfE+Up81iCfnQHgXzZyV4OCMgxFkVa34ELGzJn/MBpQ9W5Ley
-	 RAfzSkQyqmo4xmi8l9N4Toloq6mV8xKMIExDCOyObJia8ldbvSOp8wuI0iWYshignoDgC
-	 E9m2rl89QOgUofQtZQjpB9YxVwm6QZjTXl8CM7ehkBbyPGspzhZslG/y7yVbUvrJXqS8e
-	 nX7UHNpPguZ5nAyu58oxXmTobQTIaRQbnCgHugzec3JISF1CikiNsKaA1EGjjFMg7/1ne
-	 NWz92AEB++hD85+l+DU91jARota7qGvLiEPH+FtFEuSxUCpvgLU2v9lHErhNqp1PP0Q==
+	t=1798728146;
+	b=JmYOEzX9emzqGtKK1v6BrpNzhoRkAi8RhnKM/0B4SJG3aO6Dittv1fRfbduCc/H7gcJN
+	 43/C593imkIT1VwrGPPaexH6CLFwiOG5Gkf/KtWOxSztzYSRPlsRHvNvY1eKjd1lmsDKF
+	 7LfEWoLi8LTKFIBpeSf9FtSxTbsEj+mVt0wohh5kBi4SGkd16tFZgj4C2Gk9J1av5zPiJ
+	 14CW65zsqcihNZHZ65YQtL2lhLw3miI4MaT/nslC6zrl4uyCWrh0rsqERKafUvStzUwMh
+	 bpEkAHg1EPaqEXaKL4PWQ9ELcJ33hfRbZ/ZInOwkP6FcDiTXOEutB2LnbQqJKFYnZuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-	b=TVpNN4OcIq1WwdkN5A4qxWHGcTz4j29S2p5IbJXNJMep7IBUbzKZOmCBjH3wqY6tTs2x
-	 dWLvaDs2jn+ksrfnpk0LrOtDQcorS5N/KoscN7iTe/U+CiFfacsC8Ij5/oKz04SyZkdr5
-	 3p1AyZp8jldi9yXmQ44CNUK8tSUGv3FFF9NM2EoREL4hBXo4EdJWnKQqhjaKM1e09SYt/
-	 5WpNp8ESBWXm2/OmHgb/bpk6Ln7QGM8DlVpYyHyoVGZSpRtgioHzZ9rV3s7cN1PnKvXRi
-	 gMY225lBhmGna2OPu51CQgRtYeLexFQgB6Wn/OWPHNC17QWs1cvfXgEXTX/bn4tF2Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728146;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VkNdArEz2WRH0VqG5QNAP2HY11qPYcLPZSt8sW1jY8Q=;
+	b=NqNadV6zgAWMa6TFE9RCv8Zgf+1BOVzXlT9w/zJXYlLbmfxunbNZ4AMgbgYzQjWnlB2G
+	 cne0mOAFRVc+5PaZnP2uOzZem2w/DAxU0aNM1V9Gjf3k7/qN6h76eYl55dQGrK+FdPNNS
+	 XeoQAqWYqiyc+x3CNy+VdFQE8XTuV5xFCmu0EbDmYi1hkChgYEPq+RqfCvCQQ6Hy+tYlB
+	 KtPsj8gytMKt0B9V9gDG0JQf3HYwzdFE74zvBAkkgYReUbO4hugk4RWwWWKKPmT8GZzHb
+	 YP0ybKyTZ4PRVbO6GskNE6yG7r4NfuoM0afPpAum0FZ2K0FOluBijrUmC9HX27A+CXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNytc1we;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=astier.eu;
+	spf=pass smtp.mailfrom=astier.eu;
+	dkim=pass header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=nANld5Ug;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMJgS2z;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751C9606A6A0
-	for <asahi@lists.linux.dev>; Tue, 29 Dec 2026 15:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751C9606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FB9606A684
+	for <asahi@lists.linux.dev>; Thu, 31 Dec 2026 14:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FB9606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astier.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astier.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNytc1we
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce46f965939so1094436a12.2
-        for <asahi@lists.linux.dev>; Tue, 29 Dec 2026 07:05:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556728; x=1799161528; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-        b=TNytc1weFTei0N7O8OzJhbNZE+qYkc3ug+zdDaMprTndU0aDjHJBi3H3PoVaWcoaXW
-         +Xg2zTFKbicf8MudeJMBjpP/CvTItl0ql329yeScIguF2/JAoJ4QkRa6VbyL78Eu9dv4
-         4rUSape7SbHSTJZGEYirTWL3tJTVu5zQhIqB9hJ/kIOIjmogCkUy5HpCuxCqk8GDWumK
-         KVqHmyYrw442sCQRYgtijnRS9ozjt3dupJHTimGJJ8RqSzL6M+Pv08M3PX400hr2XD5h
-         dEeRFr00NdwIR42PkmsvdmWUxPomu3tL17CnX0F1NGUxuqmbapnxA/qTl3lrrUleYvJd
-         EAKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556728; x=1799161528;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-        b=hGa4xmWHNutY9OM+fD3QL4ol17evjv7hJ15QpygM7h/z+UnJMa2jlnzC6Xu6/Zd98H
-         OSNqye9b0Rv+eN7YbdAyV/+E4sRjldKsQy/cjsm1mrJjz2E47q2hsvAUuhIIizcAPain
-         2JXaUrgwox3FNxtI2JPmj8+tnzIfjO/VfLLBRtqKyfLg9IjnFHyWBNkLVSWzs7emr4/P
-         pXI3xfqqeD0Zdg6dQbZJLmeWVVQnZid6WEcHuY7pS9gFsBWaovtwZwcrmlcew+GYWaS0
-         oq9Qg1uaifYq0Kj6zelm1bNOYWO1ti0oce53WMsnma9HCJq5H4SGD0V56XOzqEXMR4nt
-         nCQA==
-X-Forwarded-Encrypted: i=1; AL+hErHmiTo+GkKUghfaEM8teTdquW33LbB/3kwjq7cJATh4U/5Ausk1HzL+RDzmssSwUYZtFK5Prw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uELivLj0XkJ8DIF3mlOjAvRuUCzzgjwvm6BiCkv6L8fTTmvO1SF
-	MavKvgClQi87mo/DXHLL+yOUcanFAk0vsb+P/x+BEcG841EXJBn4gKmlyUtgMw==
-X-Gm-Gg: AZFdTZee1Ljpe97c8C4hDkw0t2abIMfjQbe3w/l5qnWbs6vcVMmYGGnylIukGJFK6wn
-	bwpD4H3D8ldb41XuhymO9d8xsQJPdhaGoXUJ+oSLTfh9EgXTbfHjlRZ4r3kN+SY+Rg65ZiIKJwB
-	v8fKBgSWBIpQ6uwlX/GL0OWn9hnxCHyva5ezQC9+6upRVCl1zknwSMSkUdeTfWJPTuRC+94ol1u
-	jgaheroZX7jjK689aCgx0UG6Q0uosndzgvycyZ5L/cRoVwrW5NSaLUyd1nqDR7IlmHaaeMdgYI2
-	ez47qj7UYlK3czMpNWU/SZhY48JCwjboGWdxpuEEJnsg6lTIjxrw0oUiRpNFof+G32Iq+UnzU5f
-	ipnkB411ddCBf37yQlWp8+J1Rcmm0lO/7tJKgYii7hWFXVCpBuYJLLXqr2DIXgiJRdGVjX2xPLW
-	jiXG/FhNEVOuei3MHB6lN47hiXBH5p692q//tNtyCW5CFxdZT4i6MKVkZJTBgbSrNAfjaVytg7B
-	gM7DtMAvv8bIyxuPWnfA7RU7iqw0+nE0zncMqZDAah69zBSxnSvID/PeRfMis7N7K6bKAPS93UL
-	yJHL14Zr7hz4AyslhHY1RPj2WHAi3U5fY9RoK2xZhVP32XBV6Sg=
-X-Received: by 2002:a17:90b:3fcc:b0:3b9:59e3:55ad with SMTP id 98e67ed59e1d1-3bbbb7c6b85mr17508176a91.63.1798556727839;
-        Tue, 29 Dec 2026 07:05:27 -0800 (PST)
-Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.05.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:05:27 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sven Peter <sven@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=nANld5Ug;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMJgS2z
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 0C1C27A012B
+	for <asahi@lists.linux.dev>; Thu, 31 Dec 2026 09:42:25 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Thu, 31 Dec 2026 09:42:25 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
+	:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1798728143; x=1798814543; bh=VkNdArEz2WRH0VqG5QNAP
+	2HY11qPYcLPZSt8sW1jY8Q=; b=nANld5Ug1sHMUpYGJp/cmPSZfuONLFokoVwfZ
+	W+VKUJZgK2S7uaSX1plHGkW/LPGqQVV+Xi40V/gPeJS8CABiJQzhI89yTYlvTexB
+	IGFenjJTKMkH5qRbQWOZ/gs7VShCr5CxugWmsVmcbS0whojSnnjGTjPjfJJ7vatY
+	wPE4f4Q2rKKuWbRx505aHesefOFxYI0zXnOMyLK5AjnFEO0fTQ9y1f23J0Mpdct7
+	r18Ohp+cEw2LHbZDWW4PpD9pIlXW83M1hvAKN0WfDJ0b90Q8H0teWyrNEaCY8Lfw
+	4skqzL+R2zAaogDWP6dwpKknAYMzauu4iuZwEWZMe/LQobVgA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798728143; x=1798814543; bh=VkNdArEz2WRH0VqG5QNAP2HY11qPYcLPZSt
+	8sW1jY8Q=; b=sFMJgS2ztKo4RxlsI1HauW/UcPMKyfpxSWiYdObqORBi72is3X9
+	3VKoAg5s1g2MwIFEEliBtSjs6yZZas3EPHBAL3OoIZSLFBJ+yvzzbHKUdL5py8xy
+	Sz+lGJ+liT1eTRpK1fZ9ABH4Z2qu6QHx1vTIQsQk91rB3OkER0ArDr9mNrcx0XMa
+	B7KO07eCvVh8+AaXHUrW9EF+mTEY+7AtC6KAwoCgai3DLca6lk6vmZo71V1RnNlf
+	y0dL0tAOSXlomMTsWqODIoLvbYwHP7c9lQvjGVkYMX/t7QKd2gl26WbMYeW5jJ+n
+	Nm1PKq+oW7TEbAWX/usqq0/bCTqCDL2mzog==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=astier.eu a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798728143; d=astier.eu;
+	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
+	rt=PGFzYWhpQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm1:rsa-sha256:elhhJNzDf3IrhOYVLe07LfhYDAu4ILYuoVraBWoDkWW5Hyt
+	XJQESvdyBuVjTzqg+EdC7xRLJ3bvdv2CampoZf903RVvRQOX3wR1MtTdzPVbyKkm
+	Bz+BKeZN5J+xDhJGTzdlesiGKc8E/z546uwhkY4PYxV/EsNLF1V8U4c4U1b0SJd7
+	vekey3SqpV/nafvA69ZPu5BZxwwWpWI7U3NlIrRPYSX2PM5Wiuzgg+0cSUFCxYfQ
+	SIuNvLvNIX+sxigErT84TMZPRL2vEhdgYiUpoe2V7yG3DUuVOZbKYlx7WVyHHuak
+	uqY4XQGJx2RdUGf+P9KHu3qTb3gmSW37oycylug==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:s8uNRmlGb7QLPXFwO3oQySfuSdsy4Jqxz56/lqinPts=:vCVMv6rxcI3hee86Bfg2MOkGpZCL26xQMtZA5rbblx0=;
+X-ME-Sender: <xms:z2k2awVC2zLV6WD9G2oexn_ZEH4IVcpQ6ZUpy0RPGbBj7_TUQ-TGWw>
+    <xme:z2k2a1BQ6eh5vE7c98HQOXTMGAsnNXwI3NvAwtdnfQReB4-7Zl47bv5AVJIyEeLxN
+    aRJ-ue5kEhqR-L1C56vqUZIhfpF7o5Ubd-HhdETMAClpIoB8SGKBiV->
+X-ME-Received: <xmr:z2k2a1EORvx4fGJig2KHLIgXceyAOi3r35n8BaH-Nv4RSkWGd1inRLmdzX6i74VGrQEylu9FKzh8ZIOlxH9oXQ>
+X-ME-Proxy-Cause: dmFkZTEIHjqADzXMR6yIEWo+HTSJ1BnLsmABzzvN3FVkyAndq68M4uKNeyRORP644GTojK
+    GtHPKiyATLJhRrll5bWddjVU0SMiGCTPHg7eqIWh8jB3GygIBXgRggH4ZrPJS6JymdOge5
+    0PMTxzU/VrwzHOuW6TOwgb9iC9aY1sWVIAKAqkFvYMUV8YrNN9K7ONY3Nl3GtmRjFgb7e9
+    QpjeWQc/GvWj0cZinSq6JKTTYYdT5DG3pREtpPLE4VumQbDPHyg9Tpg3JVlLq06Wq0Xk6v
+    VOiaS7phwnjvHjfi5w+x8SMfE6KuDSPz1/k+YgV3r9ijrgqzHTAgFFbMoGvFRssTwTXAYT
+    IQtgKtM5/+qHsV+4D04pFR3bc+fE+yxdj0oRsblW4vanwL14dPicEmeErwMpBVZtkAJtPe
+    KBbLmomQupFFmn+kiB1GT16HxmK3sqtme5DbnPXg1wQ96WNjtr6qDeEiyAMwbBg8LZcxj+
+    U+xR4ocr9mF9Krqwo9k9k5UH5z9E5dWduPJnk53KQG3IBQSoMW+RIsQwwLTgStr1FMZFQJ
+    ADVZU/syfWvhFyzsD2MvTTio58cwUsMGMYZ/sCtLygp22w0+kltKXSkevjCxzWoeeO5Fwi
+    aGURK5ZDwpRoKwNh4clzUNMeDcrpRTyKWKgTxhStBZW9MsUJCWk7Z7JS2Nqw
+X-ME-Proxy: <xmx:z2k2a27FKEMK2vcLdlz3DnbM6OlT0Mapn83OVYvdMpqfSH5p4nkZlA>
+    <xmx:z2k2a7kcyxJ6s0_xIDYUaAJ_t4WeOLZFIYfDDaxEJE8eqrtHk4rxLw>
+    <xmx:z2k2ax5ySpVc3qI1e6xrZmS9lnP_mArQKwuwRYQQ3h0mpbgKHf4DMw>
+    <xmx:z2k2a8Ri_wYl5aJpUw760cEcPP_9TPYihKDy-pXFPA2AoDucj_jBvQ>
+    <xmx:z2k2axDLYvUBwaWWBEMa7L4ihq4fg5pqxL3tVlFFRi5RFnTp8Z0FS43m>
+Feedback-ID: iccec46d4:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 31 Dec 2026 09:42:22 -0500 (EST)
+From: Anisse Astier <anisse@astier.eu>
+To: Sven Peter <sven@kernel.org>,
 	Janne Grunau <j@jannau.net>,
 	Neal Gompa <neal@gompa.dev>,
-	Frank Li <Frank.Li@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>
+Cc: Satya Benson <satya@benson.earth>,
+	Anisse Astier <anisse@astier.eu>,
 	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v6 04/29] dmaengine: apple-admac: use dmaengine BH callback
-Date: Tue, 29 Dec 2026 07:03:36 -0800
-Message-ID: <8b923b6044e7e870317f324dfa7a01ae0af59ea0.1798555165.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
-References: <cover.1798555165.git.allen.lkml@gmail.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH] power: supply: macsmc-power: fix unit of charge counter
+Date: Thu, 31 Dec 2026 15:42:16 +0100
+Message-ID: <20261231144217.67479-1-anisse@astier.eu>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -108,79 +129,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the per-channel tasklet with the shared dmaengine BH helper.
-The handler continues to run in softirq context while dmaengine owns
-the common scheduling and teardown mechanism.
+This unit seems to be in mA/s and not uAh, as it should be in kernel
+uapi.
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+This can be seen easily with a simple test:
+
+    cat /sys/class/power_supply/macsmc-battery{capacity,charge_counter}
+
+With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
+battery capacity, and charge_counter reduces by "333170"; if it were
+mAh, it would mean I have a ~16Ah battery, while the current charge_full
+of my battery is 4.2Ah. As mA/s, I get an estimated battery size of
+4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_design).
+
+On a charge cycle of 10 minutes, I see capacity increasing by 10% and
+"charge_counter" by "1591643"; and I get the same result: ~15.9Ah
+battery as uAh, and ~4.4Ah as mA/s.
+
+After this patch, the reported unit is now coherent with document kernel
+uapi.
+
+Signed-off-by: Anisse Astier <anisse@astier.eu>
 ---
- drivers/dma/apple-admac.c | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+Before I sent this I did a bit of research and found that other people
+had independently discovered this previously, but did not submit it:
 
-diff --git a/drivers/dma/apple-admac.c b/drivers/dma/apple-admac.c
-index 9a1c79c12268c..4a4ba4a3e7fee 100644
---- a/drivers/dma/apple-admac.c
-+++ b/drivers/dma/apple-admac.c
-@@ -97,7 +97,6 @@ struct admac_chan {
- 	unsigned int no;
- 	struct admac_data *host;
- 	struct dma_chan chan;
--	struct tasklet_struct tasklet;
- 
- 	u32 carveout;
- 
-@@ -530,10 +529,7 @@ static int admac_terminate_all(struct dma_chan *chan)
- 		list_add_tail(&adchan->current_tx->node, &adchan->to_free);
- 		adchan->current_tx = NULL;
- 	}
--	/*
--	 * Descriptors can only be freed after the tasklet
--	 * has been killed (in admac_synchronize).
--	 */
-+	/* Descriptors are released once the BH is flushed in admac_synchronize */
- 	list_splice_tail_init(&adchan->submitted, &adchan->to_free);
- 	list_splice_tail_init(&adchan->issued, &adchan->to_free);
- 	spin_unlock_irqrestore(&adchan->lock, flags);
-@@ -552,7 +548,7 @@ static void admac_synchronize(struct dma_chan *chan)
- 	list_splice_tail_init(&adchan->to_free, &head);
- 	spin_unlock_irqrestore(&adchan->lock, flags);
- 
--	tasklet_kill(&adchan->tasklet);
-+	dmaengine_kill_bh(&adchan->chan);
- 
- 	list_for_each_entry_safe(adtx, _adtx, &head, node) {
- 		list_del(&adtx->node);
-@@ -671,7 +667,7 @@ static void admac_handle_status_desc_done(struct admac_data *ad, int channo)
- 		tx->reclaimed_pos %= 2 * tx->buf_len;
- 
- 		admac_cyclic_write_desc(ad, channo, tx);
--		tasklet_schedule(&adchan->tasklet);
-+		dmaengine_schedule_bh(&adchan->chan);
- 	}
- 	spin_unlock_irqrestore(&adchan->lock, flags);
- }
-@@ -721,9 +717,9 @@ static irqreturn_t admac_interrupt(int irq, void *devid)
- 	return IRQ_HANDLED;
- }
- 
--static void admac_chan_tasklet(struct tasklet_struct *t)
-+static void admac_chan_bh(struct dma_chan *chan)
- {
--	struct admac_chan *adchan = from_tasklet(adchan, t, tasklet);
-+	struct admac_chan *adchan = to_admac_chan(chan);
- 	struct admac_tx *adtx;
- 	struct dmaengine_desc_callback cb;
- 	struct dmaengine_result tx_result;
-@@ -909,7 +905,7 @@ static int admac_probe(struct platform_device *pdev)
- 		INIT_LIST_HEAD(&adchan->issued);
- 		INIT_LIST_HEAD(&adchan->to_free);
- 		list_add_tail(&adchan->chan.device_node, &dma->channels);
--		tasklet_setup(&adchan->tasklet, admac_chan_tasklet);
-+		dmaengine_init_bh(&adchan->chan, admac_chan_bh);
- 	}
- 
- 	err = reset_control_reset(ad->rstc);
+https://github.com/aurora-silicon/linux/commit/583391ef8579446787a391a22fbbbcc994ea7e4d
+
+Adding the author in Cc: as a courtesy.
+
+---
+ drivers/power/supply/macsmc-power.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
+index ad2c4dea0334..142ce173af65 100644
+--- a/drivers/power/supply/macsmc-power.c
++++ b/drivers/power/supply/macsmc-power.c
+@@ -442,7 +442,7 @@ static int macsmc_battery_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
+ 		ret = apple_smc_read_s64(power->smc, SMC_KEY(BAAC), &vs64);
+-		val->intval = vs64;
++		val->intval = vs64 * 5 / 18; /* mA/s to uAh */
+ 		break;
+ 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0CT), &vu16);
 -- 
-2.43.0
+2.98.0
 
