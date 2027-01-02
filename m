@@ -1,127 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798886216;
-	b=AZK8sY9A5yCt1TtoKozYpeRjRMz4Sgf+ywJW2lL8vbCHrHZRz4cBT8NdJFFQRLZu2M/l
-	 O+LliycZW6hAdesraZK+4TsoEZXSyP/1Lsm5dNRsTbmYH1kdnxN2vgSirogj3KAczncWl
-	 y27YwgNamR/R5KZtywczEI5cnfCN6qlM4/A0G5pRztimxtGMnpR3qXCa0XBuYTDGhx/VF
-	 FtFCtxiXqivI0hXZV23k8/twDROkrRI4C4znN67SaigEEZ4SR8sbjcSUQM+bzAW7DntV5
-	 2TJWbR6+29kcJvL8nj9/OltJuQ4hqTyoe8Ui6Ojtg88Sge+2sl3cCSJrOsD60dBQ/tQ==
+	t=1798887979;
+	b=etNNjiCj1IRpjlptLs44r97CbBGkNzgTm9CJfXVznpzGImN2AjZQCl381hIeRlcBITjf
+	 G9ncPpapWGtkmnWwpn9s/lOzjsFij9WrFuuV2iQWxbKCFJNWS1vlEsS7KoWSuIw+uhupw
+	 czMx4XrzjIayh0uQFJfIbZTHkJd2dE1Mo3eHpylZrXK/UmvHPCXxUw8UdrByQYDP1FHJ7
+	 XSRk+166Gv0ivt7rU1xu2NeLTBp+unovW/fV2KiiBByUbZtZBOkNrXP4cv+gE8Srx6q+Z
+	 rBLQYcne2UCmgTwvIqf6s257ZS8AqxkPvqMAMvGs/xiy7MF+XQgyaqxOnD8gIXGT2Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798886216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798887979;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=mFN7gnoaI3eCWDxzdz6bAxHr9rSA6hRr8LCR0BkAUEE=;
-	b=oR0siiQEAIXgoUv6toHnfiLUPm12XAf+NbGf5KlhDHBfDGuJ4J7rDI/4MG22aL+fkv5M
-	 RKKFYaVG51BLFNBWt6bxK0wqzxDe1RWJR88df/Mjjfbcty5c2Lsg73PNPbwy5EvCTgHFY
-	 8gxK3PQEQNCDbw/3KameTkq1/fia3Tkb5x+ddxzNFyMrzg8gA6kAaWXpLuHtx15scqitD
-	 XKu8z8pwXZhBsK+6IFFXjC6wvwJJkYIYmWLr2cJ3gA+8HzAo64tE8MevEIwSycpFdB90c
-	 aH+kPEdLr4Yuds/LzUKtZ0LfhnB3J5A9OI+NmdrILsF3UnUJbtwg3/3T3T8V8HKuS3Q==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5PrKx41H4m5OFkEOcbcA2jsOzwYhIGZGaSPnZ7l+Hik=;
+	b=W6jj28D9yydzTrACY/jVyX+ro7EFMoFu+jWpfjhbPbe//AnvW1jQbUyNSL4+6GWIXoM+
+	 Xu/n2pLFzkhnBJAlTQtJNSUqKnLg+lZB1bILM8bjkCzaZl8JW+X14S+eOgBfG8QO+1PWw
+	 8N2nq7G8xECGA36+1uDxcwQGxYkTqP/VuCFfa2TSeLcMYPdmVaRNIz+5rSLvA4rs+gHqY
+	 KnfkFviu5P4yO+TmS29yco/FFOEhnzSMVUvkZ8fzfV+xE651/yj1FET/2LLLIeSX+/OBA
+	 2nZXP3ze025n4tfkLIGolZ9BYP2Ca9KyBCu2WFSaWwiwSDXNzZDcZImVGm61T3wS+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=astier.eu;
 	spf=pass smtp.mailfrom=astier.eu;
-	dkim=pass header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=RlCdbpGF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Wqtj2SS3;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dkim=pass header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b="rREz/X/a";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3DuDs2Jf;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE7A606A683
-	for <asahi@lists.linux.dev>; Sat,  2 Jan 2027 10:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE7A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FB9606A684
+	for <asahi@lists.linux.dev>; Sat,  2 Jan 2027 11:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7FB9606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astier.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astier.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=RlCdbpGF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Wqtj2SS3
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id C17131400293
-	for <asahi@lists.linux.dev>; Sat,  2 Jan 2027 05:36:55 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Sat, 02 Jan 2027 05:36:55 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=rREz/X/a;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3DuDs2Jf
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 1956BEC02E6
+	for <asahi@lists.linux.dev>; Sat,  2 Jan 2027 06:06:18 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Sat, 02 Jan 2027 06:06:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798886215; x=
-	1798972615; bh=mFN7gnoaI3eCWDxzdz6bAxHr9rSA6hRr8LCR0BkAUEE=; b=R
-	lCdbpGFxQBT9VHBgQ7fX+JNGJLf6tH+eRHthuZt5ofPI0WjJikZ/UyANoHpn+Myl
-	9dv1AIP0jNDKhuJKUAP0n1ztnuhzwKhHUE6EHQ+funR+kqfTmYF3wld6wDnH2Cxj
-	KPHZzM8em/EhwxBFyzPy51JLl1DzALbHKWatfrD96cXIWvQwUR4jG0rhDJPhXLNt
-	xEgraBDFxqlvHYMqG9zXOQ0AKVHUIEGjlgPFqiMEjuHVyzgG1at3rsBAtm/PSmVU
-	owziZo7zoY9jnwa/NX2GoZxZdsMuTueudgr30HsWcVLVXz14lbXmiBLpc/L/qf/q
-	XVrY65ybxMLV5edO80ihw==
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1798887978; x=1798974378; bh=5PrKx41H4m5OFkEOcbcA2
+	jsOzwYhIGZGaSPnZ7l+Hik=; b=rREz/X/ayGx9/CFyehOedyk+3PbbINcL1bUGG
+	tFBBb9edh2kAyHXa8ZM2hOZzh6KnNFmduWaqKKYYkVxoHAgQ4e8TvVD0BZvEECLK
+	hfBLwdxpJADII/zLMILquB7hixFlzok3w9hg2+uMkPOenl2HcrGIT+8uA4pIGCIT
+	BYB1GOtLcM2faXsaaFOYYMgwzc5Btfh48qw9a+1tH5Jz6CXmRhGeOV/BkR2ANiUG
+	rLatS7w/mPfQ4ul0V0Q9LA2rtvoQ4IBFmyGg93gjJMj/wlobXwkKQPD/UKXqik92
+	s3b1rM7trrjs+Bw9+hYPznf/uaCvUa2FR3ov3ILC1FYRWL36g==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798886215; x=1798972615; bh=m
-	FN7gnoaI3eCWDxzdz6bAxHr9rSA6hRr8LCR0BkAUEE=; b=Wqtj2SS3pGpIe2wNW
-	n8bJcETgGuB+yaMyOK0GoUCjZ8/MxRSen0AxrKm/vw6UYCui8Z/Af3OQM8LNl1u4
-	cKMiXJ84lp+0ueCW/ihS7/BrDjnkIrBpOibL7npekFQUurB9BykzaRrHPaTDBYqQ
-	6nFk7UsCmNmdhG2Bl2lVXiSN0Ntd76jLpSlSqyzjpIU3CYIsPZL9nAA8Xntxy88v
-	eFO1J9LgGUaGWH9gQ08LgF87bWH8d3q8eSg7Fp/E9O/6FxCfdVJFKtN/3zyUDQ6Y
-	xqGqvuXXMJVX8JB+yPkXaYL8KZBRpqZ788mj5GYPAouDa/X7zERg1gesTGqhXTbJ
-	LZPtA==
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798887978; x=1798974378; bh=5PrKx41H4m5OFkEOcbcA2jsOzwYhIGZGaSP
+	nZ7l+Hik=; b=3DuDs2JfVFDigqnYmJj8DvfoUKgiWJ+TPbzhUtZ+//b3MPeQPh5
+	mhg8mHPFIIjviOTktL7XtgJ8L+cv/vrImwWT4alW6UoBLwuBufMUZxyDh9f+R9Mz
+	NePHZ0vXnMExWTeaisWBqdD6aSKADMk2N29ihFjo4i0CeyrIt+pDnyFV+/pJGQ9a
+	M76wtfwHpAB+8d0C8rvrkOF4wFhXVk4XbA4+LESqzfYcCbp/gOUx6vnOTNJAcC/h
+	d8Lun2A5Nh/MgL8oo6JSCcPPklhjQ0l+qRKCKR6/XTVHC8wx54DpZT5HsJVYhaur
+	zaovYy9FOBNzzTUkWqy71qlegkThRScee/A==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798886215; d=astier.eu;
+DKIM2-Signature: i=1; m=1; t=1798887978; d=astier.eu;
 	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
 	rt=PGFzYWhpQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm1:rsa-sha256:wgkRp4a8pnarcz9CKoO1AB/qdBuOnTt18ps3a5AoL0JVhld
-	UQ+on6mnsv19+zqYRXBv4ZLB38fC1k4iO82xqrw0XuEz7uoQdw34sifldEsf3ePI
-	o0Gs3gQoLgxkJYlZstpcxqcJHiFM39U0dkoF03+3s9HgCL8zJgDQ/a7Y248/aGTl
-	IcsnKFz1c1pNj5Kh/KpoRNBi74FYxr33GCkCTBFt4qok3ifF01QmgHsBJB7VVSO5
-	4CR21+ukcmKTIU+4PFliW2CjvBbMDcPkVCdUeTFPacY6DDnhqsrdD7sCy+orrDYn
-	R3XYYdR6+txUXdbhI0eP7VgNqayGq7vZ3jLuuSA==;
+	s=fm1:rsa-sha256:bwSc7ei4hDFVArelzgdCkUZuMwIVGhCYe6ch6ZZGGcYDih1
+	y3vsMISAUX4zM1zGpFZ9Zxao841RtfEJ/mXDRZB75a4dxIZCymoLpSytmKyBx38F
+	mZLIkV5yayWSCng33LKLPp9uTCeiBRym4bE2qyIRDC30HShinMLuOylNnyzSAFgj
+	9GzEBSCzgtvYY85P8ROb+jvbpCZFyWWF6+58EMW2FmAzUHInMCDbKhrvMtjDNxR5
+	sXBEV6ADIHnzYrjy5TPTELgXe7sk3ehFjYyqD2BF9D0tColbZHAU/vlp9W+uIqgK
+	UTgTwJTwz+5qLf1XqxfOiRi49lesf+UIxwhLNrQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
+	action=mi-m=1; hc=9;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:tn3TRsqnUoe9lNfGBhRnxyw5Ivp8Ja+KqXl6j3n2YWY=:1XP15Hu6m0Zb2NadSgQkTHdkxd7MIj2zxm/l25k9kjc=;
-X-ME-Sender: <xms:R9M4a1FQmzTGDw80sLMo7Hfsbo0YPnFyb6p7TMpWiNSVM_UvdNKduA>
-    <xme:R9M4a6yul0oQhUht2mQuZhv26CkPAKhuY5BCs8uAyDbr7tnqAsrYiopXPIZowFPdk
-    lsygWEvxII_Oo1sb5a_yWocNIECv332cY7gy9I1fUm0mHLRP6ntqNc>
-X-ME-Received: <xmr:R9M4a33jGgHNjXflWhcDNPly7jyyI-es3lCWDIxsu4O0HRFwMLoDvPDxhkN_20bdLHgIISZ3r-e05svCxdXNcg>
-X-ME-Proxy-Cause: dmFkZTFahc36rmM4WaxGvnMURsvkqpVej69nOlOwa71uS2Dzt8sDxGut7ENx8j5HigWnOb
-    iQUH/3OTBcsKkHxl20mrZiMak3MAtjXLE3LAGHzrIP224R/+tI3Q5+pXaxBf1AzOS2ypJe
-    yjHabrAf2Z8rfExgfJPR5GPqDpkO+OPAuAL2l86jiaLe9FCNNbCAthjK+REQnzEgYaVcfs
-    sVf/ixJqay3qN/R1O+h6unWvky0ZJROWe3AMy9WlC93pXMKJmb/86nOJJBnsabl1rha9mu
-    gYOy2ERvc+YVvf4I+wSG81rtxB9LvalaDKFO0EUTpw98ebTNFFXoeWRhw+xe6ePZ034dM3
-    x9N2X98fN8gDqClVlSdko6epx+ZAgbYTPCUhLkXkB8cn5Izm6ozDr2Bawn5z6sBFAWj6rI
-    adhwyMAmS7UPeCkRGCcr5AfGt8SN4+6pKpmhtda9WsO7Y63z3plwmxu4UgaPYCFqjzCUsN
-    OygK4Nf4iVgJ4WH9Qnxg+TDbexwMDHrS756cewoJI9x2+E6vuDRcC0vsJntr431SH2en/A
-    GdW/Ox4vA15wUPkjGUEbw76sWbZtOBuxpHh0hMDjyDM4dvYaXYifKxFHT+VmQJ8ZxTjWiy
-    KLp28Ff/xmMluBVZDRqKUbX52nP47jicLC0FTf3XrgYZBeqopoXaLvsew3TA
-X-ME-Proxy: <xmx:R9M4ayoR3TXzL82fpNsVpBhuQmG_qI0X-fflJizS1SJh9X5kzNziyw>
-    <xmx:R9M4a8VD6j78gf9f_qryoLw1DEM9CuxzO4bBH5Z56fyTRcom6FACSg>
-    <xmx:R9M4azrassLZEYI66PFVu81oyz8wgb0h0-AFCfS8BBhxz0o6qetOOA>
-    <xmx:R9M4a7DezGu6czNjX5-tysyVFZaFxd6esE9Bv-LhEux3wvcejp8_aQ>
-    <xmx:R9M4a3vm1db3T2OE8-1dUuYfQn50Fa79DSQb0-Tnj6oIbplpsBue9Pvk>
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:rkjaP0dPVoK91JEqpGCK70eHavj7GMTBCji7ZxlCKMg=:RIChVURi+S58IQb7IRAnMbp+S95AeWV8kD5JClAk3wY=;
+X-ME-Sender: <xms:Kdo4a4ludveZCp5ZntbRUErc2Ce5LZKe49MmEDaveT8Bq9gvNI1dTQ>
+    <xme:Kdo4azqROTb29BiJRx4uM0oJmFh-y08k3hsReyk0bdNAy58NDiildsu5sHqVJyN3i
+    DZfN9MTVUtnEUzq27p1ju7x9A6fWQBwX1dFzyF3drjTq2slx4McwWU>
+X-ME-Received: <xmr:Kdo4ayArxsS71ssxNJfWvgjauVlaWygLdvqOHTzBSKUaXDKdcN-OA1yR5RZ4MurVGnB2h7Iz4Kz3QQLRCqJDJA>
+X-ME-Proxy-Cause: dmFkZTGqt5zlphJnWHBgLoM4idXM6z7WMs/V14jPatDUsjGSsT6HeJwbwuAf21i9XywRKX
+    vJ8fGNtCKtz5jRoVFXo8WjCw61BbA0LJ/LftIZsiucm0V3159gCC6nK+lW8uXZtRXgZuV/
+    SKCJCiM5I3szCO/HhFqOEkGqGAv2EvRfBBCvqEVVE+bdBXi+ombF5OqfpbDsKAzJi2AopN
+    g7f2omJq1oskq/tlvcGDR85DBUJbokUKVwFAA8QtWM5U//Udl7PrsdB5+EehWM2SDzfgWI
+    uejj0VkSO2DWCBC5x4DjcM8kNNAYhmKR0URp9ycdVS2AQPv52p18g+IbHvtIVMcGv2QJri
+    +OUgVOPeQv93/S5E8bSYwK309fEs/8/gTh0dnenprWPtIDWUs7BiazKoLCrCAteplB5kHl
+    SZdSEBriSqsBdNN6+zMGVpRqOFbxo77ds678AM3WlMCYkzUjG85XYlvP5T4UTTLKGq33zC
+    z6OKkoGT3BoYpiAnVu3hZNmBvh0ZAAsEPBpocM3n3hui769hzZeY1O1vRbwWNRYuLCC7sn
+    /1vvLEz8Gv1EIxKV9RVTx4pPdPB+IASGl615Dm5sF+rIwmg6n0sgRnl9aWrAC50yAUaYaQ
+    ZLbR0VD7M4SE+mTKUQkTJp4gNV6seipMwaeuyYzEwF3jhcliARQ2XuVEgidw
+X-ME-Proxy: <xmx:Kdo4a-FZTYcCHPk0LDNnJAleyfNlPS94nDc2sC4dRdAp0yjy7wAx3g>
+    <xmx:Kdo4a00Bplpzq-GReSuwE-xgn8JTlqPzxAcBVes9_MssQ3NtriafVg>
+    <xmx:Kdo4a3ON1OE9k-O_e8QkJQ3Si8ZoZqJQiiCGc69UOuZ109TnXmXbfA>
+    <xmx:Kdo4a8aZMgiUKVIujQcdNc5deVpcQwI9q3snyIc1V_7OO5-0S1WoZg>
+    <xmx:Kto4a83XEV6jobkI3oPNhHVM9hmH4MBAa-xaukQQabzgfwWWO3D_A6DJ>
 Feedback-ID: iccec46d4:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 2 Jan 2027 05:36:54 -0500 (EST)
+ 2 Jan 2027 06:06:16 -0500 (EST)
 From: Anisse Astier <anisse@astier.eu>
 To: Sven Peter <sven@kernel.org>,
 	Janne Grunau <j@jannau.net>,
 	Neal Gompa <neal@gompa.dev>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: asahi@lists.linux.dev,
+	Sebastian Reichel <sre@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: Satya Benson <satya@benson.earth>,
+	Anisse Astier <anisse@astier.eu>,
+	stable@vger.kernel.org,
+	asahi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
-	Anisse Astier <anisse@astier.eu>
-Subject: [PATCH 2/2] Bluetooth: hci_bcm4377: add ack mechanism for sleeping
-Date: Sat,  2 Jan 2027 11:36:43 +0100
-Message-ID: <20270102103644.350119-3-anisse@astier.eu>
+	linux-pm@vger.kernel.org
+Subject: [PATCH v3] power: supply: macsmc-power: fix unit of charge counter
+Date: Sat,  2 Jan 2027 12:05:43 +0100
+Message-ID: <20270102110544.354762-1-anisse@astier.eu>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20270102103644.350119-1-anisse@astier.eu>
-References: <20270102103644.350119-1-anisse@astier.eu>
 X-Mailing-List: asahi@lists.linux.dev
 List-Id: <asahi.lists.linux.dev>
 List-Post: <mailto:asahi@lists.linux.dev>
@@ -133,203 +131,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This fixes a race on wakeup, which is easier to reproduce when using
-deeper PCIe ASPM powersave. Its symptom is that bluetooth becomes
-unfunctionnal after a resume (until next suspend), and the following
-message in dmesg:
+This unit seems to be in mA*s and not uAh, as it should be in kernel
+uapi.
 
-  Bluetooth: hci0: command 0x0c01 tx timeout
-  Bluetooth: hci0: Opcode 0x0c01 failed: -110
+This can be seen easily with a simple test:
 
-The observed race seems to be the following: in bcm4377_resume,
-UNQUIESCE is written to bar0 SLEEP_CONTROL, then we get a call tree of:
-hci_resume_dev() > hci_resume_sync() > hci_set_event_mask_sync() -> ...
-post work, then workqueue thread continues
-... -> bcm4377_hci_send_frame() -> bcm4377_enqueue()
-and the latter writes AWAKE to the same bar0 SLEEP_CONTROL register, a
-few us later. Adding an msleep works around the race.
+    cat /sys/class/power_supply/macsmc-battery/{capacity,charge_counter}
 
-After some debugging on the unused peripheral info, a field seems to be
-used to signal the readiness/sleep status of the device.
+With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
+battery capacity, and charge_counter reduces by "333170"; if it were
+uAh, it would mean I have a ~16Ah battery, while the current charge_full
+of my battery is 4.2Ah. As mA*s, I get an estimated battery size of
+4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_design).
 
-An IRQ is also sent when this happen. Use this field to synchronize
-resume and suspend device sleep status, which fixes the race.
+On a charge cycle of 10 minutes, I see capacity increasing by 10% and
+"charge_counter" by "1591643"; and I get the same result: ~15.9Ah
+battery as uAh, and ~4.4Ah as mA*s.
 
-Using the debugging present in this commit, interrupts can be observed,
-but no sleep_status change while: (dis)connecting headphones, playing
-audio over bluetooth, sending play/pause commands, turning `bluetoothctl
-power` off/on and BLE scanning. It reinforces the diagnosis that this
-field is for {,UN}QUIESCE command synchronization.
+After this patch, the reported unit is now coherent with document kernel
+uapi.
 
-Tested on J293 laptop / BCM4378 hardware.
-
+Fixes: 8a06127602de ("Bluetooth: hci_bcm4377: Add new driver for BCM4377 PCIe boards")
+Cc: stable@vger.kernel.org
 Signed-off-by: Anisse Astier <anisse@astier.eu>
+Reviewed-by: Sven Peter <sven@kernel.org>
 ---
- drivers/bluetooth/hci_bcm4377.c | 68 ++++++++++++++++++++++++++-------
- 1 file changed, 55 insertions(+), 13 deletions(-)
+Thank you Sven for the review!
 
-diff --git a/drivers/bluetooth/hci_bcm4377.c b/drivers/bluetooth/hci_bcm4377.c
-index 6a7d117cf23e..7d9c07765fec 100644
---- a/drivers/bluetooth/hci_bcm4377.c
-+++ b/drivers/bluetooth/hci_bcm4377.c
-@@ -36,6 +36,7 @@ enum bcm4377_chip {
- 
- #define BCM4377_TIMEOUT msecs_to_jiffies(1000)
- #define BCM4377_BOOT_TIMEOUT msecs_to_jiffies(5000)
-+#define BCM4377_SLEEP_TIMEOUT msecs_to_jiffies(200)
- 
- /*
-  * These devices only support DMA transactions inside a 32bit window
-@@ -58,6 +59,9 @@ enum bcm4377_chip {
- 
- #define BCM4377_PCIECFG_SUBSYSTEM_CTRL 0x88
- 
-+#define BCM4377_SLEEP_STATUS_ACTIVE	0
-+#define BCM4377_SLEEP_STATUS_QUIESCED	0x3
-+
- #define BCM4377_BAR0_FW_DOORBELL 0x140
- #define BCM4377_BAR0_RTI_CONTROL 0x144
- 
-@@ -301,7 +305,7 @@ static_assert(sizeof(struct bcm4377_destroy_transfer_ring_msg) ==
-  * size: Size of this structure, must be 0x68.
-  * enabled_caps: Enabled capabilities. Unknown bitfield but should be 2.
-  * peripheral_info_addr: DMA address for a 0x20 buffer to which the device will
-- *                       write unknown contents
-+ *                       write mostly unknown contents
-  * {completion,xfer}_ring_{tails,heads}_addr: DMA pointers to ring heads/tails
-  * n_completion_rings: Number of completion rings, the firmware only works if
-  *                     this is set to BCM4377_N_COMPLETION_RINGS.
-@@ -529,6 +533,18 @@ struct bcm4377_hw {
- 			const struct firmware *fw);
- };
- 
-+/*
-+ * Chip struct to which the device writes; most fields are unknown.
-+ *
-+ * sleep_status: doorbell that signals readiness after sleep command
-+ */
-+struct bcm4377_peripheral_info {
-+	__le32 unk1[2];
-+	__le32 sleep_status;
-+	__le32 unk2[5];
-+};
-+static_assert(sizeof(struct bcm4377_peripheral_info) == 0x20);
-+
- static const struct bcm4377_hw bcm4377_hw_variants[];
- static const struct dmi_system_id bcm4377_dmi_board_table[];
- 
-@@ -541,7 +557,9 @@ static const struct dmi_system_id bcm4377_dmi_board_table[];
-  * bar1: iomem pointing to BAR2
-  * bootstage: Current value of the bootstage
-  * rti_status: Current "RTI" status value
-+ * sleep_status: Status of the sleep doorbell
-  * hw: Pointer to chip-specific struct bcm4377_hw
-+ * peripheral_info: Pointer to DMA area to which the device writes
-  * taurus_cal_blob: "Taurus" calibration blob used for some chips
-  * taurus_cal_size: "Taurus" calibration blob size
-  * taurus_beamforming_cal_blob: "Taurus" beamforming calibration blob used for
-@@ -550,7 +568,8 @@ static const struct dmi_system_id bcm4377_dmi_board_table[];
-  * stepping: Chip stepping read from OTP; used for firmware selection
-  * vendor: Antenna vendor read from OTP; used for firmware selection
-  * board_type: Board type from FDT or DMI match; used for firmware selection
-- * event: Event for changed bootstage or rti_status; used for booting firmware
-+ * event: Event for changed bootstage, rti_status or sleep_status; used for
-+ *        booting firmware and sleep state machines.
-  * ctx: "Converged IPC" context
-  * ctx_dma: "Converged IPC" context DMA address
-  * ring_state: Shared memory buffer containing ring head and tail indexes
-@@ -571,9 +590,12 @@ struct bcm4377_data {
- 
- 	u32 bootstage;
- 	u32 rti_status;
-+	u32 sleep_status;
- 
- 	const struct bcm4377_hw *hw;
- 
-+	struct bcm4377_peripheral_info *peripheral_info;
-+
- 	const void *taurus_cal_blob;
- 	int taurus_cal_size;
- 	const void *taurus_beamforming_cal_blob;
-@@ -838,19 +860,22 @@ static void bcm4377_poll_completion_ring(struct bcm4377_data *bcm4377,
- static irqreturn_t bcm4377_irq(int irq, void *data)
- {
- 	struct bcm4377_data *bcm4377 = data;
--	u32 bootstage, rti_status;
-+	u32 bootstage, rti_status, sleep_status;
- 
- 	bootstage = ioread32(bcm4377->bar2 + bcm4377->hw->bar2_offset + BCM4377_BAR2_BOOTSTAGE);
- 	rti_status = ioread32(bcm4377->bar2 + bcm4377->hw->bar2_offset + BCM4377_BAR2_RTI_STATUS);
-+	sleep_status = le32_to_cpu(READ_ONCE(bcm4377->peripheral_info->sleep_status));
- 
- 	if (bootstage != bcm4377->bootstage ||
--	    rti_status != bcm4377->rti_status) {
-+	    rti_status != bcm4377->rti_status ||
-+	    sleep_status != bcm4377->sleep_status) {
- 		dev_dbg(&bcm4377->pdev->dev,
--			"bootstage = %d -> %d, rti state = %d -> %d\n",
-+			"bootstage = %d -> %d, rti state = %d -> %d, sleep = %d -> %d\n",
- 			bcm4377->bootstage, bootstage, bcm4377->rti_status,
--			rti_status);
-+			rti_status, bcm4377->sleep_status, sleep_status);
- 		bcm4377->bootstage = bootstage;
- 		bcm4377->rti_status = rti_status;
-+		bcm4377->sleep_status = sleep_status;
- 		complete(&bcm4377->event);
- 	}
- 
-@@ -1620,13 +1645,10 @@ static int bcm4377_init_context(struct bcm4377_data *bcm4377)
- 	bcm4377->ctx->size = cpu_to_le16(sizeof(*bcm4377->ctx));
- 	bcm4377->ctx->enabled_caps = cpu_to_le32(2);
- 
--	/*
--	 * The BT device will write 0x20 bytes of data to this buffer but
--	 * the exact contents are unknown. It only needs to exist for BT
--	 * to work such that we can just allocate and then ignore it.
--	 */
--	if (!dmam_alloc_coherent(&bcm4377->pdev->dev, 0x20,
--				 &peripheral_info_dma, GFP_KERNEL))
-+	bcm4377->peripheral_info =
-+		dmam_alloc_coherent(dev, sizeof(*bcm4377->peripheral_info),
-+				    &peripheral_info_dma, GFP_KERNEL);
-+	if (!bcm4377->peripheral_info)
- 		return -ENOMEM;
- 	bcm4377->ctx->peripheral_info_addr = cpu_to_le64(peripheral_info_dma);
- 
-@@ -2428,6 +2450,16 @@ static int bcm4377_suspend(struct device *dev)
- 	iowrite32(BCM4377_BAR0_SLEEP_CONTROL_QUIESCE,
- 		  bcm4377->bar0 + BCM4377_BAR0_SLEEP_CONTROL);
- 
-+	if (!wait_for_completion_timeout(&bcm4377->event,
-+					  BCM4377_SLEEP_TIMEOUT))
-+		dev_warn(dev,
-+			 "timed out waiting for QUIESCE ack, status = %d\n",
-+			 le32_to_cpu(READ_ONCE(
-+				 bcm4377->peripheral_info->sleep_status)));
-+
-+	if (bcm4377->sleep_status != BCM4377_SLEEP_STATUS_QUIESCED)
-+		dev_err(dev, "device not ready, suspend might have failed\n");
-+
- 	return 0;
- }
- 
-@@ -2439,6 +2471,16 @@ static int bcm4377_resume(struct device *dev)
- 	iowrite32(BCM4377_BAR0_SLEEP_CONTROL_UNQUIESCE,
- 		  bcm4377->bar0 + BCM4377_BAR0_SLEEP_CONTROL);
- 
-+	if (!wait_for_completion_timeout(&bcm4377->event,
-+					 BCM4377_SLEEP_TIMEOUT))
-+		dev_warn(dev,
-+			 "timed out waiting for UNQUIESCE ack, status = %d\n",
-+			 le32_to_cpu(READ_ONCE(
-+				 bcm4377->peripheral_info->sleep_status)));
-+
-+	if (bcm4377->sleep_status != BCM4377_SLEEP_STATUS_ACTIVE)
-+		dev_err(dev, "device not ready, resume might have failed\n");
-+
- 	return hci_resume_dev(bcm4377->hdev);
- }
- 
+Changes since v2:
+ - added Fixes + Cc stable
+ - picked up reviewed-by
+Changes since v1:
+    - fixed typos in commit message
+    - rewrite mA/s -> mA*s
+
+ drivers/power/supply/macsmc-power.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
+index ad2c4dea0334..d97adc89c686 100644
+--- a/drivers/power/supply/macsmc-power.c
++++ b/drivers/power/supply/macsmc-power.c
+@@ -442,7 +442,7 @@ static int macsmc_battery_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
+ 		ret = apple_smc_read_s64(power->smc, SMC_KEY(BAAC), &vs64);
+-		val->intval = vs64;
++		val->intval = vs64 * 5 / 18; /* mA*s to uAh */
+ 		break;
+ 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0CT), &vu16);
 -- 
 2.98.0
 
